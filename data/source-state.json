@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-11-27T09:44:03.537Z",
+  "lastScanAt": "2026-12-01T17:28:59.578Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -132,13 +132,13 @@
       ]
     },
     "google-cloud-ai-infra": {
-      "fingerprint": "292294087a391f6e3678c4a81374a0402fe411182d6d1efa91a88b5b92acfe8f",
-      "updatedAt": "2026-11-10T08:28:29.434Z",
+      "fingerprint": "47a992d9f5ad3973dc5352491067bf9ea2276341eb42d1913491954f8076cad9",
+      "updatedAt": "2026-12-01T17:28:59.578Z",
       "seenUrls": [
         "https://cloud.google.com/blog/topics/training-certifications",
+        "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
         "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-tpu-sync-fast-kv-cache-and-weight-transfer-on-tpu",
         "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
-        "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
         "https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive",
         "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
         "https://cloud.google.com/blog/topics/ai-infrastructure/google-cloud-infrastructure-at-nvidia-gtc-berlin-2026",
@@ -147,8 +147,8 @@
       ]
     },
     "groq-blog": {
-      "fingerprint": "a77aabe387db3df5d978c72b3a699ecee4bc8371b5b4f5d5243ccfd3c8011ce3",
-      "updatedAt": "2026-09-04T02:05:19.523Z",
+      "fingerprint": "72293cc5d5c66558632c08cf59c69c8a348f7b79c67e605f185a56fc51663714",
+      "updatedAt": "2026-12-01T17:28:59.578Z",
       "seenUrls": [
         "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
         "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
@@ -302,9 +302,10 @@
       ]
     },
     "cerebras-blog": {
-      "fingerprint": "2e12b7b963855c248e2f3a6b5dcd12b341b61417f8bf23ebf9d423c3a3bbbeea",
-      "updatedAt": "2026-11-18T08:36:53.075Z",
+      "fingerprint": "f6e599975406a85f621cee9e915bc11b39f4b099153fcb0179819e62f948a9a8",
+      "updatedAt": "2026-12-01T17:28:59.578Z",
       "seenUrls": [
+        "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
         "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference",
         "https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale",
         "https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up",

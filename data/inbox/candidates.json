@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-27T09:44:03.537Z",
+  "generatedAt": "2026-12-01T17:28:59.578Z",
   "items": [
+    {
+      "id": "74b033c4c61e",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "title": "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference &gt;&gt;",
+      "url": "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+      "discoveredAt": "2026-12-01T17:28:59.578Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "inference"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "9b94a8f129df",
       "sourceId": "huawei-ascend",
