@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-01T17:28:59.578Z",
+  "lastScanAt": "2026-12-02T22:48:27.517Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -23,8 +23,8 @@
       ]
     },
     "aws-trainium": {
-      "fingerprint": "1c0303ba89f599b1b695089bb0ed2d3ab318ee9fdf48a0e16eb1bfac543e1997",
-      "updatedAt": "2026-11-20T08:39:04.776Z",
+      "fingerprint": "c783db2a545ed9486a15c8c785e6c90eb22e9bc38b423c28776ef1849b12a2d0",
+      "updatedAt": "2026-12-02T22:48:27.517Z",
       "seenUrls": [
         "https://aws.amazon.com/ai/machine-learning/trainium/",
         "https://aws.amazon.com/ai/machine-learning/inferentia/",
@@ -32,6 +32,9 @@
         "https://aws.amazon.com/ai/machine-learning/trainium/research/",
         "https://aws.amazon.com/ai/machine-learning/trainium/getting-started/",
         "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/",
+        "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+        "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+        "https://aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
         "https://aws.amazon.com/ec2/instance-types/trn3/",
         "https://aws.amazon.com/blogs/machine-learning/fine-tune-and-deploy-llama-2-models-cost-effectively-in-amazon-sagemaker-jumpstart-with-aws-inferentia-and-aws-trainium/",
         "https://aws.amazon.com/blogs/containers/train-llama2-with-aws-trainium-on-amazon-eks/",
@@ -147,8 +150,8 @@
       ]
     },
     "groq-blog": {
-      "fingerprint": "72293cc5d5c66558632c08cf59c69c8a348f7b79c67e605f185a56fc51663714",
-      "updatedAt": "2026-12-01T17:28:59.578Z",
+      "fingerprint": "05aca07d3bb2aea05d682a45164fdc08455bd64cbaada29b36b8290faeed16c3",
+      "updatedAt": "2026-12-02T22:48:27.517Z",
       "seenUrls": [
         "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
         "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
@@ -323,12 +326,11 @@
       ]
     },
     "microsoft-silicon": {
-      "fingerprint": "de75404db58c46e19c181dbf7b7065e13dd9bd5ae6eb5e02b5c86933294c40d5",
-      "updatedAt": "2026-11-18T08:36:53.075Z",
+      "fingerprint": "02ba314e9b9f69ac9232ed53014247184a63ac729b9aca5372795353da47a958",
+      "updatedAt": "2026-12-02T22:48:27.517Z",
       "seenUrls": [
         "https://azure.microsoft.com/en-us/solutions/high-performance-computing/ai-infrastructure/",
-        "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
-        "https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/"
+        "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/"
       ]
     },
     "tenstorrent-news": {
@@ -493,11 +495,12 @@
       ]
     },
     "amd-newsroom": {
-      "fingerprint": "f6bbdb0798460f602274844276c727d0f2e17c3862292701496f42a3b0f100db",
-      "updatedAt": "2026-11-17T09:17:45.191Z",
+      "fingerprint": "7d02bcb2496fb4d432f0e14408d76c09b441051262237e68d21fe1dea402105a",
+      "updatedAt": "2026-12-02T22:48:27.517Z",
       "seenUrls": [
         "https://ir.amd.com/news-events/press-releases",
         "https://ir.amd.com/contacts-faq/email-alerts",
+        "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
         "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission",
         "https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs",
         "https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing",
@@ -507,7 +510,6 @@
         "https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale",
         "https://ir.amd.com/news-events/press-releases/detail/1300/amd-to-report-fiscal-third-quarter-2026-financial-results",
         "https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute",
-        "https://ir.amd.com/news-events/press-releases/detail/1298/amd-cisco-and-humain-expand-saudi-arabias-ai-infrastructure-as-amd-instinct-systems-go-live",
         "https://x.com/AIatAMD",
         "https://www.amd.com/content/dam/amd/en/documents/corporate/cr/supply-chain-transparency.pdf",
         "https://www.amd.com/en/corporate/competition"
@@ -528,17 +530,17 @@
       ]
     },
     "nvidia-blog": {
-      "fingerprint": "8c070c21b58c722b41fe2f439bcd1ab7ecfaa8b43fe1419575f20e58a44328f8",
-      "updatedAt": "2026-11-17T09:17:45.191Z",
+      "fingerprint": "304024e5ccf0c31d67b573da6bd36a126e0c05642ac0482d891fa9e8d0364f45",
+      "updatedAt": "2026-12-02T22:48:27.517Z",
       "seenUrls": [
         "https://blogs.nvidia.com/search/?q=NVIDIA%20Vera%20Rubin&",
         "https://blogs.nvidia.com/search/?q=Inference%20performance&",
-        "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/",
+        "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
         "https://blogs.nvidia.com/blog/tag/inference/",
         "https://blogs.nvidia.com/blog/memory-full-stack-codesign/",
         "https://blogs.nvidia.com/blog/coreweave-agentic-ai-vera-rubin/",
-        "https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/",
-        "https://blogs.nvidia.com/blog/nvlink-fusion-xpu-ai-factory/"
+        "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/",
+        "https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/"
       ]
     },
     "taalas-log": {

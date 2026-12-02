@@ -1,7 +1,74 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T17:28:59.578Z",
+  "generatedAt": "2026-12-02T22:48:27.517Z",
   "items": [
+    {
+      "id": "2e82fccf90ea",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA Blog",
+      "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+      "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+      "discoveredAt": "2026-12-02T22:48:27.517Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Rubin"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "164cb7098fcf",
+      "sourceId": "amd-newsroom",
+      "publisher": "AMD Newsroom",
+      "title": "AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
+      "discoveredAt": "2026-12-02T22:48:27.517Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "b89a642f6a92",
+      "sourceId": "aws-trainium",
+      "publisher": "AWS Trainium",
+      "title": "Coming Soon​",
+      "url": "https://aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "discoveredAt": "2026-12-02T22:48:27.517Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Trainium"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "bc9bc2120ae7",
+      "sourceId": "aws-trainium",
+      "publisher": "AWS Trainium",
+      "title": "Learn more",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+      "discoveredAt": "2026-12-02T22:48:27.517Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Trainium",
+        "Neuron"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "37ba09946c7d",
+      "sourceId": "aws-trainium",
+      "publisher": "AWS Trainium",
+      "title": "Learn more",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+      "discoveredAt": "2026-12-02T22:48:27.517Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Trainium",
+        "Neuron"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "74b033c4c61e",
       "sourceId": "cerebras-blog",
