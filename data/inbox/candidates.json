@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T22:48:27.517Z",
+  "generatedAt": "2026-12-08T11:54:53.239Z",
   "items": [
+    {
+      "id": "1fb50c8453f4",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "title": "Scala Data Centers to Host Cerebras’ First AI Inference Deployment in Brazil &gt;&gt;",
+      "url": "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil",
+      "discoveredAt": "2026-12-08T11:54:53.239Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "inference"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "91a85373ea0d",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research",
+      "title": "Distributed Inference",
+      "url": "https://research.ibm.com/blog?tag=distributed-inference",
+      "discoveredAt": "2026-12-08T11:54:53.239Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "inference"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "2e82fccf90ea",
       "sourceId": "nvidia-blog",
