@@ -1,7 +1,137 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T11:54:53.239Z",
+  "generatedAt": "2026-12-09T12:54:07.725Z",
   "items": [
+    {
+      "id": "f6ef2a484017",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "MindStudio",
+      "url": "https://www.hiascend.com/eng/developer/software/mindstudio",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "2a6b872def68",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "MindSDK",
+      "url": "https://www.hiascend.com/eng/developer/software/mindsdk",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "6bce83a05a21",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "MindCluster",
+      "url": "https://www.hiascend.com/eng/developer/software/mindcluster",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "4444511eb8eb",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "MindIE",
+      "url": "https://www.hiascend.com/eng/developer/software/mindie",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "628bbefd7b9a",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "MindSpeed",
+      "url": "https://www.hiascend.com/eng/developer/software/mindspeed",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "83adab46eaf0",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "Operator Development",
+      "url": "https://www.hiascend.com/eng/developer/operator",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "58c7011240bc",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "Model Inference",
+      "url": "https://www.hiascend.com/eng/developer/inference",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "08ff804ce893",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "Model Training",
+      "url": "https://www.hiascend.com/eng/developer/training",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "3fd886a0b97f",
+      "sourceId": "amd-newsroom",
+      "publisher": "AMD Newsroom",
+      "title": "AMD Announces Executive Appointments and Leadership Transitions to Support Next Phase of Growth",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "ff0eeef4a7aa",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research",
+      "title": "Making 3D nanostack transistors the future of chip scaling",
+      "url": "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling",
+      "discoveredAt": "2026-12-09T12:54:07.725Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "chip"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "1fb50c8453f4",
       "sourceId": "cerebras-blog",

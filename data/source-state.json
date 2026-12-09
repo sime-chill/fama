@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-08T11:54:53.239Z",
+  "lastScanAt": "2026-12-09T12:54:07.725Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -87,8 +87,8 @@
       ]
     },
     "huawei-ascend": {
-      "fingerprint": "34b637361d31a25eedb38b03832322d3ba8d412e1ab3da35502ce0c4fa31907c",
-      "updatedAt": "2026-11-27T09:44:03.537Z",
+      "fingerprint": "0dac2a813beb3c3b8a64f267d92beea99b437c6228a2137e995a566c4c1bf9a2",
+      "updatedAt": "2026-12-09T12:54:07.725Z",
       "seenUrls": [
         "https://www.hiascend.com/",
         "https://www.hiascend.com/hardware/cluster?tag=950",
@@ -106,20 +106,20 @@
         "https://www.hiascend.com/industries/healthcare",
         "https://www.hiascend.com/eng/solutions/training",
         "https://www.hiascend.com/eng/solutions/inference",
-        "https://www.hiascend.com/developer/training",
-        "https://www.hiascend.com/developer/inference",
+        "https://www.hiascend.com/eng/developer/training",
+        "https://www.hiascend.com/eng/developer/inference",
         "https://www.hiascend.com/eng/developer/recommendation",
-        "https://www.hiascend.com/developer/operator",
+        "https://www.hiascend.com/eng/developer/operator",
         "https://www.hiascend.com/eng/cann",
-        "https://www.hiascend.com/developer/software/ai-frameworks/pytorch",
+        "https://www.hiascend.com/eng/developer/software/ai-frameworks/pytorch",
         "https://www.hiascend.com/developer/software/ai-frameworks/tensorflow",
         "https://www.hiascend.com/software/mindx",
-        "https://www.hiascend.com/developer/software/mindspeed",
-        "https://www.hiascend.com/developer/software/mindie",
-        "https://www.hiascend.com/developer/software/mindcluster",
+        "https://www.hiascend.com/eng/developer/software/mindspeed",
+        "https://www.hiascend.com/eng/developer/software/mindie",
+        "https://www.hiascend.com/eng/developer/software/mindcluster",
         "https://www.hiascend.com/developer/software/mindedge",
-        "https://www.hiascend.com/developer/software/mindsdk",
-        "https://www.hiascend.com/developer/software/mindstudio",
+        "https://www.hiascend.com/eng/developer/software/mindsdk",
+        "https://www.hiascend.com/eng/developer/software/mindstudio",
         "https://www.hiascend.com/developer/download",
         "https://www.hiascend.com/developer/ascendhub",
         "https://www.hiascend.com/developer/opensource-ecosystem",
@@ -368,11 +368,10 @@
       "seenUrls": []
     },
     "ibm-research-ai-hardware": {
-      "fingerprint": "ceffd71147d8e4e26f1fa93c41047c16b45137cf53b24a2aa2a0fe4487aecd9f",
-      "updatedAt": "2026-12-08T11:54:53.239Z",
+      "fingerprint": "2da1843cfd654c476993087ac9197472a15abe26dfa401427868f9b833f0e85d",
+      "updatedAt": "2026-12-09T12:54:07.725Z",
       "seenUrls": [
-        "https://research.ibm.com/blog/pytorch-spyre-accelerator-software-ecosystem-updates",
-        "https://research.ibm.com/blog?tag=distributed-inference"
+        "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling"
       ]
     },
     "marvell-custom-asic": {
@@ -498,11 +497,12 @@
       ]
     },
     "amd-newsroom": {
-      "fingerprint": "7d02bcb2496fb4d432f0e14408d76c09b441051262237e68d21fe1dea402105a",
-      "updatedAt": "2026-12-02T22:48:27.517Z",
+      "fingerprint": "e115f5178a1e5947af4e701df66dd7245b6fac21097c01682c6cb574702ede52",
+      "updatedAt": "2026-12-09T12:54:07.725Z",
       "seenUrls": [
         "https://ir.amd.com/news-events/press-releases",
         "https://ir.amd.com/contacts-faq/email-alerts",
+        "https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth",
         "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
         "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission",
         "https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs",
@@ -512,7 +512,6 @@
         "https://ir.amd.com/news-events/press-releases/detail/1302/amd-and-meta-advance-strategic-partnership-to-power-metas-superintelligence-infrastructure",
         "https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale",
         "https://ir.amd.com/news-events/press-releases/detail/1300/amd-to-report-fiscal-third-quarter-2026-financial-results",
-        "https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute",
         "https://x.com/AIatAMD",
         "https://www.amd.com/content/dam/amd/en/documents/corporate/cr/supply-chain-transparency.pdf",
         "https://www.amd.com/en/corporate/competition"
