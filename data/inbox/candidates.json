@@ -1,7 +1,49 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T12:54:07.725Z",
+  "generatedAt": "2026-12-10T15:26:18.756Z",
   "items": [
+    {
+      "id": "ff33345131db",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "AI Memory",
+      "url": "https://news.skhynix.com/en/tag/ai-memory/",
+      "discoveredAt": "2026-12-10T15:26:18.756Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory",
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "d7c568ecf767",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "AI Memory",
+      "url": "https://news.skhynix.com/en/tag/ai-memory",
+      "discoveredAt": "2026-12-10T15:26:18.756Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory",
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "4a53378d17fc",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI Dec 10, 2026",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4/",
+      "discoveredAt": "2026-12-10T15:26:18.756Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory",
+        "AI"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "f6ef2a484017",
       "sourceId": "huawei-ascend",
