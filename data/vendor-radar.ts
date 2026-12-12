@@ -12,6 +12,26 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: 'AWS',
+    region: '美国',
+    platform: 'Trainium3SR / Trainium4',
+    focus: 'Trainium3 负责预填充，Trainium3SR 负责解码。Trainium4 计划引入 CPTC 量化。Amazon 测试中 KV Cache 压缩比达到 3.5 倍。',
+    memoryPath: 'Trainium3SR 使用片上 SRAM。Trainium4 的目标是达到 Trainium3 的 2 倍内存容量和 5 倍带宽。',
+    status: 'Trainium3SR 有限预览 · Trainium4 UltraServer 预计 2027 年下半年投产',
+    officialUrl: 'https://aws.amazon.com/ai/machine-learning/trainium/',
+    chipId: 'aws-trainium3sr',
+  },
+  {
+    vendor: 'Cerebras',
+    region: '美国',
+    platform: 'WSE-3T / CS-4',
+    focus: '晶圆级推理与 Nexus 直连',
+    memoryPath: '单晶圆 44 GB SRAM、43.2 PB/s。三片组成一套 CS-4，合计 129.6 PB/s。',
+    status: 'CS-4 已发布 · 量产导入',
+    officialUrl: 'https://investors.cerebras.ai/news-releases/news-release-details/cerebras-unveils-cs-4-30-times-faster-gpu-based-solutions',
+    chipId: 'cerebras-wse3t',
+  },
+  {
     vendor: 'Taalas',
     region: '加拿大',
     platform: 'HC1 / Hardcore Model Silicon',
@@ -152,12 +172,11 @@ export const vendorRadar: VendorRadarEntry[] = [
   {
     vendor: 'Intel',
     region: '美国',
-    platform: 'Crescent Island',
-    focus: 'Agentic AI 推理 GPU',
-    memoryPath: '160 GB LPDDR5X',
-    status: '已有完整档案',
-    officialUrl:
-      'https://newsroom.intel.com/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu',
+    platform: 'D270 (Crescent Island)',
+    focus: 'Xe3P 推理与 HPC · 可与 SambaNova SN50 分担预填充和解码',
+    memoryPath: 'Intel 品牌卡 160 GB LPDDR5X、1.5 TB/s。合作伙伴设计最高 480 GB。',
+    status: '客户送样中',
+    officialUrl: 'https://www.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html',
     chipId: 'intel-crescent-island',
   },
   {
@@ -173,10 +192,10 @@ export const vendorRadar: VendorRadarEntry[] = [
   {
     vendor: 'AMD',
     region: '美国',
-    platform: 'Helion Agentic Rack',
-    focus: 'Agent 执行 CPU 与模型推理 GPU 的系统分工',
-    memoryPath: '按 CPU-only / CPU+MI350P 与 OEM 配置核验；无统一内存总量',
-    status: '2026-10-12 公布开放机架蓝图；公告计划 11 月提供，实际供货待逐项确认',
-    officialUrl: 'https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale',
+    platform: 'Helios / Helion Agentic Rack',
+    focus: 'Helios 面向大规模加速计算。Helion 按任务配置 CPU 或 CPU 搭配 MI350P，支持智能体执行与推理。',
+    memoryPath: '两条路线按具体加速器与 OEM 配置核对，分别统计主机内存和加速器显存。',
+    status: 'HPE 已开始交付 Helios · Helion 仍在合作开发',
+    officialUrl: 'https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers',
   },
 ];

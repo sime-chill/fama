@@ -9,12 +9,13 @@
       "title": "AI Memory",
       "url": "https://news.skhynix.com/en/tag/ai-memory/",
       "discoveredAt": "2026-12-10T15:26:18.756Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "AI Memory 标签目录。具体证据按独立技术文章审核。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "d7c568ecf767",
@@ -23,12 +24,13 @@
       "title": "AI Memory",
       "url": "https://news.skhynix.com/en/tag/ai-memory",
       "discoveredAt": "2026-12-10T15:26:18.756Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "与带尾斜线的 AI Memory 标签目录重复，没有独立的产品信息。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "4a53378d17fc",
@@ -37,12 +39,13 @@
       "title": "[Tech Note] Powering real-time decisions in robots: memory for the era of physical AI Dec 10, 2026",
       "url": "https://news.skhynix.com/en/tech-note-series-ep4/",
       "discoveredAt": "2026-12-10T15:26:18.756Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "将机器人中 LPDDR5X 保存权重、输入和中间状态，NAND 持久保存文件的分工补入 LPDDR 专题。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "f6ef2a484017",
@@ -181,11 +184,12 @@
       "title": "Scala Data Centers to Host Cerebras’ First AI Inference Deployment in Brazil &gt;&gt;",
       "url": "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil",
       "discoveredAt": "2026-12-08T11:54:53.239Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "巴西 Tamboré 机房部署计划未指明晶圆型号。32.5 MW 属于设施容量，不能作为芯片或 CS 系统功耗。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "91a85373ea0d",
@@ -207,11 +211,12 @@
       "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
       "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
       "discoveredAt": "2026-12-02T22:48:27.517Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Rubin"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 AWS P7 正式可用公告和 EC2 规格表，区分 8 GPU P7-Rubin 与 72 GPU P7-VeraRubin 的 HBM4 容量和带宽。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "164cb7098fcf",
@@ -220,11 +225,12 @@
       "title": "AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers",
       "url": "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
       "discoveredAt": "2026-12-02T22:48:27.517Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "更新 AMD 厂商路线。HPE 已交付 Helios，双方在 Helion 上的合作仍属后续项目。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "b89a642f6a92",
@@ -233,11 +239,12 @@
       "title": "Coming Soon​",
       "url": "https://aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
       "discoveredAt": "2026-12-02T22:48:27.517Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Trainium"
       ],
-      "reviewNote": ""
+      "reviewNote": "用 Amazon 原文核对 Trainium3SR 的预填充与 SRAM 解码分工、有限预览和 Trainium4 目标。采用 www.aboutamazon.com 正式链接。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "bc9bc2120ae7",
@@ -246,12 +253,13 @@
       "title": "Learn more",
       "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
       "discoveredAt": "2026-12-02T22:48:27.517Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Trainium",
         "Neuron"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 Trainium3 单芯片精度、SBUF、HBM 与 DMA，并按 Trn3 架构表区分两代 UltraServer。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "37ba09946c7d",
@@ -260,12 +268,13 @@
       "title": "Learn more",
       "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
       "discoveredAt": "2026-12-02T22:48:27.517Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Trainium",
         "Neuron"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 Trainium2 单芯片 96 GiB HBM、224 MiB SBUF 和在线压缩，补充 1、16、64 芯片规格。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "74b033c4c61e",
@@ -274,11 +283,12 @@
       "title": "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference &gt;&gt;",
       "url": "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
       "discoveredAt": "2026-12-01T17:28:59.578Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "将 GB300 NVL72 与 CS-3 的分离式推理、Dynamo 和 KVPortal 写入档案。区分首批部署与 2027 年计划。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "9b94a8f129df",
@@ -326,11 +336,12 @@
       "title": "Artificial Intelligence (AI) Intel Xeon 6 used as Host CPUs in NVIDIA DGX Rubin NVL8 Systems March 16, 2026",
       "url": "https://newsroom.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-xeon-6-used-as-host-cpus-in-nvidia-dgx-rubin-nvl8-systems.html",
       "discoveredAt": "2026-11-25T09:54:49.514Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Xe"
       ],
-      "reviewNote": ""
+      "reviewNote": "已用 www.intel.com 同路径原文复核。3 月公告说明 Xeon 6 搭配 DGX Rubin NVL8，未提供新的 GPU 存储规格。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "95a32037fc61",
@@ -446,11 +457,12 @@
       "title": "Data Center Intel GPU D270 for high-performance computing November 16, 2026",
       "url": "https://newsroom.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html",
       "discoveredAt": "2026-11-17T09:17:45.191Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "GPU"
       ],
-      "reviewNote": ""
+      "reviewNote": "改用 Intel 正式原文 https://www.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html 核实 D270、板卡带宽与功耗以及 SN50 协同方案。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "66ac2965bcf7",
@@ -485,12 +497,13 @@
       "title": "[AI Ecosystem] Completing AI: Physical intelligence and the role of memory Nov 17, 2026",
       "url": "https://news.skhynix.com/en/ai-ecosystem-series-ep4-5/",
       "discoveredAt": "2026-11-17T09:17:45.191Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "物理 AI 生态概览，未披露新增可归属到具体器件的存储规格。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "29d8b9848cef",
@@ -512,11 +525,12 @@
       "title": "AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission",
       "url": "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission",
       "discoveredAt": "2026-11-17T09:17:45.191Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "核实橡树岭 Lux 向科研用户开放和 HPE 的 MI355X 系统配置，补入 MI355X 部署记录。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "3197bf91500d",
@@ -630,11 +644,12 @@
       "title": "How to Yield at Wafer Scale November 10, 2026",
       "url": "https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale",
       "discoveredAt": "2026-11-11T07:47:48.535Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Wafer Scale"
       ],
-      "reviewNote": ""
+      "reviewNote": "补充晶圆级冗余核心、备用链路及故障绕行机制。未将容错设计换算成实际良率。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "cb3d8e2e959c",
@@ -712,11 +727,12 @@
       "title": "From our CEO: What It Took to Build Wafer Scale, and Why It Lasts — read more &gt;",
       "url": "https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts",
       "discoveredAt": "2026-11-06T07:58:54.794Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Wafer Scale"
       ],
-      "reviewNote": ""
+      "reviewNote": "公司技术路线回顾。晶圆容错机制采用单独的工程文章，未见可独立更新的规格。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "a7f56301ab40",
@@ -1245,11 +1261,12 @@
       "title": "[Tech Note] Why does AI still have to wait with tens of thousands of GPUs? How silicon photonics and CPO are building the ‘highways of light’ Oct 29, 2026",
       "url": "https://news.skhynix.com/en/tech-note-series-ep3/",
       "discoveredAt": "2026-10-29T07:12:16.454Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "CPO 技术概述，未给出可归属到现有芯片的内存或互联配置。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "9bf07d8bafb0",
@@ -1310,11 +1327,12 @@
       "title": "Oracle Cloud Infrastructure plans to offer Cerebras inference to AI labs, enterprises, and developers. Read more &gt;&gt;",
       "url": "https://www.cerebras.ai/press-release/cerebras-and-oracle-team-up-to-bring-cerebras-ai-inference-to-oracle-cloud-inf-3389429",
       "discoveredAt": "2026-10-28T06:53:51.648Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "OCI 计划在 2027 年提供推理服务，公告未指定晶圆型号或正式可用时间。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "91796b5e1f2b",
@@ -1678,11 +1696,12 @@
       "title": "OCP Global Summit: Amid Ecosystem Adoption, NVIDIA Opens Vera Rubin Architecture to Help Scale AI Factories Worldwide",
       "url": "https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/",
       "discoveredAt": "2026-10-13T07:47:47.559Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Rubin"
       ],
-      "reviewNote": ""
+      "reviewNote": "参考设计支持 250 kW。与 NVIDIA 文档中的 NVL72 机架 TDP 和单 GPU 功耗分开记录。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "327b871c6992",
@@ -1835,11 +1854,12 @@
       "title": "Disaggregated Inference From The Ground Up October 01, 2026",
       "url": "https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up",
       "discoveredAt": "2026-10-02T07:03:51.804Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "补充两端各持有模型权重、请求交接传递 KV Cache 的原理。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "3981f3c46f1f",
@@ -1887,11 +1907,12 @@
       "title": "From Training to Production, NVIDIA and CoreWeave Close the Loop on Agentic AI",
       "url": "https://blogs.nvidia.com/blog/coreweave-agentic-ai-vera-rubin/",
       "discoveredAt": "2026-10-01T07:13:44.281Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Rubin"
       ],
-      "reviewNote": ""
+      "reviewNote": "记录 CoreWeave 早期接入和 Cognition 的生产应用，与 AWS P7 正式可用分开。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "d0c8816cc984",
@@ -1914,11 +1935,12 @@
       "title": "How AlphaSense Uses Fast Inference to Make Agentic Research Interactive September 30, 2026",
       "url": "https://www.cerebras.ai/blog/how-alphasense-uses-fast-inference-to-make-agentic-research-interactive",
       "discoveredAt": "2026-10-01T07:13:44.281Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "AlphaSense 应用案例，未交代硬件配置，应用端响应时间不能用于更新芯片性能。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "173943f8845a",
@@ -1966,11 +1988,12 @@
       "title": "General Compute Selects Cerebras to Bring Ultra-Fast Inference to Agentic Coding &gt;&gt;",
       "url": "https://www.cerebras.ai/press-release/general-compute-selects-cerebras-to-bring-ultra-fast-inference-to-agentic-coding",
       "discoveredAt": "2026-09-30T06:48:56.763Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "General Compute 计划于 2027 年第一季度接入，未披露硬件型号。",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "e05285af4341",

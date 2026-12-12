@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-11-24",
-  "scope": "本轮扫描 32 个官方入口，并定向核验芯片、系统配置及 Memory 资料：新增 MI450X、Groq 3 LPU、Corsair、Blackhole p150a 和 CXL 专题，修订 Rubin 现行规格，更新 TPU / CS-3 等架构与部署证据。未全量复核的旧条目保留原 lastVerified。",
+  "verifiedAt": "2026-12-12",
+  "scope": "根据 12 月 10 日的扫描队列，复核 23 条候选并补查厂商原文。新增 Trainium3SR 和 WSE-3T 档案，更新 Trainium2 / 3、D270、Rubin、MI355X、WSE-3、LPDDR、DDR5 与厂商路线。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -16,8 +16,121 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "动态目录或受限入口可能漏掉增量；本轮已用 Google、AMD、NVIDIA、Tenstorrent 等直接原文补核。只有已核验原文进入正式参数；其他候选继续隔离为 pending。产品展示、PoC、计划、量产及特定模型基准分别标记；不以机架汇总值反推单芯片规格。",
+  "limitations": "本轮采用定向核验。入口失败和零链接清单沿用 11 月 24 日全量检查记录，部分受限入口已通过产品页、规格书或新闻原文补查。预览、送样、量产和实测分别标明，未复核条目保留原核验日期。",
   "items": [
+    {
+      "title": "Trainium3SR 用片上 SRAM 加速解码",
+      "summary": "常规 Trainium3 负责预填充，专用 SRAM 芯片逐个生成 token。组合系统处于有限预览，单芯片容量、峰值和功耗尚未披露。",
+      "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "sourceId": "aws-trainium",
+      "publisher": "Amazon",
+      "kind": "新增芯片档案",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "WSE-3T 与三晶圆 CS-4",
+      "summary": "每片 WSE-3T 配备 44 GB SRAM，带宽 43.2 PB/s，稀疏 FP16 峰值 250 PFLOPS。CS-4 集成三片，SRAM 总带宽 129.6 PB/s。",
+      "url": "https://investors.cerebras.ai/news-releases/news-release-details/cerebras-unveils-cs-4-30-times-faster-gpu-based-solutions",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "kind": "新增芯片档案",
+      "publishedAt": "2026-08-18"
+    },
+    {
+      "title": "Intel 公布 D270 板卡规格",
+      "summary": "Crescent Island 对应 D270。Intel 品牌卡配备 160 GB LPDDR5X，带宽 1.5 TB/s，PCIe 5.0 风冷卡功耗为 350 W。480 GB 为合作伙伴设计上限。",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html",
+      "sourceId": "intel-ai",
+      "publisher": "Intel",
+      "kind": "规格更新",
+      "publishedAt": "2026-11-16"
+    },
+    {
+      "title": "Rubin 的两种 AWS 实例配置",
+      "summary": "AWS P7-Rubin 每 GPU 为 252 GB HBM4、最高 16 TB/s。P7-VeraRubin 每 GPU 最高 288 GB、19.2 TB/s。另列 NVL72 参考机架的 227 kW TDP 上限。",
+      "url": "https://aws.amazon.com/ec2/instance-types/p7/",
+      "sourceId": "nvidia-blog",
+      "publisher": "AWS",
+      "kind": "实例规格"
+    },
+    {
+      "title": "车规 LPDDR6 开始送样",
+      "summary": "美光比较 15 个封装组成的系统。扣除元数据和链路保护开销，LPDDR6 可用带宽约 2.05 TB/s，对照 LPDDR5X 约 1.15 TB/s。",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx",
+      "sourceId": "micron-newsroom",
+      "publisher": "Micron",
+      "kind": "样品进展",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "DDR5 客户端 64 GB 模组送样",
+      "summary": "美光面向 AI PC 和工作站的 CSODIMM 与 CUDIMM 当前送样速率为 8,000 MT/s，8,800 及 9,200 MT/s 属于后续计划。",
+      "url": "https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio",
+      "sourceId": "micron-newsroom",
+      "publisher": "Micron",
+      "kind": "样品进展",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "GB300 和 CS-3 分担提示词处理与解码",
+      "summary": "Dynamo 根据缓存位置分派请求，KVPortal 通过 RoCE RDMA 转交 KV Cache。Vera Rubin 与 CS-4 / CS-5 仍属 2027 年规划。",
+      "url": "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "kind": "部署进展",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "CS-3 整机最高功耗修订为 27 kW",
+      "summary": "按 CS-3 规格书核对整机功率上限，区分 WSE-3 的 44 GB 片上 SRAM 与外部训练存储。",
+      "url": "https://cdn.sanity.io/files/e4qjo92p/production/864133620041e5af418074842e42a669c137fa23.pdf",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "kind": "规格更正"
+    },
+    {
+      "title": "Trainium2 和 Trainium3 的片上缓冲与互联",
+      "summary": "按 Neuron 文档区分 224 / 256 MiB SBUF、96 / 144 GiB HBM 与 DMA 速率。Trn3 UltraServer 于 2025 年正式可用，两代配置分别为 64 和 144 颗芯片。",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+      "sourceId": "aws-trainium",
+      "publisher": "AWS Neuron",
+      "kind": "架构与规格"
+    },
+    {
+      "title": "Trainium4 的目标按精度拆分",
+      "summary": "相对 Trainium3，AWS 将 MXFP4、MXFP8 和 BF16 的算力目标分别列为 10、5 和 9 倍，内存容量和带宽目标分别为 2 和 5 倍。UltraServer 预计于 2027 年下半年投产。",
+      "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+      "sourceId": "aws-trainium",
+      "publisher": "AWS",
+      "kind": "厂商路线"
+    },
+    {
+      "title": "HPE 开始交付 AMD Helios",
+      "summary": "AMD 与 HPE 公布 Helios 出货进展，另一个面向智能体的 Helion 机架仍在合作开发。",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
+      "sourceId": "amd-newsroom",
+      "publisher": "AMD",
+      "kind": "厂商路线",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "橡树岭 Lux 向科研用户开放",
+      "summary": "补入 MI355X 与 EPYC、Pensando、ROCm 的 HPE 系统部署，按 AMD 产品表列出单条 Infinity Fabric 链路的峰值。",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission",
+      "sourceId": "amd-newsroom",
+      "publisher": "AMD",
+      "kind": "部署进展",
+      "publishedAt": "2026-11-16"
+    },
+    {
+      "title": "三星完成 16 GB LPDDR6 平台验证",
+      "summary": "在骁龙 8 Elite Extreme Gen 6 上验证的速率最高为每引脚 10.7 Gb/s，保留移动平台与产品带宽上限各自的适用条件。",
+      "url": "https://semiconductor.samsung.com/news-events/tech-blog/samsung-lpddr6-advancing-low-power-memory-for-ai-with-industry-first-validation-on-qualcomm-technologies-new-snapdragon-platform/",
+      "sourceId": "samsung-tech-blog",
+      "publisher": "Samsung Semiconductor",
+      "kind": "平台验证",
+      "publishedAt": "2026-09-23"
+    },
     {
       "title": "Rubin：更正现行带宽与稀疏口径",
       "summary": "按 NVIDIA 现行产品表记录单 GPU：288 GB HBM4、19.2 TB/s HBM、3 TB/s NVLink。早期 22 / 3.6 TB/s 单独注明版本；50 PFLOPS NVFP4 推理为 Sparse，35 PFLOPS 训练为 Dense。",
@@ -312,10 +425,10 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-11-24",
-    "accepted": 20,
-    "rejected": 61,
-    "pending": 44,
-    "pendingTotal": 44
+    "reviewedAt": "2026-12-12",
+    "accepted": 13,
+    "rejected": 10,
+    "pending": 47,
+    "pendingTotal": 47
   }
 }
