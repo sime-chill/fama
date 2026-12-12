@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-10T15:26:18.756Z",
+  "lastScanAt": "2026-12-12T15:39:20.230Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -305,10 +305,9 @@
       ]
     },
     "cerebras-blog": {
-      "fingerprint": "c6ece27257b483c1648a03cf104e347de9acb179f53211c2277f83d21ba487c5",
-      "updatedAt": "2026-12-08T11:54:53.239Z",
+      "fingerprint": "d71f790097ebd161ea026ed328be6954c66ec4bd535e95a8ee68c87dd828999d",
+      "updatedAt": "2026-12-12T15:39:20.230Z",
       "seenUrls": [
-        "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil",
         "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference",
         "https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale",
         "https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up",
@@ -321,8 +320,7 @@
         "https://www.cerebras.ai/blog/introducing-multi-lora-on-cerebras-inference",
         "https://www.cerebras.ai/blog/ecosystem",
         "https://www.cerebras.ai/blog/disaggregated-inference",
-        "https://www.cerebras.ai/blog/speedandaccuracyblog",
-        "https://www.cerebras.ai/blog/stackai-cerebras-enabling-the-fastest-inference-for-enterprise-ai-agents"
+        "https://www.cerebras.ai/blog/speedandaccuracyblog"
       ]
     },
     "microsoft-silicon": {
