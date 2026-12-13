@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12",
-  "scope": "根据 12 月 10 日的扫描队列，复核 23 条候选并补查厂商原文。新增 Trainium3SR 和 WSE-3T 档案，更新 Trainium2 / 3、D270、Rubin、MI355X、WSE-3、LPDDR、DDR5 与厂商路线。",
+  "verifiedAt": "2026-12-13",
+  "scope": "复核 12 月 12 日扫描后的 47 条待审线索及相关一手资料。新增昇腾 950PR 和 KV Cache 分层专题，补齐 MTIA 300、950DT、MI400 系列、Corsair、Galaxy 与 SN50 的硬件和部署细节，更新 HBM4E、LPDDR5X 及厂商路线。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -16,8 +16,124 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "本轮采用定向核验。入口失败和零链接清单沿用 11 月 24 日全量检查记录，部分受限入口已通过产品页、规格书或新闻原文补查。预览、送样、量产和实测分别标明，未复核条目保留原核验日期。",
+  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。此次通过产品表、架构白皮书、会议论文、工程博客和开源项目补核。队列清空仅表示已有候选完成审核，未披露的功耗、配置差异和后续供货仍需跟踪。",
   "items": [
+    {
+      "title": "MiniMax 开源 MFlashKV，提前两层读取历史 KV",
+      "summary": "新增 KV Cache 分层与 SSD 预取专题。M4 在 HBM 中保留索引与热点块，其他块按需从 NVMe 调入。区分多机 GPU 存储池实验和昇腾 950DT 本地 SSD 通路。",
+      "url": "https://www.minimax.io/blog/mflashkv-open",
+      "sourceId": "huawei-ascend",
+      "publisher": "MiniMax",
+      "kind": "新增存储专题",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "title": "昇腾 950DT 的两档内存和三种整机配置",
+      "summary": "处理器支持 96 GB 或 144 GB，带宽 4 TB/s。Atlas 650E、850E 和 950 SuperPoD 的公开配置均为每颗 96 GB。新增 128 MB L2、Cube 与 Vector 数据直连和灵衢端口说明。",
+      "url": "https://www.hiascend.com/hardware/processor?tag=950dt",
+      "sourceId": "huawei-ascend",
+      "publisher": "昇腾社区",
+      "kind": "规格补全"
+    },
+    {
+      "title": "昇腾 950PR 与 Atlas 350 分开看",
+      "summary": "950PR 单颗最高支持 128 GB 和 1.6 TB/s。Atlas 350 加速卡为 112 GB HBM、1.4 TB/s，最大功耗 600 W。",
+      "url": "https://www.hiascend.com/activities/dynamic-news/20260320-3",
+      "sourceId": "huawei-ascend",
+      "publisher": "昇腾社区",
+      "kind": "新增芯片档案",
+      "publishedAt": "2026-03-20"
+    },
+    {
+      "title": "MTIA 300 用六堆 HBM3E 承载推荐训练",
+      "summary": "Meta 的 ISCA 论文列出单颗 216 GB HBM3E、6.1 TB/s、192 MB 共享 SRAM，TDP 为 912 W。索引 DMA 按行读取嵌入表，独立消息引擎处理集合通信。",
+      "url": "https://aisystemcodesign.github.io/papers/MTIA300_ISCA2026.pdf",
+      "sourceId": "meta-engineering",
+      "publisher": "Meta · ISCA 2026",
+      "kind": "论文补证",
+      "publishedAt": "2026-06-30"
+    },
+    {
+      "title": "MTIA 300 的 12 个网络接口如何分配",
+      "summary": "初始配置启用 10 个 800 Gb/s 接口，架内 8 个、跨架 2 个，合计 1 TB/s。全部启用时物理 I/O 上限为 1.2 TB/s。",
+      "url": "https://arxiv.org/pdf/2608.00358",
+      "sourceId": "meta-engineering",
+      "publisher": "Meta · HCCL",
+      "kind": "网络架构",
+      "publishedAt": "2026-08-01"
+    },
+    {
+      "title": "Corsair 从 8 卡服务器扩展到 16 个机架",
+      "summary": "单卡采用台积电 N6，含 2 GB SRAM 和最高 256 GB LPDDR5。满配 Squadron 有 1,024 张卡，合计 2 TB SRAM、153.6 PB/s 本地读写带宽。跨机通信另经 JetStream 网卡。",
+      "url": "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix",
+      "kind": "架构与系统",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "Galaxy 的整机存储与图像推理部署",
+      "summary": "32 颗 Blackhole 组成一台 Galaxy，合计 6.2 GB SRAM 和 1 TB GDDR6。Ideogram 4.6 Dev 将提示词扩写与图像生成分开部署，单张图像由一台服务器生成。",
+      "url": "https://tenstorrent.com/newsroom/ideogram-on-tenstorrent-galaxy",
+      "sourceId": "tenstorrent-news",
+      "publisher": "Tenstorrent",
+      "kind": "部署进展",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "SN50 利用 DDR5 保留对话前缀",
+      "summary": "SC26 演示用 4 张 Intel GPU 预填充，SN50 解码。Dynamo 优先复用已缓存的前缀，NIXL 传送新增 KV。16 颗 RDU 的单架典型推理功耗约为 20 kW。",
+      "url": "https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50",
+      "sourceId": "sambanova-rdu",
+      "publisher": "SambaNova",
+      "kind": "异构推理",
+      "publishedAt": "2026-11-15"
+    },
+    {
+      "title": "MI455X 的独立规格与模块互联",
+      "summary": "单颗配备 432 GB HBM4 和 192 MB L2，最高 23.3 TB/s。按官方模块表修订 UALoE 与 UALink 双向带宽，另列普通和结构化稀疏 BF16 峰值。",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD",
+      "kind": "规格更正",
+      "publishedAt": "2026-07-23"
+    },
+    {
+      "title": "MI430X 四卡节点采用全互联",
+      "summary": "AMD 公布的节点让每颗 GPU 直连另三颗，单颗单向带宽最高 512 GB/s。每颗配备 432 GB HBM4，原生 FP64 峰值 288 TFLOPS。预计 2027 年供货。",
+      "url": "https://www.amd.com/en/blogs/2026/exascale-was-the-beginning-amd-instinct--mi430x-gpus.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD",
+      "kind": "产品路线",
+      "publishedAt": "2026-11-12"
+    },
+    {
+      "title": "Marvell 把内存控制器移到定制 HBM 基底",
+      "summary": "较窄的芯粒互联为更多堆栈腾出加速器边缘空间，同时需要处理 DRAM 下方新增的热源。厂商路线另列 2 nm SRAM 和芯粒互联 IP。",
+      "url": "https://www.marvell.com/blogs/custom-hbm-system-base-die-power-thermals-ai-accelerators.html",
+      "sourceId": "marvell-custom-asic",
+      "publisher": "Marvell",
+      "kind": "存储架构",
+      "publishedAt": "2026-11-17"
+    },
+    {
+      "title": "三星与 SK 海力士已向客户交付 12 层 HBM4E 样品",
+      "summary": "两家厂商的样品均为每堆 48 GB。三星列出每堆最高 3.6 TB/s，SK 海力士列出每引脚最高 16 Gb/s，暂不据送样公告判断量产进度。",
+      "url": "https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix",
+      "kind": "送样进展",
+      "publishedAt": "2026-06-18"
+    },
+    {
+      "title": "LPDDR5X 的工业功能安全认证",
+      "summary": "SK 海力士公布 LPDDR5X 通过 IEC 61508 SIL 3 认证并支持连续运行模式。产品功能安全和企业网络安全管理流程分开记录。",
+      "url": "https://news.skhynix.com/en/iec-61508-certification-2026/",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix",
+      "kind": "产品验证",
+      "publishedAt": "2026-11-11"
+    },
     {
       "title": "Trainium3SR 用片上 SRAM 加速解码",
       "summary": "常规 Trainium3 负责预填充，专用 SRAM 芯片逐个生成 token。组合系统处于有限预览，单芯片容量、峰值和功耗尚未披露。",
@@ -425,10 +541,10 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-12",
-    "accepted": 13,
-    "rejected": 10,
-    "pending": 47,
-    "pendingTotal": 47
+    "reviewedAt": "2026-12-13",
+    "accepted": 18,
+    "rejected": 29,
+    "pending": 0,
+    "pendingTotal": 0
   }
 }

@@ -54,11 +54,12 @@
       "title": "MindStudio",
       "url": "https://www.hiascend.com/eng/developer/software/mindstudio",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "MindStudio 开发和调优工具入口，未给出可归属到具体芯片的新增参数。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "2a6b872def68",
@@ -67,11 +68,12 @@
       "title": "MindSDK",
       "url": "https://www.hiascend.com/eng/developer/software/mindsdk",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "MindSDK 行业应用开发套件，未提供具体处理器存储配置。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "6bce83a05a21",
@@ -80,11 +82,12 @@
       "title": "MindCluster",
       "url": "https://www.hiascend.com/eng/developer/software/mindcluster",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "MindCluster 集群运维与调度软件总览，未列出可更新的硬件组合或内存规格。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "4444511eb8eb",
@@ -93,11 +96,12 @@
       "title": "MindIE",
       "url": "https://www.hiascend.com/eng/developer/software/mindie",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 MindIE 的 AutoPD 和负载感知调度。将预填充、解码实例的动态配比补入昇腾软件说明。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "628bbefd7b9a",
@@ -106,11 +110,12 @@
       "title": "MindSpeed",
       "url": "https://www.hiascend.com/eng/developer/software/mindspeed",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "MindSpeed 训练加速工具介绍。具体 MXFP8 训练路径采用 Atlas 训练方案原文。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "83adab46eaf0",
@@ -119,11 +124,12 @@
       "title": "Operator Development",
       "url": "https://www.hiascend.com/eng/developer/operator",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "算子开发文档导航，缺少型号级存储或架构更新。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "58c7011240bc",
@@ -132,11 +138,12 @@
       "title": "Model Inference",
       "url": "https://www.hiascend.com/eng/developer/inference",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "模型推理框架与学习资源目录。具体服务调度以 MindIE 和 Atlas 推理方案为准。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "08ff804ce893",
@@ -145,11 +152,12 @@
       "title": "Model Training",
       "url": "https://www.hiascend.com/eng/developer/training",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "训练工具及资料入口，未增加芯片配置证据。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "3fd886a0b97f",
@@ -158,11 +166,12 @@
       "title": "AMD Announces Executive Appointments and Leadership Transitions to Support Next Phase of Growth",
       "url": "https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "AMD 管理层任命及组织调整，不涉及硬件、软件或交付状态变化。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "ff0eeef4a7aa",
@@ -171,11 +180,12 @@
       "title": "Making 3D nanostack transistors the future of chip scaling",
       "url": "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling",
       "discoveredAt": "2026-12-09T12:54:07.725Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "chip"
       ],
-      "reviewNote": ""
+      "reviewNote": "IBM 的三维堆叠晶体管工艺研究，未指向已收录的加速芯片或存储产品。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "1fb50c8453f4",
@@ -198,11 +208,12 @@
       "title": "Distributed Inference",
       "url": "https://research.ibm.com/blog?tag=distributed-inference",
       "discoveredAt": "2026-12-08T11:54:53.239Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "分布式推理标签索引，具体技术说明与 llm-d 1.0 原文已分别收录。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "2e82fccf90ea",
@@ -297,11 +308,12 @@
       "title": "View details",
       "url": "https://www.hiascend.com/eng/solutions/inference",
       "discoveredAt": "2026-11-27T09:44:03.537Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "Atlas 推理方案明确预填充和解码分离、KV 调度，已作为软件背景纳入 950DT。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "6fedcb298d12",
@@ -310,11 +322,12 @@
       "title": "View details",
       "url": "https://www.hiascend.com/eng/solutions/training",
       "discoveredAt": "2026-11-27T09:44:03.537Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "华为列出 Cube 即时反量化和低精度 MC2 算子，用于补充训练数据通路。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "be66cd494e36",
@@ -323,11 +336,12 @@
       "title": "鲲鹏&昇腾计算",
       "url": "https://e.huawei.com/cn/products/computing",
       "discoveredAt": "2026-11-27T09:44:03.537Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "昇腾"
       ],
-      "reviewNote": ""
+      "reviewNote": "华为企业计算产品总览。具体机型按昇腾处理器、服务器规格表和 WAIC 原文核对。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "05250d1c0d8a",
@@ -350,11 +364,12 @@
       "title": "Artificial Intelligence (AI) Intel and SambaNova Advance Agentic AI with Xeon 6 April 08, 2026",
       "url": "https://newsroom.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-and-sambanova-advance-agentic-ai-with-xeon-6.html",
       "discoveredAt": "2026-11-24T11:04:38.342Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Xe"
       ],
-      "reviewNote": ""
+      "reviewNote": "原入口失效，已核对 https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-and-sambanova-advance-agentic-ai-with-xeon-6.html 的 4 月异构推理方案和 SambaNova 11 月 SC26 实际演示，分别记录。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "556b7834b329",
@@ -404,11 +419,12 @@
       "title": "PFN and Tenstorrent Selected for NEDO Project on “xPU Design and Development Incorporating Photonics Electronics Integration Technology” Preferred Networks and Tenstorrent to begin R&D of High-Performance and Energy-Efficient AI Processors ",
       "url": "https://tenstorrent.com/newsroom/pfn-and-tenstorrent-selected-for-nedo-project",
       "discoveredAt": "2026-11-19T08:52:30.720Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "NEDO 研发计划中的三维堆叠 AI 芯粒由 PFN 负责，Tenstorrent 负责 CPU 芯粒，不能据此更新 Blackhole。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "76e137b8c4d4",
@@ -431,11 +447,12 @@
       "title": "Azure Cobalt 200 VMs now available, proven on real workloads and built for the agentic era",
       "url": "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
       "discoveredAt": "2026-11-18T08:36:53.075Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Cobalt"
       ],
-      "reviewNote": ""
+      "reviewNote": "Azure Cobalt 200 通用云 CPU 实例上线，未给出与 Maia 加速器搭配的新增配置。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "2d0ef2ca9868",
@@ -552,11 +569,12 @@
       "title": "Read More &gt;",
       "url": "https://www.d-matrix.ai/demo-cloud-low-latency-inference/",
       "discoveredAt": "2026-11-17T09:17:45.191Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "Demo Cloud 采用申请制。补充两张 Corsair 拟稿、一张 H200 验证 Qwen3.5-27B 的推测解码实例。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "3a4e9e0ca5ba",
@@ -578,11 +596,12 @@
       "title": "Tenstorrent and ConfidentialMind Partner to Deliver Sovereign AI on Open Hardware The two companies validated ConfidentialMind’s self-hosted AI platform on Tenstorrent Galaxy and will sell it across Europe, the Middle East, Asia-Pacific, an",
       "url": "https://tenstorrent.com/newsroom/tenstorrent-and-confidentialmind-partner-to-deliver-sovereign-ai-on-open-hardware",
       "discoveredAt": "2026-11-17T09:17:45.191Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "ConfidentialMind 在 32 颗 Blackhole 的 6U Galaxy 上完成部署平台验证，作为整机软件证据收录。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "17bcc3e22451",
@@ -617,12 +636,13 @@
       "title": "‘Safeguarding against system failures and cyber threats’: SK hynix builds trust in physical AI memory Nov 11, 2026",
       "url": "https://news.skhynix.com/en/iec-61508-certification-2026/",
       "discoveredAt": "2026-11-11T07:47:48.535Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "LPDDR5X 获得 IEC 61508 SIL 3 功能安全认证。将连续运行模式与企业网络安全管理体系认证分开标注。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "9b601673468a",
@@ -631,11 +651,12 @@
       "title": "AMD Showcases 6th Gen AMD EPYC Processors to Lead Next Era of AI and Enterprise Computing",
       "url": "https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing",
       "discoveredAt": "2026-11-11T07:47:48.535Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "AMD 公告把 Azure ND MI455X v7 与第六代 EPYC、Helios 联系起来，作为主机配置证据，不外推区域供货。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "1117d435a66d",
@@ -687,11 +708,12 @@
       "title": "AMD EPYC Expands Its Leadership at the Foundation of AI",
       "url": "https://ir.amd.com/news-events/press-releases/detail/1304/amd-epyc-expands-its-leadership-at-the-foundation-of-ai",
       "discoveredAt": "2026-11-10T08:28:29.434Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "第五代 EPYC 作为 TPU 8tx 主机已由 Google Cloud 原文记录，没有新的 TPU 存储规格。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "7f1379608e49",
@@ -700,12 +722,13 @@
       "title": "Designing Azure silicon on Azure silicon: EDA workloads on Cobalt 200",
       "url": "https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/",
       "discoveredAt": "2026-11-06T07:58:54.794Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Cobalt",
         "silicon"
       ],
-      "reviewNote": ""
+      "reviewNote": "Cobalt 200 上的 EDA 工作负载测试，未披露新款 Maia 或现有加速器的内存配置。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "abce147212c4",
@@ -1196,11 +1219,12 @@
       "title": "Atlas 650E",
       "url": "https://www.hiascend.com/hardware/ai-server?tag=650e",
       "discoveredAt": "2026-10-30T07:15:07.485Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "Atlas 650E 规格表为 8 × 96 GB HBM、整机最大输入 14.5 kW，双机可组成 16 颗 NPU 全互联。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "7783e1c6e15c",
@@ -1209,11 +1233,12 @@
       "title": "Atlas 850E SuperPoD Server",
       "url": "https://www.hiascend.com/hardware/cluster?tag=850e",
       "discoveredAt": "2026-10-30T07:15:07.485Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "实查 850E 风冷页签。14U 节点含 8 颗 96 GB 版 950DT，最高 14.27 PFLOPS MXFP4，15.6 kW 为整机输入上限。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "216005bf8e61",
@@ -1222,11 +1247,12 @@
       "title": "Atlas 950 SuperPoD",
       "url": "https://www.hiascend.com/hardware/cluster?tag=950",
       "discoveredAt": "2026-10-30T07:15:07.485Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "液冷 950 超节点最多 1,024 颗 96 GB 版 950DT，1.72 PB/s 为系统互联总带宽。256 TB 指全局编址空间。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "2fc56a21958c",
@@ -1393,11 +1419,12 @@
       "title": "Meta Networking at the 2026 OCP Global Summit: Open Innovation for Scale-Up, Scale-Out, and Scale-Across AI Networks",
       "url": "https://engineering.fb.com/2026/10/26/open-source/ocp-summit-2026-meta-networking-talks/",
       "discoveredAt": "2026-10-27T06:23:26.089Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 MTIA 300 所用 Tahan 交换机的 Tomahawk 5 芯片，区分下一代 72 颗加速器的预览。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "d26b5dbbd169",
@@ -1406,11 +1433,12 @@
       "title": "Announcements Newsroom Architecture Tenstorrent Releases Open Source Beta of the Open Chiplet Atlas® (OCA) Harness Oct 22, 2026",
       "url": "https://tenstorrent.com/newsroom/tenstorrent-releases-open-source-beta-of-the-oca-harness",
       "discoveredAt": "2026-10-23T06:04:48.735Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "chip"
       ],
-      "reviewNote": ""
+      "reviewNote": "OCA Harness 是芯粒互操作设计框架的测试版，未增加具体 Blackhole 产品或板卡参数。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "0d299af9f60b",
@@ -1419,11 +1447,12 @@
       "title": "AI infrastructure Introducing Agent Compute Engine and expanded agent governance By The Google Cloud infrastructure team • 7-minute read",
       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
       "discoveredAt": "2026-10-23T06:04:48.735Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI infrastructure"
       ],
-      "reviewNote": ""
+      "reviewNote": "Agent Compute Engine 是运行智能体工具的计算服务，写时复制属于主机虚拟机的内存管理。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "cfdc2639bf91",
@@ -1432,11 +1461,12 @@
       "title": "AI infrastructure Inside Agent Compute Engine: Building the compute foundation for the agentic era By Ramanathan Venkatapathy • 18-minute read",
       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive",
       "discoveredAt": "2026-10-23T06:04:48.735Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI infrastructure"
       ],
-      "reviewNote": ""
+      "reviewNote": "Agent Compute Engine 架构解析聚焦智能体执行环境，未新增 TPU、GPU 或其缓存分层证据。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "cf174516b3d8",
@@ -1445,11 +1475,12 @@
       "title": "[AI Infrastructure Insight] How AI infrastructure will be designed for the future Oct 22, 2026",
       "url": "https://news.skhynix.com/en/ai-infrastructure-insight-ep4/",
       "discoveredAt": "2026-10-22T06:09:23.887Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "介绍从服务器到数据中心的协同设计趋势，没有独立的芯片、模组或机架配置更新。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "622e369dec5f",
@@ -1458,11 +1489,12 @@
       "title": "AI infrastructure Hardware-backed security at global scale: Confidential G4 with NVIDIA Blackwell is GA By Meghna Sreenivasan • 4-minute read",
       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/confidential-g4-gpus-are-ga",
       "discoveredAt": "2026-10-22T06:09:23.887Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI infrastructure"
       ],
-      "reviewNote": ""
+      "reviewNote": "Confidential G4 的正式可用范围和保密计算能力更新，未对现有加速器档案提供新规格或内存配置。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "feebe41d9f24",
@@ -1497,12 +1529,13 @@
       "title": "[AI Ecosystem] The semiconductor paradigm shifts toward memory Oct 21, 2026",
       "url": "https://news.skhynix.com/en/ai-ecosystem-series-ep4/",
       "discoveredAt": "2026-10-21T06:06:09.589Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "Transformer 内存层次科普。HBM4E 具体状态与指标采用厂商样品公告。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "8a14a92d09a1",
@@ -1511,11 +1544,12 @@
       "title": "llm-d 1.0 hardens open-source AI inference for day 2 production operations",
       "url": "https://research.ibm.com/blog/llmd-1-0-is-ready-for-production-inference-serving",
       "discoveredAt": "2026-10-21T06:06:09.589Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "将 llm-d 中前缀路由、KV 卸载与预填充解码分离的配合收录到 KV Cache 专题。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "ae2a1d7be061",
@@ -1551,11 +1585,12 @@
       "title": "Jul 22, 2025 How Meta keeps its AI hardware reliable",
       "url": "https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/",
       "discoveredAt": "2026-10-20T06:06:14.013Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "2025 年的集群可靠性与训练恢复经验，未指向 MTIA 300 的新配置。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "ac3ead8662fb",
@@ -1577,11 +1612,12 @@
       "title": "Sep 29, 2025 Meta’s Infrastructure Evolution and the Advent of AI",
       "url": "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
       "discoveredAt": "2026-10-20T06:06:14.013Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "2025 年数据中心基础设施回顾，未给出 MTIA 300 的存储或部署增量。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "07ba5258ec92",
@@ -1590,11 +1626,12 @@
       "title": "AI infrastructure Day 0 support for Reflection’s Beam on Google Cloud: 5x faster perf with llm-d and NVIDIA Dynamo By Injae Kwak • 8-minute read",
       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/day-0-support-with-5x-perf-for-reflection-beam-on-google-cloud",
       "discoveredAt": "2026-10-17T05:39:42.805Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI infrastructure"
       ],
-      "reviewNote": ""
+      "reviewNote": "以 Beam 的两种部署为例说明主机 DRAM 和 NVMe 分层，不将整套服务优化的性能收益归因于单个组件。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "cd39de505018",
@@ -1643,11 +1680,12 @@
       "title": "Preparing chip designers for the nanostack era",
       "url": "https://research.ibm.com/blog/preparing-chip-designers-for-the-nanostack-era",
       "discoveredAt": "2026-10-14T06:12:58.804Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "chip"
       ],
-      "reviewNote": ""
+      "reviewNote": "IBM 三维晶体管设计方法研究，未落实到特定 AI 加速器或内存架构。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "67f85c60691d",
@@ -1656,12 +1694,13 @@
       "title": "Making AI-driven chip design affordable with open agent factories and distributed inference at scale",
       "url": "https://research.ibm.com/blog/open-agent-factories-and-distributed-inference-for-chip-design",
       "discoveredAt": "2026-10-14T06:12:58.804Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "chip",
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "用分布式推理进行量子纠错硬件设计的应用案例，其成本数据无法归属到单一加速器。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "a1beca24bb9b",
@@ -1710,11 +1749,12 @@
       "title": "How distributed inference keeps large AI models moving",
       "url": "https://research.ibm.com/blog/distributed-inference",
       "discoveredAt": "2026-10-13T07:47:47.559Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "补入 llm-d 综合共享前缀与实例负载做路由选择的机制。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "26d8c2c13f5e",
@@ -1763,11 +1803,12 @@
       "title": "OCP Summit 2026: Powering AI with Open Innovations in Scale-Up, Scale-Out, and Scale-Across Networks",
       "url": "https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/",
       "discoveredAt": "2026-10-13T07:47:47.559Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 Tahan 的 51.2 Tb/s 交换容量与每颗 MTIA 300 的 6.4 Tb/s 架内连接。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "5b6e1d7f7037",
@@ -1776,11 +1817,12 @@
       "title": "Data Centers Scaling Sandboxed Agentic AI on Xeon CPUs October 08,2026",
       "url": "https://newsroom.intel.com/content/www/us/en/newsroom/news/data-center/scaling-sandboxed-agentic-ai-xeon-6.html",
       "discoveredAt": "2026-10-09T07:27:52.771Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Xe"
       ],
-      "reviewNote": ""
+      "reviewNote": "原入口失效，已改用 www.intel.com 同路径核对。Xeon 6 运行隔离环境的创建时延与吞吐属于主机指标。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "2564ff8cc463",
@@ -1802,11 +1844,12 @@
       "title": "Data Centers Boosting Agentic AI Throughput with Intel® Xeon® CPUs October 06,2026",
       "url": "https://newsroom.intel.com/content/www/us/en/newsroom/news/data-center/boosting-agentic-ai-throughput-with-intel-xeon-cpus.html",
       "discoveredAt": "2026-10-07T07:18:22.499Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Xe"
       ],
-      "reviewNote": ""
+      "reviewNote": "以 www.intel.com 同路径复核。Terminal-Bench 多任务并发测试衡量 CPU 执行效率，无单独加速器规格。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "925a94d6d264",
@@ -1841,11 +1884,12 @@
       "title": "[AI Ecosystem] Redesigning infrastructure: Why architecture determines performance Oct 2, 2026",
       "url": "https://news.skhynix.com/en/ai-ecosystem-series-ep3/",
       "discoveredAt": "2026-10-02T07:03:51.804Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "数据移动、近存计算和互联的背景综述，现有各专题已有相应机制，未见新产品证据。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "ad25903ce5e3",
@@ -1894,11 +1938,12 @@
       "title": "Newsroom Announcements Tenstorrent and Smallest.ai Partner to Bring Production-Grade Voice AI On-Prem Oct 1, 2026",
       "url": "https://tenstorrent.com/newsroom/tenstorrent-and-smallestai-partner-to-bring-production-grade-voice-ai-on-prem",
       "discoveredAt": "2026-10-02T07:03:51.804Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 Smallest.ai Lightning V2 在 Galaxy Blackhole 的语音合成部署支持。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "9c486db49df6",
@@ -1921,12 +1966,13 @@
       "title": "AI Accelerators",
       "url": "https://www.marvell.com/products/custom-ai-accelerators.html",
       "discoveredAt": "2026-10-01T07:13:44.281Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "AI",
         "accelerator"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 Marvell 的定制 SRAM 和芯粒互联 IP。容量上限 6 Gb 按比特标注，独立于客户芯片规格。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "d8b50c41f7e9",
@@ -1975,11 +2021,12 @@
       "title": "[AI infrastructure insight] Why power and cooling have become the next challenge for AI data centers Sep 30, 2026",
       "url": "https://news.skhynix.com/en/ai-infrastructure-insight-ep3/",
       "discoveredAt": "2026-09-30T06:48:56.763Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "数据中心供电与散热综述，设施功耗不能用来更新芯片或板卡功耗。",
+      "reviewedAt": "2026-12-13"
     },
     {
       "id": "8bfd1d8d654d",
