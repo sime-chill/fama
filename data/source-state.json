@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-12T15:39:20.230Z",
+  "lastScanAt": "2026-12-13T14:31:06.078Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -447,10 +447,11 @@
       ]
     },
     "skhynix-newsroom": {
-      "fingerprint": "18dcb1a298be9a1df64de04c1e6332862b3a655bed28397c0e876d7e2620642b",
-      "updatedAt": "2026-12-10T15:26:18.756Z",
+      "fingerprint": "5fe5cdf0853c3f6a1c5fe1821770eee5f115e8ef9bcb373618b9ab96d423df23",
+      "updatedAt": "2026-12-13T14:31:06.078Z",
       "seenUrls": [
         "https://news.skhynix.com/en/category/tech-and-ai/",
+        "https://news.skhynix.com/en/tag/ai-semiconductor",
         "https://news.skhynix.com/en/category/tech-and-ai",
         "https://news.skhynix.com/en/tech-note-series-ep4/",
         "https://news.skhynix.com/en/tag/ai-memory",
@@ -461,8 +462,8 @@
         "https://news.skhynix.com/en/tag/ai-ecosystem",
         "https://news.skhynix.com/en/tag/ai-data-center",
         "https://news.skhynix.com/en/iec-61508-certification-2026/",
-        "https://news.skhynix.com/en/tag/ai-semiconductor",
-        "https://news.skhynix.com/en/tag/sustainability",
+        "https://news.skhynix.com/en/tag/ai-semiconductor/",
+        "https://news.skhynix.com/en/tag/hbm4/",
         "https://news.skhynix.com/en/tag/ai-memory/",
         "https://news.skhynix.com/en/tag/hbm/",
         "https://news.skhynix.com/en/tag/physical-ai/",
@@ -470,7 +471,6 @@
         "https://news.skhynix.com/en/tag/ai-data/",
         "https://news.skhynix.com/en/tag/ai-data-center/",
         "https://news.skhynix.com/en/tag/ai-ecosystem/",
-        "https://news.skhynix.com/en/tag/ai-semiconductor/",
         "https://news.skhynix.com/en/tag/ai-system/",
         "https://news.skhynix.com/en/tag/sustainability/",
         "https://news.skhynix.com/en/tech-note-series-ep3/",
@@ -480,7 +480,6 @@
         "https://news.skhynix.com/en/tag/agentic-ai/",
         "https://news.skhynix.com/en/tag/ai-infrastructure/",
         "https://news.skhynix.com/en/tag/ai-infrastructure-insight/",
-        "https://news.skhynix.com/en/ai-ecosystem-series-ep4/",
         "https://news.skhynix.com/en/series/tech-note-series",
         "https://news.skhynix.com/en/series/global-ai-company-dram",
         "https://news.skhynix.com/en/series/global-ai-company-hbm",

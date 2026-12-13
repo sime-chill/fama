@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T15:39:20.230Z",
+  "generatedAt": "2026-12-13T14:31:06.078Z",
   "items": [
+    {
+      "id": "eb6bf26095c0",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "HBM4",
+      "url": "https://news.skhynix.com/en/tag/hbm4/",
+      "discoveredAt": "2026-12-13T14:31:06.078Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "HBM"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "ff33345131db",
       "sourceId": "skhynix-newsroom",
