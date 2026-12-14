@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-13T14:31:06.078Z",
+  "lastScanAt": "2026-12-14T15:47:32.189Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -532,8 +532,8 @@
       ]
     },
     "nvidia-blog": {
-      "fingerprint": "304024e5ccf0c31d67b573da6bd36a126e0c05642ac0482d891fa9e8d0364f45",
-      "updatedAt": "2026-12-02T22:48:27.517Z",
+      "fingerprint": "092f8f977582477de7af6cb27ba4886022955c5cb21d7151850b9b1035c9d53f",
+      "updatedAt": "2026-12-14T15:47:32.189Z",
       "seenUrls": [
         "https://blogs.nvidia.com/search/?q=NVIDIA%20Vera%20Rubin&",
         "https://blogs.nvidia.com/search/?q=Inference%20performance&",
