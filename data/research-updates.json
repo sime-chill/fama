@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-13",
-  "scope": "复核 12 月 12 日扫描后的 47 条待审线索及相关一手资料。新增昇腾 950PR 和 KV Cache 分层专题，补齐 MTIA 300、950DT、MI400 系列、Corsair、Galaxy 与 SN50 的硬件和部署细节，更新 HBM4E、LPDDR5X 及厂商路线。",
+  "verifiedAt": "2026-12-14",
+  "scope": "核对平头哥真武系列、阿里云灵骏实例和 MiniMax M4 的部署说明，复核 SK hynix HBM4 标签页。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -16,8 +16,26 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。此次通过产品表、架构白皮书、会议论文、工程博客和开源项目补核。队列清空仅表示已有候选完成审核，未披露的功耗、配置差异和后续供货仍需跟踪。",
+  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。M890 的片间带宽与显存带宽分开记录，V900 的量产时间仍为厂商计划。",
   "items": [
+    {
+      "title": "阿里云在中卫商用真武 M890 超节点",
+      "summary": "新增 M890 档案。对照 M890P 与 M890L 的单卡容量、八卡裸金属和 64 卡超节点，区分 ICN 互联与显存带宽。",
+      "url": "https://help.aliyun.com/zh/document_detail/3181606.html",
+      "sourceId": "thead-zhenwu",
+      "publisher": "阿里云",
+      "kind": "新增芯片",
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "title": "平头哥公布下一代真武 V900",
+      "summary": "厂商路线补入 216 GB 单卡显存与 1,200 GB/s 片间互联，量产和商用计划为 2027 年第一季度。",
+      "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy?_p_lc=1",
+      "sourceId": "thead-zhenwu",
+      "publisher": "Alibaba Cloud",
+      "kind": "厂商路线",
+      "publishedAt": "2026-09-22"
+    },
     {
       "title": "MiniMax 开源 MFlashKV，提前两层读取历史 KV",
       "summary": "新增 KV Cache 分层与 SSD 预取专题。M4 在 HBM 中保留索引与热点块，其他块按需从 NVMe 调入。区分多机 GPU 存储池实验和昇腾 950DT 本地 SSD 通路。",
@@ -541,9 +559,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-13",
-    "accepted": 18,
-    "rejected": 29,
+    "reviewedAt": "2026-12-14",
+    "accepted": 0,
+    "rejected": 1,
     "pending": 0,
     "pendingTotal": 0
   }

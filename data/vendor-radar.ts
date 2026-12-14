@@ -12,6 +12,16 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: '平头哥',
+    region: '中国',
+    platform: '真武 810E / M890 / V900',
+    focus: 'M890 通过 ICN 连接 64 张卡。下一代 V900 计划将每卡片间互联带宽从 800 GB/s 提高到 1,200 GB/s。',
+    memoryPath: '810E 单卡 96 GB，M890L / P 分别为 96 / 144 GB，V900 公布的单卡容量为 216 GB。',
+    status: 'M890 已商用 · V900 计划 2027 年第一季度量产并商用',
+    officialUrl: 'https://www.alibabacloud.com/en/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy?_p_lc=1',
+    chipId: 'thead-zhenwu-m890',
+  },
+  {
     vendor: 'AWS',
     region: '美国',
     platform: 'Trainium3SR / Trainium4',

@@ -9,11 +9,12 @@
       "title": "HBM4",
       "url": "https://news.skhynix.com/en/tag/hbm4/",
       "discoveredAt": "2026-12-13T14:31:06.078Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "HBM"
       ],
-      "reviewNote": ""
+      "reviewNote": "SK hynix 的 HBM4 标签索引，汇集既有文章，没有独立的新规格或交付公告。",
+      "reviewedAt": "2026-12-14"
     },
     {
       "id": "ff33345131db",
