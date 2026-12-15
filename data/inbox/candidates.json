@@ -1,7 +1,100 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T15:47:32.189Z",
+  "generatedAt": "2026-12-15T20:24:08.514Z",
   "items": [
+    {
+      "id": "3ff913bd13ca",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "AI Semiconductors",
+      "url": "https://news.skhynix.com/en/tag/ai-semiconductors/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "c6b24d967b66",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "AI Semiconductors",
+      "url": "https://news.skhynix.com/en/tag/ai-semiconductors",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "32376af96483",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote Dec 15, 2026",
+      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory",
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "caaa8a69287e",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA Blog",
+      "title": "As AI Increases Demands on Memory, Storage Steps Up",
+      "url": "https://blogs.nvidia.com/blog/ai-storage-fms/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "e48051438706",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix Newsroom",
+      "title": "Read More &gt;",
+      "url": "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Corsair"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "3b9811836740",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix Newsroom",
+      "title": "View Coverage ↗",
+      "url": "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "inference"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "be583807d69a",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix Newsroom",
+      "title": "View Coverage ↗",
+      "url": "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
+      "discoveredAt": "2026-12-15T20:24:08.514Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Raptor",
+        "inference"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "eb6bf26095c0",
       "sourceId": "skhynix-newsroom",
