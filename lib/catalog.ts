@@ -85,6 +85,7 @@ const legacyChips: ChipRecord[] = [
     workload: 'Agentic AI / 长上下文 / MoE',
     oneLiner: '把 HBM4、TMA 与 NVLink 6 组合成面向长上下文 Agent 的机架级存储与通信域。',
     overview: [
+      '在 MLPerf Training v6.1 的 Qwen3.5 397B 强化学习测试中，英伟达把负责预填充的 8 张 Rubin 分成两组，每组 4 张。与单组 8 卡相比，上下文处理耗时缩短 35%。每个请求只用一张卡做预填充，分组后排队和跨卡通信都减少了。',
       '2026 年 12 月 1 日，NVIDIA 与 AWS 宣布 P7 系列正式可用。P7-VeraRubin UltraServer 配备 72 颗 GPU，每颗最高 288 GB HBM4、19.2 TB/s。AWS 列出的整机总量为 20.7 TB、1,400 TB/s 和 2,520 PFLOPS 稠密 FP4。',
       '同批推出的 p7-rubin.48xlarge 使用 Xeon 6 主机和 8 颗 Rubin，每颗为 252 GB HBM4、最高 16 TB/s。实例合计 2,016 GB、130 TB/s 和 270 PFLOPS 稠密 FP4。汇总数据沿用 AWS 表中数值。',
       'NVIDIA NVL72 液冷参考机架的 TDP 上限为 227 kW。OCP 展示的 MGX 参考设计可支持 250 kW，这个数值描述机架供电能力。两项数据都不能用来推算 AWS 实例的实测功耗。',
@@ -126,6 +127,7 @@ const legacyChips: ChipRecord[] = [
       'MLPerf Endpoints 的相关结果仍标 provisional，需按模型和系统配置比较',
     ],
     officialSources: [
+      { title: 'Vera Rubin 上的 MLPerf Training v6.1 强化学习部署', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin', date: '2026-12-14', note: '第 3 步比较两种预填充服务布局。35% 指上下文处理时间的降幅，计算资源总数不变。' },
       { title: 'Amazon EC2 P7 instances', publisher: 'AWS', url: 'https://aws.amazon.com/ec2/instance-types/p7/', note: '区分 8 GPU 实例与 72 GPU UltraServer 的单 GPU 规格、聚合带宽与稠密精度。' },
       { title: 'Vera Rubin general availability on AWS', publisher: 'NVIDIA', url: 'https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/', date: '2026-12-01', note: '核对 P7 系列正式可用时间。' },
       { title: 'Vera Rubin NVL72 system hardware', publisher: 'NVIDIA', url: 'https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware', note: '核对参考机架的液冷配置与 TDP 上限。' },
@@ -182,7 +184,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'NVIDIA Vera Rubin：已知规格与系统边界', publisher: 'SiliconReport', url: 'https://www.siliconreport.com/nvidia-vera-rubin-everything-we-know-33727d4d', date: '2026-07', note: '从机架级容量与带宽理解 Rubin；非官方，需与 NVIDIA 规格交叉核验。' },
     ],
-    lastVerified: '2026-12-12',
+    lastVerified: '2026-12-15',
   },
   {
     id: 'nvidia-b200',
@@ -825,6 +827,8 @@ export const memoryTopics: MemoryTopic[] = [
       'SK 海力士采用改进型 MR-MUF 封装工艺。在多层芯片之间填充保护材料，有助于保持堆叠结构稳定并改善散热。',
     ],
     aiRole: [
+      '在 IEDM 2026 上，SK 海力士提出把存储阵列和外围电路分开制造，再将两片晶圆键合。这样，读写电路不必经受制造存储单元的高温工序，同一种阵列可以搭配针对训练或推理定制的外围电路。',
+      '厂商已在垂直栅 DRAM 上将外围电路置于存储阵列上方，在 4D NAND 上则放在下方。下一步是把封装、散热和系统架构一起优化。这条研究路线尚未对应到具体的 HBM 型号。',
       '美光于 2026 年第一季度批量出货 36 GB HBM4。三星和 SK 海力士分别于 5 月 29 日、6 月 18 日宣布向客户交付 48 GB HBM4E 样品。两份公告均未确认 HBM4E 大规模量产。',
       'Marvell 的定制 HBM 方案把内存控制器从加速器移到每堆 DRAM 底部，用较窄的芯粒互连接口替代加速器边缘的宽 HBM 接口。省下的边缘空间可以布置更多堆栈，但必须处理 DRAM 下方新增热源。',
       '2026 年 11 月，SK 海力士在 SC26 展示了用多个可计算的定制 HBM 组成的阵列。标准 HBM4 和 HBM4E 仍需按各自的产品资料核对。',
@@ -834,12 +838,15 @@ export const memoryTopics: MemoryTopic[] = [
       '容量决定模型驻留与 batch，上行带宽决定 memory-bound token 速度。',
     ],
     tradeoffs: [
+      'SK 海力士报告，联合优化器件、工艺和电路设计（DTCO），相比只改进晶体管可把存储 I/O 最高速率提高约 15%。这项对比没有测量 HBM 整堆带宽。',
       '定制逻辑基底、cHBM Array 与标准 HBM 产品需分开核对；展示不能替代供货和性能证据。',
       '先进封装产能、良率与散热共同抬高成本。',
       '每字节成本显著高于 DDR/LPDDR/Flash。',
       '算力增长仍快于带宽增长，需要缓存、量化和 kernel 融合。',
     ],
     officialSources: [
+      { title: 'IEDM 2026：从器件工艺到统一 AI 存储平台', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/keynote-speech-in-iedm-2026/', date: '2026-12-15', note: '核对晶圆键合、外围电路的位置、DTCO 对照组和面向不同负载的设计路线。' },
+      { title: 'IEDM 2026 大会报告 1.2', publisher: 'IEEE IEDM', url: 'https://ieee-iedm.org/program/keynote/', date: '2026-12-14', note: '旧金山当地 12 月 14 日由 Yunik Son 作大会报告，厂商次日刊发文章。' },
       { title: 'Samsung begins shipment of HBM4E samples', publisher: 'Samsung Electronics', url: 'https://news.samsung.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples', date: '2026-05-29', note: '核对 48 GB 样品、工艺、稳定速率与单堆带宽。8 层和 16 层版本仍属规划。' },
       { title: 'SK hynix ships 12-layer HBM4E samples', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/', date: '2026-06-18', note: '核对 48 GB、每引脚速率上限和 Advanced MR-MUF 封装。' },
       { title: 'Custom HBM base die, power and thermals', publisher: 'Marvell', url: 'https://www.marvell.com/blogs/custom-hbm-system-base-die-power-thermals-ai-accelerators.html', date: '2026-11-17', note: '内存控制器位置、芯粒互联和热设计取舍，属于定制架构方案。' },
@@ -880,7 +887,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'HBM4 走向定制逻辑基底：要关注什么', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/samsung-teases-new-hbm5-with-twice-the-performance-of-hbm4e-ambitious-data-transfer-rates-could-hint-at-4-096-bit-interface', date: '2026-09', note: '追踪 HBM4E / HBM5 路线；新闻分析，需与厂商资料交叉阅读。' },
     ],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-15',
   },
   {
     id: 'lpddr',
@@ -990,6 +997,59 @@ export const memoryTopics: MemoryTopic[] = [
     lastVerified: '2026-09-29',
   },
   {
+    id: 'ufs',
+    name: 'UFS 5.0 与端侧 AI',
+    fullName: 'Universal Flash Storage',
+    maturity: '三星已公布产品 · 原计划 2026 年第四季度量产，进度待确认',
+    accent: '#8cccf0',
+    headline: '手机加载大模型，既要读得快，也要找得到分散的权重',
+    summary: 'UFS 是手机里断电后仍能保存文件的闪存。模型启动时，系统从这里把权重读入运行内存。连续读取大文件和频繁查找分散的小块数据，考验的是两种不同的能力。',
+    keyMetrics: [
+      { label: '三星 UFS 5.0', value: '最高 1 TB' },
+      { label: '顺序读 / 写', value: '最高 10.8 / 9.5 GB/s' },
+      { label: '每通道信号速率', value: '最高 48 Gb/s' },
+      { label: '大范围随机读', value: '最高为三星 UFS 4.1 的 3.4 倍' },
+    ],
+    howItWorks: [
+      'M-PHY 6.0 使用 PAM4。原先只有高低两种信号，每个符号传 1 比特；现在分成四个电平，每个符号传 2 比特，无需增加物理通道。',
+      '电平间距缩小，信号更容易被误读。发送端通过均衡训练（EQTR）调整信号，UniPro 3.0 负责检查并纠正传输错误。',
+      '定位分散的权重时，控制器要把逻辑地址映射到闪存位置。三星根据访问模式动态分配有限的片上缓冲空间，改善跨大范围地址的随机读取。',
+    ],
+    aiRole: [
+      '顺序读速度影响大文件载入；分散读取权重时，地址映射和随机访问更关键。三星在大地址范围的随机读测试中测得最高为上一代的 3.4 倍。',
+      '运行内存紧张时，系统可能频繁换入换出数据。三星采用每个单元只存一位的 SLC 高速存储技术，缓解反复搬移造成的性能下降。',
+    ],
+    tradeoffs: [
+      '48 Gb/s 是单通道的比特率，10.8 GB/s 是产品的顺序读取速度。两者单位和测试层次都不同。',
+      '在顺序读取性能相同的条件下，三星给出的能效较自家 UFS 4.1 提高约 40%。整机续航还受处理器和屏幕等部件影响。',
+      '模型常驻 LPDDR 后，每生成一个 token 通常不必重读模型文件。闪存提速不能直接换算成生成速度。',
+    ],
+    officialSources: [
+      {
+        title: 'UFS 5.0: Storage optimized for on-device AI',
+        publisher: 'Samsung Semiconductor',
+        url: 'https://news.samsungsemiconductor.com/global/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-next-generation-storage-solution-optimized-for-on-device-ai/',
+        date: '2026-12-15',
+        note: '开发团队说明四电平传输、均衡训练、地址映射与大范围随机读测试。',
+      },
+      {
+        title: 'UFS 5.0 产品规格与对照条件',
+        publisher: 'Samsung Semiconductor',
+        url: 'https://semiconductor.samsung.com/estorage/ufs/ufs-5-0/',
+        note: '对照产品为三星 UFS 4.1，脚注 2 限定两者顺序读取性能相同。',
+      },
+      {
+        title: 'Samsung unveils UFS 5.0 for next-generation on-device AI',
+        publisher: 'Samsung Semiconductor',
+        url: 'https://news.samsungsemiconductor.com/global/samsung-unveils-industrys-most-powerful-ufs-5-0-solution-for-next-gen-on-device-ai-applications/',
+        date: '2026-06-23',
+        note: '最初发布的容量和量产计划。12 月技术访谈没有确认实际出货时间。',
+      },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-15',
+  },
+  {
     id: 'kv-cache',
     name: 'KV Cache 分层与 SSD 预取',
     fullName: 'Tiered Key-Value Cache for Inference',
@@ -1010,6 +1070,8 @@ export const memoryTopics: MemoryTopic[] = [
       '多机还可以共享存储。NVIDIA CMX 用 BlueField-4 和以太网连接闪存池，提前把驱逐出显存和主存的上下文调回计算节点。共享池的网络带宽和本地显存带宽属于不同层次。',
     ],
     aiRole: [
+      '英伟达在 Vera Rubin 上运行 Qwen3.5 397B 的 GRPO 测试时，4 张卡刚好能容纳一份模型权重和活跃会话的 KV。用两组 4 卡并行服务，比单组 8 卡的上下文处理耗时少 35%。这里的 8 卡只负责预填充。',
+      '上述 56 卡和 64 卡方案分开处理预填充与解码；同一测试扩展到 1,024 卡时，两阶段改在同一组副本上运行。是否拆分取决于缓存驻留需求和排队时间。',
       'Google Cloud 的 Beam 部署案例用 vLLM OffloadingConnector 或 SGLang HiCache 管理分层缓存。测试分别采用 GB300 和 RTX PRO 6000 平台，性能变化还受并发数、路由和推测解码影响。',
       'MiniMax 的 M4 技术报告使用四个存储节点、32 块 NVMe SSD，回放 DeepSWE 编程会话。在 768 个并发会话且完整 KV 仍能放入 HBM 时，SSD 方案的系统吞吐约为每秒 38,500 个 token，全 HBM 对照约为 38,800 个。',
       '报告中的多机 GPU 实验与昇腾适配分开看。开源实现支持 950DT 的向量核经 UDMA 对本地 NVMe SSD 发起批量读写，前述吞吐不代表该 NPU 的实测性能。',
@@ -1020,6 +1082,7 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      { title: 'Vera Rubin 上的 MLPerf Training v6.1 强化学习部署', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin', date: '2026-12-14', note: '第 3 步比较两种预填充服务布局。35% 指上下文处理时间的降幅，计算资源总数不变。' },
       { title: 'MFlashKV 开源与昇腾适配', publisher: 'MiniMax', url: 'https://www.minimax.io/blog/mflashkv-open', date: '2026-12-07', note: '核对两层预取、KV 存储池和 950DT 的本地 SSD 通路。' },
       { title: 'MFlashKV — Sparse Attention Serving', publisher: 'MiniMax、北京大学等', url: 'https://github.com/MiniMax-AI/MFlashKV/blob/main/docs/MFlashKV-MiniMax.pdf', date: '2026-12', note: '技术报告第 5、8 节说明 4 KiB 粒度、DeepSWE 回放、存储配置及全 HBM 对照。' },
       { title: 'MiniMax M4 的 MSA2 与 MFlashKV', publisher: 'MiniMax', url: 'https://www.minimax.io/blog/m4', date: '2026-12-04', note: '解码期间保留索引与热点块的原理及部署平台。' },
@@ -1030,7 +1093,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-15',
   },
   {
     id: 'cxl',
@@ -1059,22 +1122,26 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     howItWorks: [
+      'Marvell 的第二代 Structera X 通过 PCIe 6.0 连接主机，另一端接六个内存通道。3406 支持最多 18 条 DDR4、合计 9 TB；3506 支持最多 12 条 DDR5、合计 6 TB。两组容量均按单个控制器计算。',
       'CXL 内存设备与主机、交换或多头控制器组成容量层，具体池化和共享能力由设备及软件共同决定。',
       'DCD 演示中，编排器与 Fabric Manager 为不同主机分配或回收容量；不意味着所有设备和 GPU 自动拥有统一缓存一致性。',
       'SK hynix SC26 展示将近期使用的 KV 放在 HBM / DRAM，将较晚召回的数据放入 CXL 池，并展示 DRAM + SSD 的混合容量方案。',
     ],
     aiRole: [
+      '同一控制器最多连接四台主机。多个推理服务可以共享一组内存的容量，用来放置暂时不活跃的 KV Cache。共享容量仍受主机接口带宽限制。',
       '为可复用 KV、embedding 或 token 数据提供 HBM 之外的容量与共享路径。',
       '缓解部分主机内存闲置、另一部分容量不足的资源碎片。',
       '把容量管理与数据搬移共同纳入服务调度；不预设对所有模型、上下文和并发均有同样收益。',
     ],
     tradeoffs: [
+      '这两款 CXL 3.2 控制器计划于 2027 年第一季度送样。芯片支持在线 LZ4 压缩，实际能多存多少数据取决于内容，物理内存容量不随压缩率改变。',
       '模组 / 链路带宽与 GPU HBM 带宽处于不同层级，不能直接相加。',
       '额外访问和迁移有延迟，收益取决于 KV 复用、预取和恢复成本。',
       '需核对主机平台、控制器、Linux / 软件栈支持以及一致性边界。',
       'CMM-DDR5、混合 DRAM / SSD、计算内存池和 cHBM 是不同方案；展示或 PoC 不代表全部量产。',
     ],
     officialSources: [
+      { title: 'Second-generation Structera X 3406 and 3506 CXL 3.2 memory expanders', publisher: 'Marvell', url: 'https://www.marvell.com/company/newsroom/marvell-structera-x-cxl-3-2-memory-expanders-ai-inference.html', date: '2026-10-12', note: '核对六通道、主机数量、每控制器 DIMM 配置及预计送样时间。' },
       {
         title: 'CXL memory systems at OCP Global Summit 2026',
         publisher: 'SK hynix',
@@ -1098,7 +1165,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-11-24',
+    lastVerified: '2026-12-15',
   },
 ];
 

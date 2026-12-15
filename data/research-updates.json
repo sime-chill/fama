@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-14",
-  "scope": "核对平头哥真武系列、阿里云灵骏实例和 MiniMax M4 的部署说明，复核 SK hynix HBM4 标签页。",
+  "verifiedAt": "2026-12-15",
+  "scope": "新增海光深算四号、Dragonfly AI250 和 UFS 5.0，补入 AI200 云端评估、Vera Rubin 的预填充测试、SK 海力士 IEDM 报告及 Marvell 六通道 CXL 控制器。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -16,8 +16,71 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。M890 的片间带宽与显存带宽分开记录，V900 的量产时间仍为厂商计划。",
+  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。本轮另行查阅厂商产品页、工程博客、正式公告与会议资料。深算四号规格限发布会展示配置，AI250 和第二代 Structera X 的送样日期仍为计划。",
   "items": [
+    {
+      "title": "海光深算四号已向部分客户交付工程样片",
+      "summary": "补入 DCU-4G、HSL 一致性互联和预填充与解码分离方案。发布会展示配置的 288 GB HBM3E、7.2 TB/s 与曙光 192 卡整柜数据分列。",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225725460.PDF",
+      "sourceId": "hygon-dcu",
+      "publisher": "海光信息",
+      "kind": "新增芯片",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "三星详解 UFS 5.0 如何加载端侧大模型",
+      "summary": "新增端侧闪存专题，解释 PAM4、地址映射和 SLC 在分散读取权重与频繁换入换出时各自的作用。",
+      "url": "https://news.samsungsemiconductor.com/global/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-next-generation-storage-solution-optimized-for-on-device-ai/",
+      "sourceId": "samsung-ufs",
+      "publisher": "Samsung Semiconductor",
+      "kind": "新增存储专题",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "SK 海力士提出按负载定制存储外围电路",
+      "summary": "补入 IEDM 大会报告，区分晶圆键合、设计与工艺协同优化的实验结果和具体 HBM 产品的带宽。",
+      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix",
+      "kind": "存储架构",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "英伟达披露 Vera Rubin 强化学习测试的缓存布局",
+      "summary": "Qwen3.5 397B 的预填充服务从单组 8 卡改成两组 4 卡，上下文处理时间缩短 35%。同时补入 KV Cache 专题，说明该配置对权重和缓存驻留的要求。",
+      "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "部署实测",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "Cirrascale 向部分客户开放 Dragonfly AI200 评估",
+      "summary": "更新云端评估范围。两代 Dragonfly 的单卡容量有产品规格支持，整柜容量在系列页与单品页间存在差异，暂不用于比较。",
+      "url": "https://www.qualcomm.com/news/releases/2026/11/qualcomm-and-cirrascale-collaborate-to-advance-next-generation--",
+      "sourceId": "qualcomm-datacenter",
+      "publisher": "Qualcomm",
+      "kind": "部署进展",
+      "publishedAt": "2026-11-17"
+    },
+    {
+      "title": "高通验证第一代 HBC，公布 AI250 送样计划",
+      "summary": "补入 Dragonfly AI250。区分 HBC 的读写与近存计算验证、加速卡的标称有效带宽和完整平台送样时间。",
+      "url": "https://www.qualcomm.com/news/onq/2026/11/qualcomm-hbc-validated-silicon-ai-inference",
+      "sourceId": "qualcomm-datacenter",
+      "publisher": "Qualcomm",
+      "kind": "新增芯片",
+      "publishedAt": "2026-11-02"
+    },
+    {
+      "title": "Marvell 发布第二代 Structera X 内存扩展控制器",
+      "summary": "在 CXL 专题中区分 3406 的 9 TB DDR4 和 3506 的 6 TB DDR5。两款均为单控制器上限，预计 2027 年第一季度送样。",
+      "url": "https://www.marvell.com/company/newsroom/marvell-structera-x-cxl-3-2-memory-expanders-ai-inference.html",
+      "sourceId": "marvell-custom-asic",
+      "publisher": "Marvell",
+      "kind": "存储架构",
+      "publishedAt": "2026-10-12"
+    },
     {
       "title": "阿里云在中卫商用真武 M890 超节点",
       "summary": "新增 M890 档案。对照 M890P 与 M890L 的单卡容量、八卡裸金属和 64 卡超节点，区分 ICN 互联与显存带宽。",
@@ -559,9 +622,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-14",
+    "reviewedAt": "2026-12-15",
     "accepted": 0,
-    "rejected": 1,
+    "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
   }

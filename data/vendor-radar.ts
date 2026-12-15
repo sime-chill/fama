@@ -12,6 +12,16 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: '海光信息',
+    region: '中国',
+    platform: '深算四号 DCU-4G',
+    focus: '多芯粒 DCU 通过 HSL 与海光 CPU 一致性互联。配套超节点支持将预填充和解码分开部署。',
+    memoryPath: '发布会展示的深算四号配备 288 GB HBM3E，带宽 7.2 TB/s。曙光 scaleX192 的 192 卡整柜合计 55.3 TB HBM。',
+    status: '已向部分客户提供工程样片',
+    officialUrl: 'https://static.cninfo.com.cn/finalpage/2026-12-15/1225725460.PDF',
+    chipId: 'hygon-dcu-4g',
+  },
+  {
     vendor: '平头哥',
     region: '中国',
     platform: '真武 810E / M890 / V900',
@@ -151,6 +161,15 @@ export const vendorRadar: VendorRadarEntry[] = [
   {
     vendor: 'Marvell',
     region: '美国',
+    platform: 'Structera X 3406 / 3506',
+    focus: '通过 CXL 3.2 为最多四台主机扩展内存，支持在线 LZ4 压缩。',
+    memoryPath: '单控制器提供六个通道。3406 最高支持 9 TB DDR4，3506 最高支持 6 TB DDR5。',
+    status: '计划 2027 年第一季度送样',
+    officialUrl: 'https://www.marvell.com/company/newsroom/marvell-structera-x-cxl-3-2-memory-expanders-ai-inference.html',
+  },
+  {
+    vendor: 'Marvell',
+    region: '美国',
     platform: 'Custom HBM / Custom AI Accelerators',
     focus: '云厂商定制加速器与连接芯片',
     memoryPath: '定制 HBM 基底可集成内存控制器。2 nm 高密度 SRAM IP 最高 6 Gb、3.75 GHz，芯粒接口每线双向合计 64 Gb/s。',
@@ -201,12 +220,21 @@ export const vendorRadar: VendorRadarEntry[] = [
   {
     vendor: 'Qualcomm',
     region: '美国',
-    platform: 'Dragonfly AI200 / AI250',
-    focus: '高容量数据中心推理',
-    memoryPath: '768 GB LPDDR5X / card · near-memory roadmap',
-    status: 'AI200 已有完整档案',
-    officialUrl:
-      'https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai200',
+    platform: 'Dragonfly AI250 / HBC Gen 1',
+    focus: '将 DRAM 与逻辑芯片键合，把部分解码计算放在数据附近，减少主芯片与内存之间的往返。',
+    memoryPath: '单卡 768 GB，高通标称有效带宽 133 TB/s。当前验证的是 HBC 硅片。',
+    status: 'AI250 预计 2027 年上半年送样',
+    officialUrl: 'https://www.qualcomm.com/news/onq/2026/11/qualcomm-hbc-validated-silicon-ai-inference',
+    chipId: 'qualcomm-dragonfly-ai250',
+  },
+  {
+    vendor: 'Qualcomm',
+    region: '美国',
+    platform: 'Dragonfly AI200',
+    focus: 'Cirrascale 向部分客户提供云端环境，用自有模型评估推理性能。',
+    memoryPath: '每卡 768 GB LPDDR5X，56 卡机架聚合带宽 0.414 PB/s。',
+    status: '部分客户可评估',
+    officialUrl: 'https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai200',
     chipId: 'qualcomm-dragonfly-ai200',
   },
   {
