@@ -407,7 +407,7 @@ export const latestChips: ChipRecord[] = [
     generation: 'SRAM DIMC · PCIe 卡',
     category: '近存计算',
     year: '2024',
-    status: '服务器 / SquadRack 已 GA；Squadron 向优先客户供货',
+    status: '服务器、SquadRack 与 Squadron 均已正式可用',
     confidence: '高',
     accent: '#ffbe81',
     process: '台积电 N6 · 单卡双封装、共 8 颗芯粒',
@@ -423,7 +423,7 @@ export const latestChips: ChipRecord[] = [
       'Corsair 于 2024-11-19 发布；本档案采用官方 PCIe 单卡规格，保留 Performance Memory 与 Capacity Memory 两种工作模式的差别。',
       '单卡 2 GB 片上内存提供 150 TB/s 带宽；最高 256 GB 容量内存为 400 GB/s。双卡、8 卡服务器与多机架 Squadron 指标均不能与单卡混用。',
       'd-Matrix 于 2026 年 6 月宣布 Corsair 进入量产，10 月宣布服务器和 SquadRack 正式可用。单个风冷 SquadRack 有 8 台服务器、64 张卡，共 128 GB SRAM，片上带宽合计 9.6 PB/s。',
-      '12 月 9 日公布的 Squadron 架构将最多 16 个 SquadRack 连在一起。满配 1,024 张卡，分布式 SRAM 合计 2 TB、153.6 PB/s。这里相加的是各卡本地读写能力，远端访问仍需经过以太网。',
+      '10 月时，Squadron 只向优先客户供货。12 月 9 日，d-Matrix 确认这套多机架系统已正式可用，最多连接 16 个 SquadRack。满配 1,024 张卡，分布式 SRAM 合计 2 TB、153.6 PB/s。这里相加的是各卡本地读写能力，远端访问仍需经过以太网。',
       '在 Demo Cloud 的 Qwen3.5-27B 推测解码示例中，两张 Corsair 先用小模型拟出候选 token，一张 H200 再用目标模型验证。该试用环境需申请。另一项 AFD 实验则把专家计算放在 Corsair 上，由 H100 处理注意力与 KV。',
       '本条目是已供货的 SRAM Corsair 平台；规划中的 Raptor / 3DIMC 是不同代际，不因 Corsair GA 而推定 Raptor 已量产。',
     ],
@@ -447,12 +447,12 @@ export const latestChips: ChipRecord[] = [
       {
         name: 'JetStream',
         role: '跨服务器交换',
-        detail: '每台服务器安装两块网卡，各连接 4 张 Corsair。数据到达就能触发后续计算，减少等待主机 CPU 下发指令的时间。',
+        detail: '每台服务器的两块 JetStream 网卡分属两颗主机 CPU，各连接 4 张 Corsair。收到数据后，卡可以直接开始计算，无需等主机再发指令。满配时，机架内每台扩展交换机的 32 个 400G 端口一半连接本架服务器，另一半用于跨架通信。',
       },
       {
         name: 'GPU HBM / KV',
         role: '异构服务中的另一种分工',
-        detail: 'AFD 示例由 GPU 管 attention 和 KV；Corsair 管专家计算，属于具体软件/网络配置。',
+        detail: '在 GPT-OSS-20B 的单请求测试中，一张 80 GB H100 保存 KV 并在每层选出 4 个专家。8 张 Corsair 的 16 GB SRAM 容纳全部 4 比特专家权重。JetStream 传输隐藏状态和计算结果，专家权重留在原地。',
       },
     ],
     memoryBottleneck: 'SRAM 的低时延优势以工作集能否驻留为前提；跨节点隐藏状态、KV 或 draft 传输会引入新的通信代价。',
@@ -462,11 +462,12 @@ export const latestChips: ChipRecord[] = [
       '单卡双 ASIC / 8 chiplet',
       'Performance / Capacity 双层内存',
       'Aviator',
-      'AFD / SpecDec 异构分工',
+      '在 1K 上下文的 GPT-OSS-20B 实验中，单张 H100 每生成一个 token 需要 2.59 毫秒。配合 8 张 Corsair 分担专家计算后降至 1.28 毫秒。这个对照增加了硬件资源，不能用来推算单卡提速。',
+      '词表输出层也分成 8 份。运行模型最后几层时，Corsair 从片外内存提前读取各自的分片。GPU 汇总候选结果后，卡上再恢复下一轮需要的权重。',
     ],
     watchItems: ['数值为单卡而非双卡或服务器', 'MXINT 等效算力不是未经说明的 FP8 指标', '600 W 为产品简表 TDP', '特定模型吞吐不外推为所有工作负载加速比'],
     officialSources: [
-      { title: 'Scaling Corsair from SquadRack to Squadron', publisher: 'd-Matrix', url: 'https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/', date: '2026-12-09', note: '区分服务器、机架与集群的分布式 SRAM 和传输路径。' },
+      { title: 'Scaling Corsair from SquadRack to Squadron', publisher: 'd-Matrix', url: 'https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/', date: '2026-12-09', note: '文章末段确认 Squadron 已正式可用；另核对满配机架内外的端口分配。' },
       { title: 'Corsair at Hot Chips 2025', publisher: 'd-Matrix', url: 'https://www.d-matrix.ai/wp-content/uploads/2025/10/hc2025.dmatrix.SudeepBhoja.v01.pdf', date: '2025-08', note: '第 6、17 页给出制程、LPDDR5、DMX Bridge 和权重与激活的存储位置。' },
       { title: 'Corsair enters full production', publisher: 'd-Matrix', url: 'https://www.d-matrix.ai/announcements/d-matrix-corsair-ai-inference-platform-enters-full-production-to-meet-customer-demand/', date: '2026-06-09', note: '核对 N6 制程和平台量产节点。' },
       { title: 'd-Matrix Demo Cloud', publisher: 'd-Matrix', url: 'https://www.d-matrix.ai/demo-cloud-low-latency-inference/', date: '2026-11-16', note: '核对试用方式和 Qwen3.5-27B 的两卡拟稿、一卡验证示例。' },
@@ -496,14 +497,14 @@ export const latestChips: ChipRecord[] = [
         publisher: 'd-Matrix',
         url: 'https://www.d-matrix.ai/announcements/squadron-compute-clusters/',
         date: '2026-10-12',
-        note: '区分服务器 / 机架 GA 与优先客户 Squadron 供货状态。',
+        note: '10 月时服务器与机架已正式可用，Squadron 先向优先客户交付。',
       },
       {
         title: 'Attention-FFN disaggregation with Corsair and H100',
         publisher: 'd-Matrix',
         url: 'https://www.d-matrix.ai/accelerating-ai-inference-with-attention-ffn-disaggregation/',
         date: '2026-10-12',
-        note: '8 卡 16 GB SRAM 的具体 AFD 配置；GPU 管 attention / KV，Corsair 管专家。',
+        note: '核对 1K 上下文的每 token 耗时、8 卡专家分配及词表输出层的片外预取。',
       },
       {
         title: 'Speculative decoding on Corsair',
@@ -514,7 +515,7 @@ export const latestChips: ChipRecord[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'tenstorrent-blackhole-p150',
@@ -1434,7 +1435,7 @@ export const latestChips: ChipRecord[] = [
     software: 'd-Matrix Aviator',
     workload: '低时延生成式 AI 推理',
     oneLiner:
-      '把定制 DRAM 直接堆在数字近存计算裸片上，目标是绕开 HBM PHY 的带宽与能耗边界。',
+      '把定制 DRAM 与计算裸片直接键合。相比把权重全放进片上 SRAM，独立的存储层可以容纳更多专家权重。',
     overview: [
       '2026-09-10 官方宣布 Raptor 将接入 NVIDIA NVLink Fusion 与 MGX 机架，计划于 2026 年底前流片；集成 MGX 的 Raptor XPU 初步供货预计在 2027 年第四季度。这里的日期属于路线图，不代表已量产。',
       '9 月 17 日官方进一步公布机架设计：18 个加速托盘，每托盘 8 颗 Raptor R4，合计 144 颗；每托盘 128 GB 3D DRAM，整柜约 2.3 TB，整柜聚合内存带宽 7.2 PB/s。均为规划系统口径，不是单芯片规格或量产实测。',
@@ -1451,23 +1452,22 @@ export const latestChips: ChipRecord[] = [
       {
         name: '3D Custom DRAM',
         role: '垂直高带宽权重层',
-        detail: '通过超细间距键合连接计算裸片，接口能效验证值约 0.4 pJ/bit。',
+        detail: '定制 DRAM 与计算裸片直接键合。Pavehawk 在电压、温度压力测试中最差约为 0.4 pJ/bit，Raptor 尚无量产实测。',
       },
       {
         name: 'NVLink Fusion / MGX',
         role: '容量与请求调度',
-        detail: '规划每柜 144 R4、9 个 scale-up switch trays；ConnectX-9 scale-out 为每托盘 3.2 Tb/s。该网络带宽不可与 7.2 PB/s 整柜内存聚合带宽混用。',
+        detail: '机架内通过 NVLink 扩展。机架间通过 ConnectX-9 与其他 GPU 或 Raptor 系统交换数据。',
       },
     ],
     memoryBottleneck:
       '工程难点转向 3D 热耦合、良率、定制 DRAM 供应和编译器对权重布局的管理。',
     memoryVerdict:
-      '这是本图谱最典型的“存储即架构”路线之一，但当前应该把 Pavehawk 实测与 Raptor 目标严格分层记录。',
+      'Pavehawk 验证了垂直互联的能耗，Raptor 的整机带宽仍是设计目标。权重能否常驻本地、请求是否需要跨架传送，都影响实际解码速度。',
     architecture: [
-      'Digital in-memory compute',
-      '3D custom DRAM',
-      'Hybrid bonding',
-      'Pavehawk validation vehicle',
+      '每个加速托盘规划两块板，每板 4 颗 R4 和 2 颗 NVFusion 芯片。18 个加速托盘通过 9 个交换托盘互联，托盘上的 Vera CPU 负责配置和管理。',
+      '在与 Rubin 配合的参考设计里，GPU 保管随上下文增长的 KV Cache，并把隐藏状态送往 Raptor。Raptor 在本地保留大小固定的前馈网络权重，算完专家结果再送回 GPU。',
+      '跨架交换走另一条路径：每托盘的 4 块 ConnectX-9 网卡合计 3.2 Tb/s。这个数字描述网络链路，不能与本地存储带宽相加。',
     ],
     watchItems: [
       '2026 年底流片及 Q4 2027 MGX 供货目标的兑现',
@@ -1480,7 +1480,7 @@ export const latestChips: ChipRecord[] = [
         publisher: 'd-Matrix',
         url: 'https://www.d-matrix.ai/frontier-class-ultra-low-latency-rack-scale-inference-with-raptor-xpus-and-nvlink-fusion/',
         date: '2026-09-17',
-        note: '公布 144 R4 / rack、128 GB / tray、约 2.3 TB 与 7.2 PB/s / rack 的规划；未宣告量产。',
+        note: '核对托盘配置、单架 144 颗 R4、2.3 TB 及 7.2 PB/s 规划值，以及与 Rubin 分担注意力和专家计算的参考设计。',
       },
       {
         title: 'd-Matrix Adopts NVIDIA NVLink Fusion Rackscale Infrastructure',
@@ -1520,7 +1520,7 @@ export const latestChips: ChipRecord[] = [
         note: 'Hot Chips 资料中的卡级容量、带宽与键合参数；按目标值使用。',
       },
     ],
-    lastVerified: '2026-09-29',
+    lastVerified: '2026-12-16',
   },
   {
     id: 'sambanova-sn50',

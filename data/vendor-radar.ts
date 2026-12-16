@@ -12,6 +12,24 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: '天数智芯',
+    region: '中国',
+    platform: 'CoreX GPU / ixfile',
+    focus: 'RLinf 已合入 CoreX GPU 支持。厂商在单机多卡上完成 π0.5 的 2 万步监督微调，再让原有 GPU 运行仿真、天数智芯 GPU 执行采样和策略更新，完成 600 步跨平台强化学习。',
+    memoryPath: '推理时，ixfile 可让 NVMe 直接读写显存中的 KV Cache。RLinf 的适配测试节点使用 16 张 32 GB BI-V150S，厂商两阶段训练未注明相同配置。',
+    status: 'RLinf 主线已合入 · ixfile 已接入 LMCache',
+    officialUrl: 'https://developer.iluvatar.com/news',
+  },
+  {
+    vendor: 'SK 海力士',
+    region: '韩国',
+    platform: 'AiM / AiMX',
+    focus: '把解码注意力交给 AiMX 加速卡。广播一条计算指令，让两组存储芯片同时处理各自的 KV Cache。',
+    memoryPath: '单 Rank 和双 Rank 的平均有效带宽分别为器件接口基线的 8.5 倍和 12.4 倍。该原型没有披露量产卡的容量与功耗。',
+    status: 'IEDM 2026 · 双 Rank 研究原型',
+    officialUrl: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=80',
+  },
+  {
     vendor: '海光信息',
     region: '中国',
     platform: '深算四号 DCU-4G',
@@ -210,11 +228,10 @@ export const vendorRadar: VendorRadarEntry[] = [
     vendor: 'd-Matrix',
     region: '美国',
     platform: 'Raptor 3DIMC',
-    focus: '数字近存计算推理',
-    memoryPath: '3D bonded custom DRAM',
-    status: '已有完整档案',
-    officialUrl:
-      'https://www.d-matrix.ai/going-vertical-why-we-created-a-3d-dram-solution-to-advance-low-latency-ai-inference/',
+    focus: 'Raptor 的参考设计用 3D DRAM 保存专家权重，GPU 负责注意力和 KV Cache。',
+    memoryPath: '规划每托盘 8 颗 R4、128 GB 定制 DRAM；单架共 18 个加速托盘，聚合存储带宽目标 7.2 PB/s。',
+    status: 'MGX 系统预计 2027 年第四季度开始供货',
+    officialUrl: 'https://www.d-matrix.ai/frontier-class-ultra-low-latency-rack-scale-inference-with-raptor-xpus-and-nvlink-fusion/',
     chipId: 'd-matrix-raptor-3dimc',
   },
   {
@@ -253,8 +270,8 @@ export const vendorRadar: VendorRadarEntry[] = [
     platform: 'Corsair / Squadron',
     focus: 'SRAM 数字存内计算与异构推理',
     memoryPath: '单卡 2 GB SRAM + 最高 256 GB LPDDR5。16 架 Squadron 合计 2 TB 分布式 SRAM。',
-    status: '服务器与 SquadRack 已正式可用 · Demo Cloud 需申请',
-    officialUrl: 'https://www.d-matrix.ai/announcements/squadron-compute-clusters/',
+    status: '服务器、SquadRack 和 Squadron 均已正式可用',
+    officialUrl: 'https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/',
     chipId: 'd-matrix-corsair',
   },
   {

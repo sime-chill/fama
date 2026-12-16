@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-15",
-  "scope": "新增海光深算四号、Dragonfly AI250 和 UFS 5.0，补入 AI200 云端评估、Vera Rubin 的预填充测试、SK 海力士 IEDM 报告及 Marvell 六通道 CXL 控制器。",
+  "verifiedAt": "2026-12-16",
+  "scope": "新增存内计算与近存计算专题，收录 IEDM 的注意力和混合专家原型。复核 7 条候选，更新 d-Matrix 供货与架构、Google Cloud A5X、GPU 存储直通和天数智芯的训练适配。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -16,8 +16,107 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "扫描失败与零链接清单来自 11 月 24 日的全量检查。本轮另行查阅厂商产品页、工程博客、正式公告与会议资料。深算四号规格限发布会展示配置，AI250 和第二代 Structera X 的送样日期仍为计划。",
+  "limitations": "扫描失败和零链接清单来自 11 月 24 日的全量检查。IEDM 结果按会议摘要记录；有效带宽、存储写入能耗与模型速度各有不同的对照条件。A5X 的带宽标注与参考机架资料不同，暂不采用。",
   "items": [
+    {
+      "title": "天数智芯验证跨平台机器人训练",
+      "summary": "在单机多卡上完成 π0.5 模型 2 万步监督微调，再由原有 GPU 运行仿真、天数智芯 GPU 采样和更新策略，完成 600 步强化学习。",
+      "url": "https://mp.weixin.qq.com/s/ctHlhWdTWPIozHRLB_Qy9g",
+      "sourceId": "iluvatar-corex",
+      "publisher": "天数智芯",
+      "kind": "厂商路线",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "IEDM：SK 海力士让两组存储芯片同时处理注意力",
+      "summary": "新增存内与近存计算专题。双 Rank AiMX 原型广播计算指令，两组存储芯片的平均有效带宽达到器件接口基线的 12.4 倍。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=80",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "IEEE IEDM",
+      "kind": "新增存储专题",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "三层 KV Cache 与铁电存算阵列",
+      "summary": "北京大学与中科院上海微系统所按访问热度分配 KV。中科院微电子所用两种铁电阵列分担频繁更新的 KV 和少改写的模型权重。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=79",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "存算研究",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "混合专家模型如何少搬运权重和中间结果",
+      "summary": "北京大学与长江存储用分段开关在 3D NAND 内选择专家；清华大学等团队把计算、片上网络和专家选择垂直集成。两者均为研究方案。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=81",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "存算研究",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "RLinf 合入 CoreX GPU 支持",
+      "summary": "项目记录列出 16 张 32 GB BI-V150S 的测试节点，其中 8 张用于 200 步微调测试。该测试与天数智芯 12 月 16 日公布的训练验证分开记录。",
+      "url": "https://github.com/RLinf/RLinf/pull/1966",
+      "sourceId": "iluvatar-corex",
+      "publisher": "RLinf",
+      "kind": "软件适配",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "d-Matrix 确认 Squadron 正式可用",
+      "summary": "10 月先向优先客户供货，12 月 9 日确认已正式可用。满配 16 架共 1,024 张 Corsair，合计 2 TB SRAM、153.6 PB/s 本地读写带宽，跨架通信通过 JetStream 网络。",
+      "url": "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix",
+      "kind": "架构与系统",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "天数智芯用 ixfile 从 SSD 恢复 KV Cache",
+      "summary": "单请求 LongQA 测试中，普通文件读取与直通显存两条路径的首个 token 等待时间分别为 1.226 秒和 0.813 秒。另列无缓存基线，避免把少做的预填充算成读盘提速。",
+      "url": "https://mp.weixin.qq.com/s/SAkTZjIKA9Yr_T-2RYhYaA",
+      "sourceId": "iluvatar-corex",
+      "publisher": "天数智芯",
+      "kind": "存储直通",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Google Cloud A5X 的显存、主机内存与本地 SSD",
+      "summary": "补充 11 月 6 日正式可用的 A5X 裸金属实例：四颗 Rubin 合计 1,152 GB HBM4，另有 1,440 GB 主机内存和 48,000 GiB 本地 NVMe 存储。",
+      "url": "https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#a5x-machine-type",
+      "sourceId": "google-cloud-ai-infra",
+      "publisher": "Google Cloud",
+      "kind": "部署规格",
+      "publishedAt": "2026-11-06"
+    },
+    {
+      "title": "Corsair 与 H100 如何分担专家计算",
+      "summary": "GPT-OSS-20B 的 4 比特专家权重放在 8 张 Corsair 的 SRAM，H100 保留 KV 并选择专家。在 1K 上下文测试中，每个输出 token 的耗时从 2.59 毫秒降至 1.28 毫秒。",
+      "url": "https://www.d-matrix.ai/accelerating-ai-inference-with-attention-ffn-disaggregation/",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix",
+      "kind": "异构推理",
+      "publishedAt": "2026-10-12"
+    },
+    {
+      "title": "Raptor：补全托盘与机架边界",
+      "summary": "规划每托盘 8 颗 R4 和 4 颗 NVFusion，单架 144 颗 R4、约 2.3 TB 及 7.2 PB/s。与 Rubin 搭配时，Raptor 保留专家权重，GPU 管理 KV Cache。集成 MGX 的系统预计 2027 年第四季度开始供货。",
+      "url": "https://www.d-matrix.ai/frontier-class-ultra-low-latency-rack-scale-inference-with-raptor-xpus-and-nvlink-fusion/",
+      "sourceId": "dmatrix-news",
+      "publisher": "d-Matrix",
+      "kind": "新架构资料",
+      "publishedAt": "2026-09-17"
+    },
+    {
+      "title": "英伟达开放 cuFile 接口及相关存储软件栈",
+      "summary": "补充 GPUDirect Storage 的 DMA 直通和兼容读写两条路径。存储设备可直接向显存搬运数据，兼容模式仍会借用主机内存。",
+      "url": "https://blogs.nvidia.com/blog/ai-storage-fms/",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "存储直通",
+      "publishedAt": "2026-08-04"
+    },
     {
       "title": "海光深算四号已向部分客户交付工程样片",
       "summary": "补入 DCU-4G、HSL 一致性互联和预填充与解码分离方案。发布会展示配置的 288 GB HBM3E、7.2 TB/s 与曙光 192 卡整柜数据分列。",
@@ -142,15 +241,6 @@
       "publisher": "Meta · HCCL",
       "kind": "网络架构",
       "publishedAt": "2026-08-01"
-    },
-    {
-      "title": "Corsair 从 8 卡服务器扩展到 16 个机架",
-      "summary": "单卡采用台积电 N6，含 2 GB SRAM 和最高 256 GB LPDDR5。满配 Squadron 有 1,024 张卡，合计 2 TB SRAM、153.6 PB/s 本地读写带宽。跨机通信另经 JetStream 网卡。",
-      "url": "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
-      "sourceId": "dmatrix-newsroom",
-      "publisher": "d-Matrix",
-      "kind": "架构与系统",
-      "publishedAt": "2026-12-09"
     },
     {
       "title": "Galaxy 的整机存储与图像推理部署",
@@ -549,15 +639,6 @@
       "publishedAt": "2026-09-28"
     },
     {
-      "title": "Raptor：补全托盘与机架边界",
-      "summary": "9 月 17 日官方披露 144 R4 / rack、128 GB / tray、约 2.3 TB 与 7.2 PB/s / rack；仍是规划，不能与旧卡级目标或网络带宽混用。",
-      "url": "https://www.d-matrix.ai/frontier-class-ultra-low-latency-rack-scale-inference-with-raptor-xpus-and-nvlink-fusion/",
-      "sourceId": "dmatrix-news",
-      "publisher": "d-Matrix",
-      "kind": "新架构资料",
-      "publishedAt": "2026-09-17"
-    },
-    {
       "title": "华为：新增 Atlas 960E 与 960 路线",
       "summary": "9 月 17 日发布最多 4096 NPU 的 NPO 超节点；960DT / 960PR 计划分别提前至 Q1 / Q3 2027。保留 950DT 历史条目，不把系统指标写成单芯片参数。",
       "url": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
@@ -622,9 +703,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-15",
-    "accepted": 0,
-    "rejected": 0,
+    "reviewedAt": "2026-12-16",
+    "accepted": 3,
+    "rejected": 4,
     "pending": 0,
     "pendingTotal": 0
   }

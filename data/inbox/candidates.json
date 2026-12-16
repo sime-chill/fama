@@ -9,11 +9,12 @@
       "title": "AI Semiconductors",
       "url": "https://news.skhynix.com/en/tag/ai-semiconductors/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "AI Semiconductors 是标签索引，页面中的 IEDM 大会报告按独立原文核验。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "c6b24d967b66",
@@ -22,11 +23,12 @@
       "title": "AI Semiconductors",
       "url": "https://news.skhynix.com/en/tag/ai-semiconductors",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "该无尾斜杠网址会跳转至同一 AI Semiconductors 标签索引，不重复计入。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "32376af96483",
@@ -35,12 +37,13 @@
       "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote Dec 15, 2026",
       "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "大会报告已列在 HBM 专题。本轮用原文确认报告人和议题，并核对 IEDM 24-2 摘要，新增 AiMX 双 Rank 注意力原型。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "caaa8a69287e",
@@ -49,11 +52,12 @@
       "title": "As AI Increases Demands on Memory, Storage Steps Up",
       "url": "https://blogs.nvidia.com/blog/ai-storage-fms/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "memory"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 8 月 4 日 FMS 公告和 GPUDirect Storage 文档，补充 cuFile 直通、兼容模式与主机暂存的区别。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "e48051438706",
@@ -62,11 +66,12 @@
       "title": "Read More &gt;",
       "url": "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Corsair"
       ],
-      "reviewNote": ""
+      "reviewNote": "原文末段已确认 Squadron 正式可用，更新 10 月优先供货状态。补入机架交换端口分配，并回查单服务器的 GPT-OSS-20B 测试。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "3b9811836740",
@@ -75,11 +80,12 @@
       "title": "View Coverage ↗",
       "url": "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "该评论讨论推理工作负载与 SRAM、HBM 的取舍，没有新增型号、规格或可核验的交付进度。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "be583807d69a",
@@ -88,12 +94,13 @@
       "title": "View Coverage ↗",
       "url": "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
       "discoveredAt": "2026-12-15T20:24:08.514Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Raptor",
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "采访重述 Pavehawk 与 Raptor 的代际关系。堆叠朝向的措辞与厂商资料不同，未据此推断物理朝向或量产状态；机架分工另据官方设计说明补录。",
+      "reviewedAt": "2026-12-16"
     },
     {
       "id": "eb6bf26095c0",
