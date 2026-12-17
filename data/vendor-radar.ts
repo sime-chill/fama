@@ -12,6 +12,34 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: 'Cerebras / Gimlet Labs',
+    region: '美国',
+    platform: 'GB300 NVL72 + CS-3',
+    focus: 'GPU 读取提示词，晶圆级系统逐个生成 token。Gimlet Cloud 在 Muse Spark Open 上的单用户输出速度最高为每秒 1,600 个 token。',
+    memoryPath: 'GPU 每算完一层就转换这一层的 KV 布局，边算下一层，边通过 RoCE RDMA 写入 Cerebras KVSS。',
+    status: '联合实验室集群已投入生产',
+    officialUrl: 'https://gimletlabs.ai/blog/gpus-to-wafers',
+    chipId: 'cerebras-wse3',
+  },
+  {
+    vendor: 'SK 海力士',
+    region: '韩国',
+    platform: 'HBM STCO',
+    focus: '从器件实测出发，模拟 16 层 HBM 在不同推理负载下的表现。小批量更看重读取速度，高并发更看重缓存能否留在堆栈内。',
+    memoryPath: 'AOS 3D DRAM 读取快、刷新开销小。AOS 3D FeRAM 容量更大，能减少 KV Cache 在 HBM 与外部内存之间的搬运。',
+    status: 'IEDM 2026 · 系统仿真',
+    officialUrl: 'https://news.skhynix.com/en/hbm-stco-in-iedm-2026/',
+  },
+  {
+    vendor: 'Marvell',
+    region: '美国',
+    platform: 'Photonic Fabric',
+    focus: '借助光互联让不同机架的加速器共享内存，保存暂时不用、随后可能复用的 KV Cache。',
+    memoryPath: '厂商方案最多容纳 32 TB 这类缓存，最远连接 50 米。IEDM 单独验证了 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。',
+    status: '方案已公布 · 光链路已验证',
+    officialUrl: 'https://www.marvell.com/company/newsroom/marvell-ai-memory-infrastructure-agentic-ai-inference.html',
+  },
+  {
     vendor: '天数智芯',
     region: '中国',
     platform: 'CoreX GPU / ixfile',

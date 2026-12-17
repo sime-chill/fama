@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-16",
-  "scope": "新增存内计算与近存计算专题，收录 IEDM 的注意力和混合专家原型。复核 7 条候选，更新 d-Matrix 供货与架构、Google Cloud A5X、GPU 存储直通和天数智芯的训练适配。",
+  "verifiedAt": "2026-12-17",
+  "scope": "核对 Gimlet Cloud 生产部署、AMD 的长上下文索引优化和 IBM 的共享缓存研究，补充 IEDM 的 HBM、存内计算、CXL 分层与光互联结果。英特尔新闻源已迁移到新入口。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -8,16 +8,78 @@
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
     "Tenstorrent",
-    "Google Cloud AI Infrastructure"
+    "Google Cloud AI Infrastructure",
+    "Taalas"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
-    "IBM Research",
-    "Broadcom AI Infrastructure",
-    "Taalas"
+    "Broadcom AI Infrastructure"
   ],
-  "limitations": "扫描失败和零链接清单来自 11 月 24 日的全量检查。IEDM 结果按会议摘要记录；有效带宽、存储写入能耗与模型速度各有不同的对照条件。A5X 的带宽标注与参考机架资料不同，暂不采用。",
+  "limitations": "入口状态来自 12 月 17 日在本地对 32 个监控源的复查。自动抓取失败的入口中，AMD、Google Cloud 和 Taalas 官网仍可单独访问。HBM 仿真只计存储能耗，会议摘要和厂商详解中口径不同的相对值暂未采用。",
   "items": [
+    {
+      "title": "SK 海力士比较两种 3D 存储器适合的推理负载",
+      "summary": "12 月 15 日在 IEDM 报告，17 日公布仿真细节。小批量时 AOS 3D DRAM 读取快、刷新开销小。高并发时 AOS 3D FeRAM 能留住更多 KV，存储子系统能效最高为 6.28 tokens/J。",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix",
+      "kind": "HBM 架构",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "Gimlet Cloud 启用 GPU 与晶圆级系统混合推理",
+      "summary": "GB300 NVL72 一边计算下一层，一边把当前层的 KV 送往 CS-3。联合实验室的生产集群运行 Muse Spark Open 时，单用户输出速度最高为每秒 1,600 个 token。",
+      "url": "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "kind": "生产部署",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "AMD 在 MI355X 上减少重复读取历史键值",
+      "summary": "TokenSpeed 让 8 个查询共用同一批键。GLM-5.3-Flash 在 30 万个已缓存 token 后新增 512 个 token，每层索引耗时从 1.59 毫秒降至 0.63 毫秒。",
+      "url": "https://www.amd.com/en/developer/resources/technical-articles/2026/tokenspeed-sets-the-state-of-the-art-for-glm-5-3-flash.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD",
+      "kind": "算子优化",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "IBM 与康奈尔大学让循环模型共用历史缓存",
+      "summary": "第一轮写入完整 KV，后续每轮只另存最近 64 个 token。按 4,096 个 token 和 5 轮循环计算，H-LPT 的上下文存储量比相同参数量的标准 Transformer 少 76% 至 79%。",
+      "url": "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research",
+      "kind": "模型架构",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "在三维铁电阵列中写入 KV 并计算注意力",
+      "summary": "北京大学、香港科技大学和长江存储在 4 × 32 × 32 的 3D FeNOR 阵列上验证 CIM-Native Write，追加 KV 的延迟约为常规校验写入的 1/15.4。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=111",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "存内计算",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "英特尔用 CXL 扩充智能体服务的内存",
+      "summary": "Flat Memory Mode 由硬件管理内存分层。按相同容量比较，英特尔报告的性能为原生 DDR5 方案的 97.3%，内存成本降低 24% 至 39%。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=120",
+      "sourceId": "intel-ai",
+      "publisher": "IEEE IEDM",
+      "kind": "内存分层",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Marvell 验证光链路，SK 海力士验证 HBM4 封装",
+      "summary": "IEDM 39-4 在 5 nm CMOS 测试芯片上验证 56 Gb/s 光链路。39-5 的 12 层 HBM4 样品通过微凸点连接检查，集成冷却元件后结温降低 20% 至 30% 的结果来自另行仿真。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=121",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "互联与封装",
+      "publishedAt": "2026-12-16"
+    },
     {
       "title": "天数智芯验证跨平台机器人训练",
       "summary": "在单机多卡上完成 π0.5 模型 2 万步监督微调，再由原有 GPU 运行仿真、天数智芯 GPU 采样和更新策略，完成 600 步强化学习。",
@@ -703,9 +765,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "accepted": 3,
-    "rejected": 4,
+    "rejected": 1,
     "pending": 0,
     "pendingTotal": 0
   }

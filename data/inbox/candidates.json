@@ -9,11 +9,12 @@
       "title": "AOS 3D DRAM",
       "url": "https://news.skhynix.com/en/tag/aos-3d-dram/",
       "discoveredAt": "2026-12-17T07:22:22.990Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "DRAM"
       ],
-      "reviewNote": ""
+      "reviewNote": "AOS 3D DRAM 是标签页，目前仅列出 HBM STCO 一文。按独立原文审核，避免重复。",
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "d8a7023deb95",
@@ -22,13 +23,14 @@
       "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026 Dec 17, 2026",
       "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
       "discoveredAt": "2026-12-17T07:22:22.990Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "HBM",
         "memory",
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 IEDM 14-1 和 12 月 17 日详解。16 层 HBM 结果来自仿真，6.28 tokens/J 只计存储能耗。两份材料对 22% 和 2.3 倍所指指标的表述不同，暂不录入这两个相对值。",
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "cd2000cd481e",
@@ -37,11 +39,12 @@
       "title": "Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production December 16, 2026",
       "url": "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
       "discoveredAt": "2026-12-17T07:22:22.990Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "Cerebras 与 Gimlet Labs 确认联合实验室的 GB300 NVL72 + CS-3 集群已用于生产。区分 Muse Spark Open 单用户输出速度、总吞吐与 WSE-3 硬件规格。",
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "a23dc0dc2e85",
@@ -50,11 +53,12 @@
       "title": "What if sharing memory could make AI smarter?",
       "url": "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
       "discoveredAt": "2026-12-17T07:22:22.990Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "memory"
       ],
-      "reviewNote": ""
+      "reviewNote": "已核对 IBM 详解和 arXiv:2610.02383。76% 至 79% 的降幅仅适用于 H-LPT 在 5 轮循环下相对同参数量标准 Transformer 的上下文存储量。",
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "3ff913bd13ca",

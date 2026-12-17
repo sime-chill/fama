@@ -257,6 +257,8 @@ const legacyChips: ChipRecord[] = [
     workload: '生成式 AI / HPC',
     oneLiner: '以 288 GB HBM3e、256 MB Infinity Cache 与 3D Chiplet 争取更大的单卡模型驻留空间。',
     overview: [
+      '在 GLM-5.3-Flash 的长对话中，即使只新增几百个 token，索引器也要扫描整段历史。TokenSpeed 先用 KPool 将每 4 个相邻的键合成一组，再用 Gluon 内核让 8 个查询共用同一批从显存读入的 64 组键。一次筛出最相关的 512 组，就能定位 2,048 个 token。',
+      'AMD 在 MI355X 上缓存 30 万个 token，再输入 512 个 token。优化后，稀疏注意力每层的索引耗时从 1.59 毫秒降至 0.63 毫秒。另一项四卡测试新增 8,192 个 token，首个 token 的等待时间从 473 毫秒降至 370 毫秒。',
       '2026 年 11 月，橡树岭国家实验室的 Lux 超算向科研用户开放。HPE 在该系统中集成 MI355X、EPYC、Pensando 网络与 ROCm，提供了科研负载部署实例。',
       'MI355X 是 CDNA 4 高功耗液冷版本，保留 MI300 系列的多 XCD、多 I/O Die 组织，同时强化低精度格式与内存容量。',
       '八组 HBM3e 堆栈与 256 MB Infinity Cache 构成三级全局存储层次。对软件而言它仍表现为大容量统一 GPU，但跨裸片访问路径会影响尾延迟和有效缓存带宽。',
@@ -273,6 +275,13 @@ const legacyChips: ChipRecord[] = [
     architecture: ['8 XCD + 4 IOD', '3D Chiplet', '256 MB Infinity Cache', '开放 ROCm 软件栈'],
     watchItems: ['1,400 W 液冷部署门槛', '跨 XCD 访问代价', 'ROCm kernel 成熟度'],
     officialSources: [
+      {
+        title: 'TokenSpeed 在 MI355X 上优化 GLM-5.3-Flash',
+        publisher: 'AMD',
+        url: 'https://www.amd.com/en/developer/resources/technical-articles/2026/tokenspeed-sets-the-state-of-the-art-for-glm-5-3-flash.html',
+        date: '2026-12-16',
+        note: '核对 KPool、Gluon 评分内核和一次筛选。区分每层索引微基准与四卡首个 token 延迟。',
+      },
       { title: 'AMD-powered Lux supercomputer opens to scientific users', publisher: 'AMD', url: 'https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission', date: '2026-11-16', note: '核对橡树岭 Lux 开放时间与 MI355X 部署配置。' },
       { title: 'AMD Instinct MI355X GPU', publisher: 'AMD', url: 'https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html', date: '2025-06-12', note: '产品规格、HBM3e、带宽、计算与功耗官方口径。' },
       { title: 'AMD CDNA 4 Architecture Whitepaper', publisher: 'AMD', url: 'https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf', note: 'CDNA 4 芯粒、缓存与系统架构白皮书。' },
@@ -280,7 +289,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'AMD’s CDNA 4 Architecture Announcement', publisher: 'Chips and Cheese', url: 'https://chipsandcheese.com/p/amds-cdna-4-architecture-announcement', date: '2025-06-17', note: '从缓存、Chiplet 与统一访存角度拆解 CDNA 4。' },
     ],
-    lastVerified: '2026-12-12',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'amd-mi300x',
@@ -563,11 +572,13 @@ const legacyChips: ChipRecord[] = [
     workload: '低延迟推理 / 超大模型训练',
     oneLiner: '把 44 GB SRAM 铺满晶圆，牺牲容量换取极低延迟与 PB/s 级片上数据流。',
     overview: [
-      '2026 年 12 月，Cerebras 与 NVIDIA 宣布首批部署已启动。GB300 NVL72 处理预填充，CS-3 负责解码。两侧各自保留模型权重，请求交接时只需传递该请求的 KV Cache。Vera Rubin 和 CS-4 / CS-5 属于 2027 年合作规划。',
+      '2026 年 12 月 16 日，Gimlet Labs 确认联合实验室中的异构集群已为 Gimlet Cloud 提供生产服务。GB300 NVL72 读取提示词，CS-3 逐个生成 token。运行 Muse Spark Open 时，单用户输出速度最高为每秒 1,600 个 token。据厂商披露，集群总吞吐量达到纯 Cerebras 部署的 6 倍。',
+      'GPU 算完一层就开始传这一层的 KV，同时计算下一层。Gimlet 在 GPU 上把按注意力头排列的缓存改为按 token 排列，再通过 KVPortal 和 RoCE RDMA 写入 Cerebras 的 KVSS。这样可以让大部分传输时间与预填充计算重叠。',
+      '2026 年 12 月 1 日，Cerebras 与 NVIDIA 宣布首批部署已启动。GPU 和晶圆级系统各自保留模型权重，请求交接时只需传递该请求的 KV Cache。Vera Rubin 和 CS-4 / CS-5 属于 2027 年合作规划。',
       'NVIDIA Dynamo 根据缓存位置分派请求。GPU 上的 KVPortal 通过 RoCE RDMA 传送上下文，减少解码端重复计算提示词的开销。',
       '2026-11-17 官方确认 CS-3 与 AMD Instinct GPU 的 prefill / decode 分离方案已经生产部署：GPU 做 prefill，CS-3 做 decode，通过 KV Portal / RDMA 传递中间状态。',
       '官方给出的 5 倍吞吐/兆瓦来自特定 GPT-OSS-120B 生产端点相对 CS-3-only 的对照；不是 WSE-3 单芯片内存或算力增加 5 倍，也不把 CS-4 / CS-5 名称覆盖到本条目。',
-      '2026-09-28 Cerebras 宣布与 Gimlet Labs 合作，将晶圆级计算和 GPU 组合进行分离式推理，首个相关数据中心预计年内上线；该部署计划不等同于 WSE-3 硬件参数更新。',
+      'Gimlet Labs 与 Cerebras 于 2026 年 9 月 28 日宣布合作，当时计划在年内启用首个数据中心。12 月公布的生产部署采用 CS-3。',
       '晶圆上的局部缺陷可能阻断计算或通信。Cerebras 预留冗余核心与链路，让数据绕过故障位置，保留软件看到的规则网格。',
       'WSE-3 用单片晶圆级处理器消除传统多芯片边界，约一半硅面积用于分布式 SRAM。权重和激活若能驻留在晶圆上，可避免 HBM 与 off-package 通信。',
       '代价是容量仅 44 GB，模型往往必须跨多片晶圆按层流水。外部 I/O 远低于片上带宽，因此映射策略与模型大小决定实际优势。',
@@ -585,6 +596,20 @@ const legacyChips: ChipRecord[] = [
     architecture: ['晶圆级集成', '44 GB 分布式 SRAM', '数据流执行', '系统级容错'],
     watchItems: ['125 PFLOPS 为稀疏口径', '模型跨晶圆流水开销', '分离式推理的 KV 传输开销'],
     officialSources: [
+      {
+        title: 'Gimlet Cloud 的 GB300 NVL72 与 CS-3 生产部署',
+        publisher: 'Cerebras',
+        url: 'https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production',
+        date: '2026-12-16',
+        note: '核对联合实验室的部署状态、Muse Spark Open 单用户速度和集群吞吐的对照对象。',
+      },
+      {
+        title: '从 GPU 到晶圆：如何交接每一层的 KV Cache',
+        publisher: 'Gimlet Labs',
+        url: 'https://gimletlabs.ai/blog/gpus-to-wafers',
+        date: '2026-12-16',
+        note: '核对预填充和解码的分工、缓存布局转换、分层传输与 KVSS 写入。',
+      },
       { title: 'CS-3 Datasheet', publisher: 'Cerebras', url: 'https://cdn.sanity.io/files/e4qjo92p/production/864133620041e5af418074842e42a669c137fa23.pdf', note: '核对 44 GB SRAM、稀疏 FP16 峰值和 CS-3 整机最大功耗。' },
       { title: 'CS-3 and CS-4 comparison', publisher: 'Cerebras', url: 'https://investors.cerebras.ai/news-releases/news-release-details/cerebras-unveils-cs-4-30-times-faster-gpu-based-solutions', date: '2026-08-18', note: '按比较表记录 CS-3 的 SRAM、片上网络与外部 I/O 带宽。' },
       { title: 'Cerebras and NVIDIA collaborate on agentic inference', publisher: 'Cerebras', url: 'https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference', date: '2026-12-01', note: '首批硬件组合、Dynamo、KVPortal、RoCE RDMA 与后续规划。' },
@@ -615,7 +640,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Cerebras — Faster Tokens Please', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/cerebras-faster-tokens-please', date: '2026', note: '深入讨论 SRAM machine 的带宽、容量、I/O 与系统功耗权衡。' },
     ],
-    lastVerified: '2026-12-12',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'meta-mtia300',
@@ -836,6 +861,8 @@ export const memoryTopics: MemoryTopic[] = [
       'SK 海力士采用改进型 MR-MUF 封装工艺。在多层芯片之间填充保护材料，有助于保持堆叠结构稳定并改善散热。',
     ],
     aiRole: [
+      'SK 海力士在 IEDM 2026 展示了系统与工艺协同优化平台（STCO）。研究团队用器件实测数据校准 TCAD 和 SPICE 模型，推算 16 层 HBM 的读写速度、容量和能耗，再模拟不同批量下的模型推理。',
+      '小批量请求重视响应速度，非晶氧化物半导体（AOS）3D DRAM 读取快、刷新开销小。并发升高后，更多对话要同时保存 KV Cache，容量更大的 AOS 3D 铁电存储器（FeRAM）能减少缓存搬出和重新读回，仿真中存储子系统每焦耳最多支持生成 6.28 个 token。',
       '在 IEDM 2026 上，SK 海力士提出把存储阵列和外围电路分开制造，再将两片晶圆键合。这样，读写电路不必经受制造存储单元的高温工序，同一种阵列可以搭配针对训练或推理定制的外围电路。',
       '厂商已在垂直栅 DRAM 上将外围电路置于存储阵列上方，在 4D NAND 上则放在下方。下一步是把封装、散热和系统架构一起优化。这条研究路线尚未对应到具体的 HBM 型号。',
       '美光于 2026 年第一季度批量出货 36 GB HBM4。三星和 SK 海力士分别于 5 月 29 日、6 月 18 日宣布向客户交付 48 GB HBM4E 样品。两份公告均未确认 HBM4E 大规模量产。',
@@ -847,6 +874,7 @@ export const memoryTopics: MemoryTopic[] = [
       '容量决定模型驻留与 batch，上行带宽决定 memory-bound token 速度。',
     ],
     tradeoffs: [
+      '在另一项 12 层 HBM4 封装实验中，SK 海力士用电阻测量和声学扫描检查可靠性测试后的样品，确认微凸点连接完整，未见空洞。团队另行模拟了在 DRAM 芯片层中集成冷却元件的方案，结温降低 20% 至 30%。',
       'SK 海力士报告，联合优化器件、工艺和电路设计（DTCO），相比只改进晶体管可把存储 I/O 最高速率提高约 15%。这项对比没有测量 HBM 整堆带宽。',
       '定制逻辑基底、cHBM Array 与标准 HBM 产品需分开核对；展示不能替代供货和性能证据。',
       '先进封装产能、良率与散热共同抬高成本。',
@@ -854,6 +882,27 @@ export const memoryTopics: MemoryTopic[] = [
       '算力增长仍快于带宽增长，需要缓存、量化和 kernel 融合。',
     ],
     officialSources: [
+      {
+        title: '16 层 HBM 在不同推理负载下的能效',
+        publisher: 'SK hynix',
+        url: 'https://news.skhynix.com/en/hbm-stco-in-iedm-2026/',
+        date: '2026-12-17',
+        note: 'LLMServingSim 以双 H200 和 HBM3E 为基线，用 Llama 3.1 70B 处理 ShareGPT 对话。每焦耳 token 数只计存储子系统能耗，排除 GPU 计算。',
+      },
+      {
+        title: 'IEDM 14-1：从器件模型到服务端推理',
+        publisher: 'IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=52',
+        date: '2026-12-15',
+        note: '核对第 52 至 53 页的 16 层堆叠仿真。摘要与厂商详解对相对增幅的指标定义有差异，仅引用详解的绝对能效值。',
+      },
+      {
+        title: 'IEDM 39-5：HBM4 封装可靠性与散热',
+        publisher: 'SK hynix · IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=121',
+        date: '2026-12-16',
+        note: '核对 12 层测试样品的微凸点检测和独立的热仿真。结温降幅仅适用于仿真方案。',
+      },
       { title: 'IEDM 2026：从器件工艺到统一 AI 存储平台', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/keynote-speech-in-iedm-2026/', date: '2026-12-15', note: '核对晶圆键合、外围电路的位置、DTCO 对照组和面向不同负载的设计路线。' },
       { title: 'IEDM 2026 大会报告 1.2', publisher: 'IEEE IEDM', url: 'https://ieee-iedm.org/program/keynote/', date: '2026-12-14', note: '旧金山当地 12 月 14 日由 Yunik Son 作大会报告，厂商次日刊发文章。' },
       { title: 'Samsung begins shipment of HBM4E samples', publisher: 'Samsung Electronics', url: 'https://news.samsung.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples', date: '2026-05-29', note: '核对 48 GB 样品、工艺、稳定速率与单堆带宽。8 层和 16 层版本仍属规划。' },
@@ -896,7 +945,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'HBM4 走向定制逻辑基底：要关注什么', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/samsung-teases-new-hbm5-with-twice-the-performance-of-hbm4e-ambitious-data-transfer-rates-could-hint-at-4-096-bit-interface', date: '2026-09', note: '追踪 HBM4E / HBM5 路线；新闻分析，需与厂商资料交叉阅读。' },
     ],
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'lpddr',
@@ -1081,6 +1130,9 @@ export const memoryTopics: MemoryTopic[] = [
       '多机还可以共享存储。NVIDIA CMX 用 BlueField-4 和以太网连接闪存池，提前把驱逐出显存和主存的上下文调回计算节点。共享池的网络带宽和本地显存带宽属于不同层次。',
     ],
     aiRole: [
+      '循环 Transformer 多次使用相同的权重，每一轮却会生成不同的 KV。IBM 与康奈尔大学的 LPT 只在第一轮保存完整的 KV，后续各轮共用这份历史，各自只保留最近 64 个 token 的局部缓存。',
+      '混合版本 H-LPT 在部分层使用门控 DeltaNet。研究团队比较了 1.5 亿至 10 亿参数的模型。按 4,096 个 token、5 轮循环计算，H-LPT 保存 KV 和循环状态所需的空间比同参数量的标准 Transformer 少 76% 至 79%。这项比较未计模型权重。',
+      '跨机架还可以用光链路共享内存。Marvell 的 Photonic Fabric 让多个加速器共用一份暂时不活跃、仍可能很快复用的 KV，减少从 SSD 重新加载的次数。厂商公布的方案最多容纳 32 TB 这类缓存，连接距离最远 50 米。',
       '在天数智芯的单请求 LongQA 测试中，同样复用缓存，普通文件读取路径要等 1.226 秒才生成首个 token，NVMe 直通显存后为 0.813 秒。另一项 20 万 token 输入测试从无缓存的 184.9 秒降至命中缓存的 8.676 秒，收益同时包含省去的预填充计算。',
       '英伟达在 Vera Rubin 上运行 Qwen3.5 397B 的 GRPO 测试时，4 张卡刚好能容纳一份模型权重和活跃会话的 KV。用两组 4 卡并行服务，比单组 8 卡的上下文处理耗时少 35%。这里的 8 卡只负责预填充。',
       '上述 56 卡和 64 卡方案分开处理预填充与解码；同一测试扩展到 1,024 卡时，两阶段改在同一组副本上运行。是否拆分取决于缓存驻留需求和排队时间。',
@@ -1089,12 +1141,41 @@ export const memoryTopics: MemoryTopic[] = [
       '报告中的多机 GPU 实验与昇腾适配分开看。开源实现支持 950DT 的向量核经 UDMA 对本地 NVMe SSD 发起批量读写，前述吞吐不代表该 NPU 的实测性能。',
     ],
     tradeoffs: [
+      'Marvell 在 IEDM 2026 报告的实测对象是 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。论文中的整机吞吐与节能结果来自仿真，光链路速率也不能直接当作整个共享内存池的带宽。',
       '数据不经过主机内存，不等于 GPU 自行发出每条存储命令。英伟达的 cuFile 面向文件，cuObject 用 RDMA 访问对象存储。需要 GPU 主动请求细小数据块时，厂商另提供 SCADA 服务器开发套件。',
       '稀疏注意力每一步只选部分历史块。若模型必须读取全部历史，SSD 的延迟和带宽限制更难隐藏。',
       '热点块和索引仍然占用 HBM。批量请求只要有一个关键块过晚返回，就可能延迟整批生成。',
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: '循环模型能否共用一份历史缓存',
+        publisher: 'IBM Research',
+        url: 'https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter',
+        date: '2026-12-16',
+        note: '核对首轮写入、后续复用和每轮独立的短窗口。',
+      },
+      {
+        title: 'The Surprising Effectiveness of Shared Memory in Looped Transformers',
+        publisher: '康奈尔大学、IBM Research · arXiv',
+        url: 'https://arxiv.org/abs/2610.02383',
+        date: '2026-10-01',
+        note: '论文第 4、5 节按相同参数量比较。76% 至 79% 是混合版本 H-LPT 的上下文存储量降幅，按模型结构计算。',
+      },
+      {
+        title: 'IEDM 39-4：用光互联扩展加速器的共享内存',
+        publisher: 'Marvell · IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=121',
+        date: '2026-12-16',
+        note: '区分单条光链路的验证、共享内存设备的设计参数和系统仿真。',
+      },
+      {
+        title: 'Photonic Fabric 跨机架共享内存方案',
+        publisher: 'Marvell',
+        url: 'https://www.marvell.com/company/newsroom/marvell-ai-memory-infrastructure-agentic-ai-inference.html',
+        date: '2026-08-04',
+        note: '32 TB 和 50 米均按厂商公告中的上限记录。会议论文讨论的更大规模设计另计。',
+      },
       { title: '用 NVMe 接住 KV Cache：ixfile 存储直通方案', publisher: '天数智芯', url: 'https://mp.weixin.qq.com/s/SAkTZjIKA9Yr_T-2RYhYaA', date: '2026-12-08', note: '区分普通读与直通都命中缓存的 LongQA 测试，以及以无缓存为基线的长输入测试。' },
       { title: '天数智芯开发者社区新闻', publisher: '天数智芯', url: 'https://developer.iluvatar.com/news', note: '12 月 8 日的存储直通方案和 12 月 16 日的 RLinf 适配均可从该入口访问。' },
       { title: 'As AI Increases Demands on Memory, Storage Steps Up', publisher: 'NVIDIA', url: 'https://blogs.nvidia.com/blog/ai-storage-fms/', date: '2026-08-04', note: 'FMS 上宣布开放 cuFile 接口及相关软件栈，区分存储访问与 GPU 本地内存。' },
@@ -1112,7 +1193,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'pim',
@@ -1134,6 +1215,7 @@ export const memoryTopics: MemoryTopic[] = [
       '中科院微电子所在同一晶圆上做出两种四层铁电晶体管阵列。单比特单元耐写，负责频繁更新的 KV；每单元存 3 比特的阵列密度更高，用来保存很少改写的前馈网络权重。',
     ],
     aiRole: [
+      '北京大学、香港科技大学和长江存储在 4 × 32 × 32 的三维铁电 NOR（FeNOR）阵列上演示了追加 KV 和计算注意力。采用 CIM-Native Write 后，追加 KV所需的时间约为常规校验写入的 1/15.4。团队还用配对差分编码，按存储单元的可靠性安排数据位置，减少误差随上下文累积。',
       'SK 海力士在双 Rank AiMX 原型上分别启用一组和两组芯片。以器件接口带宽为基准，解码注意力的平均有效带宽分别为基准的 8.5 倍和 12.4 倍。两项结果都来自同一原型。',
       '混合专家模型每次只选少数专家。北京大学与长江存储将专家权重写进 232 层 3D NAND，把原本共用的源线分成多个可独立开关的小段。先选通当前 token 需要的专家，再用 16 档开关将各专家的输出加权求和。',
       '清华大学等团队把专家计算、数据传送和专家选择分到三层电路。阻变存储阵列负责计算，片上网络按需传送 token，碳纳米管逻辑电路负责选择专家并合并结果。层间通孔缩短了原本需要横跨芯片的布线。',
@@ -1144,6 +1226,13 @@ export const memoryTopics: MemoryTopic[] = [
       '北京大学与长江存储的系统评估给出 INT8 峰值 47.9 TOPS，准确率比 FP16 软件基线低 3.9 个百分点。峰值算力不能直接换算为每秒生成的 token 数。',
     ],
     officialSources: [
+      {
+        title: 'IEDM 35-8：在 3D FeNOR 阵列中追加 KV 并计算注意力',
+        publisher: '北京大学、香港科技大学、长江存储 · IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=111',
+        date: '2026-12-16',
+        note: '核对阵列规模、写入基线和误差控制方法。延迟对照只覆盖追加写入，端侧模型整体速度需另测。',
+      },
       {
         title: 'IEDM 24-1：三层 KV Cache 与低应力编程',
         publisher: '北京大学、中科院上海微系统所 · IEEE IEDM',
@@ -1181,7 +1270,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'cxl',
@@ -1216,7 +1305,9 @@ export const memoryTopics: MemoryTopic[] = [
       'SK hynix SC26 展示将近期使用的 KV 放在 HBM / DRAM，将较晚召回的数据放入 CXL 池，并展示 DRAM + SSD 的混合容量方案。',
     ],
     aiRole: [
-      '同一控制器最多连接四台主机。多个推理服务可以共享一组内存的容量，用来放置暂时不活跃的 KV Cache。共享容量仍受主机接口带宽限制。',
+      '英特尔把智能体服务的内存需求分成两类。频繁读取的 KV Cache 需要高带宽，工具调用之间闲置的沙箱和任务状态则占用大量空间。Flat Memory Mode 让硬件管理本地内存与 CXL 扩展内存之间的数据放置。',
+      '在英特尔报告的等容量对照中，Flat Memory Mode 保留了原生 DDR5 方案 97.3% 的性能，内存成本降低 24% 至 39%。独立的在线硬件压缩方案在相同吞吐下最多节省 33% 的内存空间。两项结果不能叠加。',
+      'Marvell 的第二代 Structera X 控制器最多连接四台主机。多个推理服务可以共享一组内存的容量，用来放置暂时不活跃的 KV Cache。共享容量仍受主机接口带宽限制。',
       '为可复用 KV、embedding 或 token 数据提供 HBM 之外的容量与共享路径。',
       '缓解部分主机内存闲置、另一部分容量不足的资源碎片。',
       '把容量管理与数据搬移共同纳入服务调度；不预设对所有模型、上下文和并发均有同样收益。',
@@ -1229,6 +1320,13 @@ export const memoryTopics: MemoryTopic[] = [
       'CMM-DDR5、混合 DRAM / SSD、计算内存池和 cHBM 是不同方案；展示或 PoC 不代表全部量产。',
     ],
     officialSources: [
+      {
+        title: 'IEDM 39-2：数据中心的内存优化',
+        publisher: 'Intel · IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=120',
+        date: '2026-12-16',
+        note: '核对 CXL 分层、Flat Memory Mode 等容量对照和独立的压缩实验。摘要未给出通用大模型推理速度。',
+      },
       { title: 'Second-generation Structera X 3406 and 3506 CXL 3.2 memory expanders', publisher: 'Marvell', url: 'https://www.marvell.com/company/newsroom/marvell-structera-x-cxl-3-2-memory-expanders-ai-inference.html', date: '2026-10-12', note: '核对六通道、主机数量、每控制器 DIMM 配置及预计送样时间。' },
       {
         title: 'CXL memory systems at OCP Global Summit 2026',
@@ -1253,7 +1351,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-17',
   },
 ];
 
