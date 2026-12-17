@@ -1,7 +1,61 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T20:24:08.514Z",
+  "generatedAt": "2026-12-17T07:22:22.990Z",
   "items": [
+    {
+      "id": "8202f37dd224",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "AOS 3D DRAM",
+      "url": "https://news.skhynix.com/en/tag/aos-3d-dram/",
+      "discoveredAt": "2026-12-17T07:22:22.990Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "DRAM"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "d8a7023deb95",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix Newsroom",
+      "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026 Dec 17, 2026",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
+      "discoveredAt": "2026-12-17T07:22:22.990Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "HBM",
+        "memory",
+        "AI"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "cd2000cd481e",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "title": "Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production December 16, 2026",
+      "url": "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
+      "discoveredAt": "2026-12-17T07:22:22.990Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "inference"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "a23dc0dc2e85",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research",
+      "title": "What if sharing memory could make AI smarter?",
+      "url": "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
+      "discoveredAt": "2026-12-17T07:22:22.990Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "memory"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "3ff913bd13ca",
       "sourceId": "skhynix-newsroom",

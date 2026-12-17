@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-15T20:24:08.514Z",
+  "lastScanAt": "2026-12-17T07:22:22.990Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -305,9 +305,10 @@
       ]
     },
     "cerebras-blog": {
-      "fingerprint": "d71f790097ebd161ea026ed328be6954c66ec4bd535e95a8ee68c87dd828999d",
-      "updatedAt": "2026-12-12T15:39:20.230Z",
+      "fingerprint": "2b90edf9f500d13564e54f678afbaaae2ad579f18f0a14285fed3ed288c64644",
+      "updatedAt": "2026-12-17T07:22:22.990Z",
       "seenUrls": [
+        "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
         "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference",
         "https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale",
         "https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up",
@@ -366,9 +367,10 @@
       "seenUrls": []
     },
     "ibm-research-ai-hardware": {
-      "fingerprint": "2da1843cfd654c476993087ac9197472a15abe26dfa401427868f9b833f0e85d",
-      "updatedAt": "2026-12-09T12:54:07.725Z",
+      "fingerprint": "08692a80083c7771534b9e80de6212561116a55fcd03ec78829de071b5360137",
+      "updatedAt": "2026-12-17T07:22:22.990Z",
       "seenUrls": [
+        "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
         "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling"
       ]
     },
@@ -449,29 +451,31 @@
       ]
     },
     "skhynix-newsroom": {
-      "fingerprint": "8fcd6d6bf1c78c9553626c100b58eaec97d002e80cee0fbca54c6968f5345bf1",
-      "updatedAt": "2026-12-15T20:24:08.514Z",
+      "fingerprint": "55935949af50c79dcdc9da1fa49c8e0f8db7df732a6b4d93c2d0f072a3214678",
+      "updatedAt": "2026-12-17T07:22:22.990Z",
       "seenUrls": [
         "https://news.skhynix.com/en/category/tech-and-ai/",
+        "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
         "https://news.skhynix.com/en/category/tech-and-ai",
+        "https://news.skhynix.com/en/tag/ai-infrastructure",
+        "https://news.skhynix.com/en/tag/ai-memory",
+        "https://news.skhynix.com/en/tag/hbm",
         "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
         "https://news.skhynix.com/en/tag/ai-semiconductors",
         "https://news.skhynix.com/en/tag/ai-semiconductor",
         "https://news.skhynix.com/en/tech-note-series-ep4/",
-        "https://news.skhynix.com/en/tag/ai-memory",
         "https://news.skhynix.com/en/tag/physical-ai",
-        "https://news.skhynix.com/en/tag/hbm",
         "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
-        "https://news.skhynix.com/en/ai-ecosystem-series-ep4-5/",
-        "https://news.skhynix.com/en/tag/ai-ecosystem",
-        "https://news.skhynix.com/en/tag/ai-data-center",
+        "https://news.skhynix.com/en/tag/ai-infrastructure/",
+        "https://news.skhynix.com/en/tag/ai-memory/",
+        "https://news.skhynix.com/en/tag/aos-3d-dram/",
+        "https://news.skhynix.com/en/tag/hbm/",
         "https://news.skhynix.com/en/tag/ai-semiconductors/",
         "https://news.skhynix.com/en/tag/ai-semiconductor/",
         "https://news.skhynix.com/en/tag/hbm4/",
-        "https://news.skhynix.com/en/tag/ai-memory/",
-        "https://news.skhynix.com/en/tag/hbm/",
         "https://news.skhynix.com/en/tag/physical-ai/",
         "https://news.skhynix.com/en/tag/dram/",
+        "https://news.skhynix.com/en/ai-ecosystem-series-ep4-5/",
         "https://news.skhynix.com/en/tag/ai-data/",
         "https://news.skhynix.com/en/tag/ai-data-center/",
         "https://news.skhynix.com/en/tag/ai-ecosystem/",
@@ -481,10 +485,6 @@
         "https://news.skhynix.com/en/tech-note-series-ep3/",
         "https://news.skhynix.com/en/tag/ai/",
         "https://news.skhynix.com/en/q3-2026-earnings-conference-call/",
-        "https://news.skhynix.com/en/ai-infrastructure-insight-ep4/",
-        "https://news.skhynix.com/en/tag/agentic-ai/",
-        "https://news.skhynix.com/en/tag/ai-infrastructure/",
-        "https://news.skhynix.com/en/tag/ai-infrastructure-insight/",
         "https://news.skhynix.com/en/series/tech-note-series",
         "https://news.skhynix.com/en/series/global-ai-company-dram",
         "https://news.skhynix.com/en/series/global-ai-company-hbm",
