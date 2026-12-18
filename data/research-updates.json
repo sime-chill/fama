@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-17",
-  "scope": "核对 Gimlet Cloud 生产部署、AMD 的长上下文索引优化和 IBM 的共享缓存研究，补充 IEDM 的 HBM、存内计算、CXL 分层与光互联结果。英特尔新闻源已迁移到新入口。",
+  "verifiedAt": "2026-12-18",
+  "scope": "新增 RTX PRO 6000 Blackwell 工作站版和三维存储专题。更新美光 HBM4E 送样、Corsair 异构推理、Marvell 共享内存、IBM 会话缓存容量估算、CXL 扩展卡和沐曦适配进展。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -15,8 +15,98 @@
     "Qualcomm Data Center",
     "Broadcom AI Infrastructure"
   ],
-  "limitations": "入口状态来自 12 月 17 日在本地对 32 个监控源的复查。自动抓取失败的入口中，AMD、Google Cloud 和 Taalas 官网仍可单独访问。HBM 仿真只计存储能耗，会议摘要和厂商详解中口径不同的相对值暂未采用。",
+  "limitations": "自动抓取状态来自 12 月 18 日对 32 个入口的本地复查。美光与 Marvell 的单篇原文已另行核验。美光尚未披露本批 HBM4E 样品的堆叠层数和整堆容量，Marvell 的逐层交接测试使用主机内存模拟共享池。",
   "items": [
+    {
+      "title": "美光向多家客户送样标准 HBM4E",
+      "summary": "单片 DRAM 从 24 Gb 增至 32 Gb，每引脚设计速率最高 16 Gb/s。定制 HBM4E 项目 NVHBM 和基于 1δ 的 HBM5 仍在研发。",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=10",
+      "sourceId": "micron-hbm",
+      "publisher": "Micron",
+      "kind": "存储送样",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "美光规划纽约州先进封装基地",
+      "summary": "马西项目计划投资 250 亿美元。美光将先使用 Wolfspeed 的洁净室，计划到 2028 年建成试产线，新基地预计从 2031 年起支持 HBM 生产。",
+      "url": "https://www.micron.com/about/press/news/micron-to-invest-25-billion-in-marcy-new-york-for-its-first-us-advanced-packaging-site-for-high-bandwidth-memory",
+      "sourceId": "micron-newsroom",
+      "publisher": "Micron",
+      "kind": "先进封装",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "d-Matrix 让 H100 补算未命中 SRAM 的专家",
+      "summary": "2 张 H100 PCIe 和 24 张 Corsair 运行 GPT-OSS-120B，输入 1K token、批量 1 时每秒输出约 543 个 token。路由器偏向已驻留专家，命中率达 95.9%，同时改变了部分输出。",
+      "url": "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
+      "sourceId": "dmatrix-news",
+      "publisher": "d-Matrix",
+      "kind": "异构推理",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "Marvell 逐层交接共享 KV Cache",
+      "summary": "第一代设备设计采用 16 个模组，每个模组含 64 GB HBM3 和 2 TB DDR5。用主机 DRAM 模拟共享池时，30 MiB 数据在前向计算结束后的等待时间从 2.52 毫秒降至 0.17 毫秒。",
+      "url": "https://www.marvell.com/blogs/coordinating-kv-cache-too-big-one-accelerator.html",
+      "sourceId": "marvell-custom-asic",
+      "publisher": "Marvell",
+      "kind": "共享内存",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "IBM 测算智能体等待期间的缓存容量",
+      "summary": "设定 2 万个会话、每个 12 万 token、5% 的会话驻留 HBM，论文估算各方案的 HBM 和主机 DRAM 仅够为约 8% 至 31% 的会话保留完整状态。",
+      "url": "https://arxiv.org/abs/2612.29155",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research · arXiv",
+      "kind": "容量模型",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "RTX PRO 6000 Blackwell 工作站版的 FP8 推理",
+      "summary": "新增 96 GB GDDR7 工作站版档案。FLUX 3 Image Klein 单卡测试中，单张图像预热后耗时从 5.72 秒降至 1.73 秒，编译和生成期间的显存峰值从 22.4 GiB 降至 17.3 GiB。",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "芯片与实测",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "沐曦适配无问芯穹 EvoInf",
+      "summary": "沐曦通过 MXMACA 在真实 GPU 上验证了 GLM-5.3-Flash 单并发推理。EvoKernel 优化数据布局和算子融合，EvoInfer 让通信与计算并行。",
+      "url": "https://www.metax-tech.com/ndetail/12718.html",
+      "sourceId": "metax",
+      "publisher": "沐曦股份",
+      "kind": "软件适配",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "东京大学展示 48 片存储芯片的直立堆叠原型",
+      "summary": "IntMOSAIC 把布线移到有机中介层，存储裸片无需硅通孔。原型信号实测最高 6.4 Gb/s，单个立方体的 84 GB 和 3.1 TB/s 来自设计估算。",
+      "url": "https://www.t.u-tokyo.ac.jp/press/pr2026-12-15-001",
+      "sourceId": "iedm",
+      "publisher": "东京大学",
+      "kind": "三维存储",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "imec 让多层 DRAM 共用一片外围逻辑",
+      "summary": "nA+1C 测试样品验证了间距小于 2 μm 的混合键合。20 层电路仿真中，位密度为论文所用下一代 HBM 对照方案的 1.42 倍。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=45",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "三维存储",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Penguin 用八槽 CXL 扩展卡复用 DDR4",
+      "summary": "2026 年 12 月 7 日发布的 SMART 扩展卡通过 Marvell Structera X 控制器接入兼容 CXL 2.0 的服务器，最多容纳 8 条 DDR4 RDIMM，已面向符合条件的客户供货。",
+      "url": "https://ir.penguinsolutions.com/files/doc_news/Penguin-Solutions-Introduces-CXL-Enabled-DDR4-Module-to-Help-Address-Memory-Shortages-in-AI-Data-Centers-e44bf446e-2026.pdf",
+      "sourceId": "penguin-solutions",
+      "publisher": "Penguin Solutions",
+      "kind": "内存扩展",
+      "publishedAt": "2026-12-07"
+    },
     {
       "title": "SK 海力士比较两种 3D 存储器适合的推理负载",
       "summary": "12 月 15 日在 IEDM 报告，17 日公布仿真细节。小批量时 AOS 3D DRAM 读取快、刷新开销小。高并发时 AOS 3D FeRAM 能留住更多 KV，存储子系统能效最高为 6.28 tokens/J。",
@@ -765,9 +855,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-17",
-    "accepted": 3,
-    "rejected": 1,
+    "reviewedAt": "2026-12-18",
+    "accepted": 1,
+    "rejected": 3,
     "pending": 0,
     "pendingTotal": 0
   }

@@ -843,15 +843,16 @@ export const memoryTopics: MemoryTopic[] = [
     id: 'hbm',
     name: 'HBM3e → HBM4 / HBM4E',
     fullName: 'High Bandwidth Memory',
-    maturity: 'HBM4 已量产 · 三星与 SK 海力士 48 GB HBM4E 已送样',
+    maturity: 'HBM4 已量产 · 三星、SK 海力士和美光均已送样 HBM4E',
     accent: '#8fe86f',
     headline: '用超宽接口把 DRAM 搬到计算封装旁边',
-    summary: 'HBM 通过 TSV 垂直堆叠 DRAM，并借助硅中介层或先进封装与加速器并排连接。HBM4 把接口宽度翻倍到 2048-bit 级，并开始让逻辑基底承担更多定制功能。',
+    summary: 'HBM 通过 TSV 垂直堆叠 DRAM，并借助硅中介层或先进封装与加速器并排连接。HBM4 把接口宽度翻倍到 2048-bit 级。HBM4E 开始在逻辑基底上集成客户定制电路，HBM5 仍在研发。',
     keyMetrics: [
       { label: 'HBM4 接口', value: '2048-bit / stack' },
       { label: '美光 HBM4', value: '12 层 36 GB · 单堆带宽超过 2.8 TB/s' },
       { label: '三星 HBM4E 样品', value: '12 层 48 GB · 单堆最高 3.6 TB/s' },
       { label: 'SK 海力士 HBM4E 样品', value: '12 层 48 GB · 每引脚最高 16 Gb/s' },
+      { label: '美光 HBM4E 样品', value: '单片 32 Gb · 每引脚目标最高 16 Gb/s' },
       { label: 'AI 角色', value: '权重、KV Cache、激活主存' },
     ],
     howItWorks: [
@@ -859,8 +860,10 @@ export const memoryTopics: MemoryTopic[] = [
       '同样是 48 GB，美光的 HBM4 样品需要堆叠 16 层，三星和 SK 海力士的 HBM4E 样品用 12 层即可达到。层数、单层容量和代际需要一起看。',
       '三星 HBM4E 样品使用 1c DRAM 和 4 nm 逻辑基底。厂商分别列出每引脚稳定速率 14 Gb/s、可扩展至 16 Gb/s 和单堆带宽最高 3.6 TB/s，未声明这些数值在同一工作点取得。',
       'SK 海力士采用改进型 MR-MUF 封装工艺。在多层芯片之间填充保护材料，有助于保持堆叠结构稳定并改善散热。',
+      '美光于 2026 年 12 月 17 日确认已向多家客户送样标准 HBM4E。样品采用 1γ EUV DRAM 工艺，每片 DRAM 容量从 HBM4 的 24 Gb 增至 32 Gb，增幅约 33%。每引脚设计速率最高 16 Gb/s。此次未公布堆叠层数和整堆容量。',
     ],
     aiRole: [
+      '定制 HBM 把存储厂商和客户设计的电路集成到逻辑基底上。美光与英伟达正在联合开发定制 HBM4E，名称为 NVHBM。美光也在用 1δ 工艺开发 HBM5，并已与一家未具名客户启动首个定制 HBM5 项目。此次送样消息仅涉及标准 HBM4E。',
       'SK 海力士在 IEDM 2026 展示了系统与工艺协同优化平台（STCO）。研究团队用器件实测数据校准 TCAD 和 SPICE 模型，推算 16 层 HBM 的读写速度、容量和能耗，再模拟不同批量下的模型推理。',
       '小批量请求重视响应速度，非晶氧化物半导体（AOS）3D DRAM 读取快、刷新开销小。并发升高后，更多对话要同时保存 KV Cache，容量更大的 AOS 3D 铁电存储器（FeRAM）能减少缓存搬出和重新读回，仿真中存储子系统每焦耳最多支持生成 6.28 个 token。',
       '在 IEDM 2026 上，SK 海力士提出把存储阵列和外围电路分开制造，再将两片晶圆键合。这样，读写电路不必经受制造存储单元的高温工序，同一种阵列可以搭配针对训练或推理定制的外围电路。',
@@ -874,6 +877,8 @@ export const memoryTopics: MemoryTopic[] = [
       '容量决定模型驻留与 batch，上行带宽决定 memory-bound token 速度。',
     ],
     tradeoffs: [
+      '传输更多数据需要更大的裸片和更复杂的封装。按生产相同比特数计算，美光预计 HBM3E 需要的晶圆约为普通 DRAM 的 3 倍，HBM4E 接近 4 倍，HBM5 超过 5 倍。',
+      '美光计划投资 250 亿美元在纽约州马西建设先进封装基地。公司计划到 2028 年在相邻的 Wolfspeed 洁净室建成研发和小批量试产线，新基地预计从 2031 年起支持 HBM 等产品生产。',
       '在另一项 12 层 HBM4 封装实验中，SK 海力士用电阻测量和声学扫描检查可靠性测试后的样品，确认微凸点连接完整，未见空洞。团队另行模拟了在 DRAM 芯片层中集成冷却元件的方案，结温降低 20% 至 30%。',
       'SK 海力士报告，联合优化器件、工艺和电路设计（DTCO），相比只改进晶体管可把存储 I/O 最高速率提高约 15%。这项对比没有测量 HBM 整堆带宽。',
       '定制逻辑基底、cHBM Array 与标准 HBM 产品需分开核对；展示不能替代供货和性能证据。',
@@ -882,6 +887,27 @@ export const memoryTopics: MemoryTopic[] = [
       '算力增长仍快于带宽增长，需要缓存、量化和 kernel 融合。',
     ],
     officialSources: [
+      {
+        title: 'HBM4E 送样与定制 HBM 路线',
+        publisher: 'Micron',
+        url: 'https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=10',
+        date: '2026-12-17',
+        note: '2027 财年第一季度说明会第 10 至 11 页区分标准 HBM4E、NVHBM、1δ HBM5 和首个定制 HBM5 项目。',
+      },
+      {
+        title: '每比特晶圆用量与 HBM 工艺进展',
+        publisher: 'Micron',
+        url: 'https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=2',
+        date: '2026-12-17',
+        note: '第 2 至 3 页按相同比特产出比较晶圆需求，说明标准 HBM4E 的 32 Gb 是单片容量。',
+      },
+      {
+        title: '纽约州马西先进封装基地计划',
+        publisher: 'Micron',
+        url: 'https://www.micron.com/about/press/news/micron-to-invest-25-billion-in-marcy-new-york-for-its-first-us-advanced-packaging-site-for-high-bandwidth-memory',
+        date: '2026-12-17',
+        note: '区分 2028 年试产安排与 2031 年开始支持 HBM 生产的计划。',
+      },
       {
         title: '16 层 HBM 在不同推理负载下的能效',
         publisher: 'SK hynix',
@@ -945,7 +971,60 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'HBM4 走向定制逻辑基底：要关注什么', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/samsung-teases-new-hbm5-with-twice-the-performance-of-hbm4e-ambitious-data-transfer-rates-could-hint-at-4-096-bit-interface', date: '2026-09', note: '追踪 HBM4E / HBM5 路线；新闻分析，需与厂商资料交叉阅读。' },
     ],
-    lastVerified: '2026-12-17',
+    lastVerified: '2026-12-18',
+  },
+  {
+    id: '3d-memory',
+    name: '三维存储堆叠与 GPU 集成',
+    fullName: '3D Memory Integration',
+    maturity: 'IEDM 2026 原型 · 美光 vHBM 与 vEIM 研发中',
+    accent: '#73cfe3',
+    headline: '把存储芯片立起来，或让多层阵列共用一片读写电路',
+    summary: '传统 HBM 将多片 DRAM 平行堆叠，用硅通孔连接。东京大学把连线移到芯片外，imec 把重复的外围逻辑集中到一层。两条研究路线都想给存储单元腾出更多面积。',
+    keyMetrics: [
+      { label: '东京大学原型', value: '48 片 · 凸点间距 130 μm' },
+      { label: '原型信号测试', value: '最高 6.4 Gb/s' },
+      { label: 'imec 键合间距', value: '小于 2 μm' },
+    ],
+    howItWorks: [
+      '在存储裸片上开硅通孔（TSV），通孔和周围为避开机械应力而留出的区域都会占用面积。东京大学的 IntMOSAIC 把这部分布线移到有机中介层。',
+      '每片存储芯片先贴在一片有机中介层上。沿中介层内的通孔切开，就能在截面露出电极。将叠好的组件旋转 90 度，像书架上的书一样竖起，再把电极焊到 GPU 一侧的基板上。存储裸片无需开 TSV、制作侧壁布线或进行混合键合。',
+      'imec 的 nA+1C 采用另一种结构。多片 DRAM 阵列共用一片 CMOS 外围逻辑，减少每层重复放置的电路。团队在测试样品上验证了间距小于 2 μm 的混合键合和低寄生电容的介质通孔（TDV）。',
+    ],
+    aiRole: [
+      '东京大学在 48 片原型上确认全部测量路径导通，信号眼图测试最高达到 6.4 Gb/s。研究团队据此设计的单个存储立方体预计可提供 84 GB 容量和 3.1 TB/s 带宽，传输能耗预计为 1.10 pJ/bit。',
+      'imec 对 20 层结构做了电路仿真，得到的位密度为其下一代 HBM 对照方案的 1.42 倍。该对照采用 1D DRAM 工艺节点。',
+      '美光另行披露了两条研发路线。vHBM 将存储器直接堆在处理器上方，缩短连接距离。vEIM 面向机器人、汽车等功耗受限设备的实时推理。美光尚未确认这两种产品采用上述研究团队的结构。',
+    ],
+    tradeoffs: [
+      '原型上的信号速率只描述测试链路。要验证整堆带宽，还需同时驱动足够多的通道，并让存储阵列和控制器持续提供数据。',
+      '把存储器放到处理器上方，还要给热量留出传导路径。东京大学报告的四个立方体配置来自热分析，实际温度仍取决于封装和散热条件。',
+    ],
+    officialSources: [
+      {
+        title: 'IntMOSAIC 的组装方法与 48 片原型',
+        publisher: '东京大学',
+        url: 'https://www.t.u-tokyo.ac.jp/press/pr2026-12-15-001',
+        date: '2026-12-15',
+        note: '核对旋转和焊接工艺、眼图测试，以及单个立方体的设计估算。',
+      },
+      {
+        title: 'IEDM 11-3 和 11-4：nA+1C 与 IntMOSAIC',
+        publisher: 'IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=45',
+        date: '2026-12-15',
+        note: '对照 imec 的测试样品和 20 层仿真，以及东京大学的原型测量。',
+      },
+      {
+        title: 'vHBM 与端侧推理存储器 vEIM',
+        publisher: 'Micron',
+        url: 'https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=7',
+        date: '2026-12-17',
+        note: '2027 财年第一季度说明会第 7 页列明两种垂直集成方向及应用场景。',
+      },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-18',
   },
   {
     id: 'lpddr',
@@ -1128,11 +1207,14 @@ export const memoryTopics: MemoryTopic[] = [
       '读回本地缓存可以少拷贝一次。英伟达 GPUDirect Storage 让存储设备通过 DMA 将数据直接送到 GPU 显存。若设备或文件系统不支持直通，cuFile 在兼容模式下仍会借用主机内存中转。',
       '天数智芯的 ixfile 已接入 vLLM 和 LMCache。缓存块在文件里的位置可能很分散，但每一块内部是连续的。因此，读回这类 KV 更看重大块随机读取带宽。',
       '多机还可以共享存储。NVIDIA CMX 用 BlueField-4 和以太网连接闪存池，提前把驱逐出显存和主存的上下文调回计算节点。共享池的网络带宽和本地显存带宽属于不同层次。',
+      '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      '智能体等待用户或工具返回时，GPU 可以处理其他对话，但要保留原会话的 KV。IBM 研究院按 2 万个会话、每个 12 万 token、5% 的会话驻留 HBM 估算集群容量。在所比较的三种模型及不同检查点策略下，HBM 和随服务器配置的 DRAM 只能为约 8% 至 31% 的会话保留完整状态。',
+      '以 GLM-5.3 为例，论文按活跃会话配置了 256 张 GPU。若保留全部会话，还需 144.9 TiB 外部存储。这个容量来自模型推算，实际需求随并发、上下文长度和缓存保留策略变化。',
       '循环 Transformer 多次使用相同的权重，每一轮却会生成不同的 KV。IBM 与康奈尔大学的 LPT 只在第一轮保存完整的 KV，后续各轮共用这份历史，各自只保留最近 64 个 token 的局部缓存。',
       '混合版本 H-LPT 在部分层使用门控 DeltaNet。研究团队比较了 1.5 亿至 10 亿参数的模型。按 4,096 个 token、5 轮循环计算，H-LPT 保存 KV 和循环状态所需的空间比同参数量的标准 Transformer 少 76% 至 79%。这项比较未计模型权重。',
-      '跨机架还可以用光链路共享内存。Marvell 的 Photonic Fabric 让多个加速器共用一份暂时不活跃、仍可能很快复用的 KV，减少从 SSD 重新加载的次数。厂商公布的方案最多容纳 32 TB 这类缓存，连接距离最远 50 米。',
+      '跨机架还可以共享一份 KV。Marvell 的 Photonic Fabric 方案让预填充和解码设备访问同一内存池，省去向多个解码节点逐一发送副本的开销。厂商公布的方案最多容纳 32 TB 可复用缓存，连接距离最远 50 米。',
       '在天数智芯的单请求 LongQA 测试中，同样复用缓存，普通文件读取路径要等 1.226 秒才生成首个 token，NVMe 直通显存后为 0.813 秒。另一项 20 万 token 输入测试从无缓存的 184.9 秒降至命中缓存的 8.676 秒，收益同时包含省去的预填充计算。',
       '英伟达在 Vera Rubin 上运行 Qwen3.5 397B 的 GRPO 测试时，4 张卡刚好能容纳一份模型权重和活跃会话的 KV。用两组 4 卡并行服务，比单组 8 卡的上下文处理耗时少 35%。这里的 8 卡只负责预填充。',
       '上述 56 卡和 64 卡方案分开处理预填充与解码；同一测试扩展到 1,024 卡时，两阶段改在同一组副本上运行。是否拆分取决于缓存驻留需求和排队时间。',
@@ -1141,6 +1223,7 @@ export const memoryTopics: MemoryTopic[] = [
       '报告中的多机 GPU 实验与昇腾适配分开看。开源实现支持 950DT 的向量核经 UDMA 对本地 NVMe SSD 发起批量读写，前述吞吐不代表该 NPU 的实测性能。',
     ],
     tradeoffs: [
+      'Marvell 用主机 DRAM 模拟共享池，并以合成负载模拟前向计算。针对 30 MiB 的 KV 区域，改为逐层分块写入后，从前向计算结束到数据可读的等待时间由 2.52 毫秒缩短至 0.17 毫秒。该测试仅验证交接协议，未测量光互联整机性能。',
       'Marvell 在 IEDM 2026 报告的实测对象是 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。论文中的整机吞吐与节能结果来自仿真，光链路速率也不能直接当作整个共享内存池的带宽。',
       '数据不经过主机内存，不等于 GPU 自行发出每条存储命令。英伟达的 cuFile 面向文件，cuObject 用 RDMA 访问对象存储。需要 GPU 主动请求细小数据块时，厂商另提供 SCADA 服务器开发套件。',
       '稀疏注意力每一步只选部分历史块。若模型必须读取全部历史，SSD 的延迟和带宽限制更难隐藏。',
@@ -1148,6 +1231,20 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'Building Agentic Inference Platforms: The Case for Storage',
+        publisher: 'IBM Research · arXiv',
+        url: 'https://arxiv.org/pdf/2612.29155#page=10',
+        date: '2026-12-17',
+        note: '表 1 和表 2 比较 MiniMax-M2、GLM-5.3 和 Nemotron-3-Ultra 的容量需求。8% 至 31% 指能保留状态的会话比例。',
+      },
+      {
+        title: '用 Triton 协调多张加速卡对共享 KV 的访问',
+        publisher: 'Marvell',
+        url: 'https://www.marvell.com/blogs/coordinating-kv-cache-too-big-one-accelerator.html',
+        date: '2026-12-17',
+        note: '核对分块预填充、硬件信号量和 vLLM 原型的测试条件。计时起点为前向计算结束。',
+      },
       {
         title: '循环模型能否共用一份历史缓存',
         publisher: 'IBM Research',
@@ -1193,7 +1290,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-17',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'pim',
@@ -1303,6 +1400,8 @@ export const memoryTopics: MemoryTopic[] = [
       'CXL 内存设备与主机、交换或多头控制器组成容量层，具体池化和共享能力由设备及软件共同决定。',
       'DCD 演示中，编排器与 Fabric Manager 为不同主机分配或回收容量；不意味着所有设备和 GPU 自动拥有统一缓存一致性。',
       'SK hynix SC26 展示将近期使用的 KV 放在 HBM / DRAM，将较晚召回的数据放入 CXL 池，并展示 DRAM + SSD 的混合容量方案。',
+      'Penguin Solutions 的 SMART 扩展卡通过 Marvell Structera X 控制器，把最多 8 条 DDR4 RDIMM 接入兼容 CXL 2.0 的主机。旧服务器拆下的内存先经过 Zefr 筛选，装卡后再到兼容主机上验证。2026 年 12 月 7 日公告称已面向符合条件的客户供货。',
+      'Marvell 正在开发的第一代 Photonic Fabric 共享内存设备采用 CXL Type 3。每个模组配备 64 GB HBM3 和 2 TB DDR5，16 个模组组成一台标称 32 TB 的设备。',
     ],
     aiRole: [
       '英特尔把智能体服务的内存需求分成两类。频繁读取的 KV Cache 需要高带宽，工具调用之间闲置的沙箱和任务状态则占用大量空间。Flat Memory Mode 让硬件管理本地内存与 CXL 扩展内存之间的数据放置。',
@@ -1313,13 +1412,33 @@ export const memoryTopics: MemoryTopic[] = [
       '把容量管理与数据搬移共同纳入服务调度；不预设对所有模型、上下文和并发均有同样收益。',
     ],
     tradeoffs: [
-      '这两款 CXL 3.2 控制器计划于 2027 年第一季度送样。芯片支持在线 LZ4 压缩，实际能多存多少数据取决于内容，物理内存容量不随压缩率改变。',
+      'Structera X 3406 和 3506 两款 CXL 3.2 控制器计划于 2027 年第一季度送样。芯片支持在线 LZ4 压缩，实际能多存多少数据取决于内容，物理内存容量不随压缩率改变。',
       '模组 / 链路带宽与 GPU HBM 带宽处于不同层级，不能直接相加。',
       '额外访问和迁移有延迟，收益取决于 KV 复用、预取和恢复成本。',
       '需核对主机平台、控制器、Linux / 软件栈支持以及一致性边界。',
       'CMM-DDR5、混合 DRAM / SSD、计算内存池和 cHBM 是不同方案；展示或 PoC 不代表全部量产。',
     ],
     officialSources: [
+      {
+        title: 'Photonic Fabric 共享内存设备的模组组成',
+        publisher: 'Marvell',
+        url: 'https://www.marvell.com/blogs/coordinating-kv-cache-too-big-one-accelerator.html',
+        date: '2026-12-17',
+        note: '区分每个模组的两级内存、整机标称容量及主机 DRAM 上的软件验证。',
+      },
+      {
+        title: '以八槽 CXL 扩展卡复用 DDR4',
+        publisher: 'Penguin Solutions',
+        url: 'https://ir.penguinsolutions.com/files/doc_news/Penguin-Solutions-Introduces-CXL-Enabled-DDR4-Module-to-Help-Address-Memory-Shortages-in-AI-Data-Centers-e44bf446e-2026.pdf',
+        date: '2026-12-07',
+        note: '发布公告将型号写作 CXL-8F2W-D4，列明控制器、平台要求、内存筛选和供应范围。',
+      },
+      {
+        title: 'SMART CXA-8F2W-D4 产品页',
+        publisher: 'Penguin Solutions',
+        url: 'https://www.penguinsolutions.com/en-us/products/smart-modular/cxl-aic-cxa-8f2w-d4',
+        note: '产品页型号前缀为 CXA，公告为 CXL。两处均确认八槽 DDR4 和 CXL 2.0，暂不合并具体容量与带宽。',
+      },
       {
         title: 'IEDM 39-2：数据中心的内存优化',
         publisher: 'Intel · IEEE IEDM',
@@ -1351,7 +1470,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-17',
+    lastVerified: '2026-12-18',
   },
 ];
 

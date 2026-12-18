@@ -12,6 +12,24 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: '美光',
+    region: '美国',
+    platform: 'HBM4E / NVHBM / HBM5',
+    focus: '标准 HBM4E 已向多家客户送样。与英伟达合作的 NVHBM 属于定制 HBM4E，另有一家未具名客户参与定制 HBM5 开发。',
+    memoryPath: 'HBM4E 采用 1γ EUV 工艺和 32 Gb DRAM 裸片，每引脚目标最高 16 Gb/s。HBM5 采用 1δ 工艺。',
+    status: '标准版送样 · 定制版研发中',
+    officialUrl: 'https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=10',
+  },
+  {
+    vendor: '沐曦股份',
+    region: '中国',
+    platform: 'MXMACA / EvoInf',
+    focus: '沐曦通过 MXMACA 软件栈适配无问芯穹 EvoInf，在真实 GPU 上验证了 GLM-5.3-Flash 的单并发推理。',
+    memoryPath: 'EvoKernel 尝试融合算子、调整数据在显存中的排列。EvoInfer 让计算和通信重叠，减少同步等待。EvoEngine 针对具体模型和硬件构建精简引擎。',
+    status: '已验证 · 型号与提速幅度未披露',
+    officialUrl: 'https://www.metax-tech.com/ndetail/12718.html',
+  },
+  {
     vendor: 'Cerebras / Gimlet Labs',
     region: '美国',
     platform: 'GB300 NVL72 + CS-3',
@@ -34,10 +52,10 @@ export const vendorRadar: VendorRadarEntry[] = [
     vendor: 'Marvell',
     region: '美国',
     platform: 'Photonic Fabric',
-    focus: '借助光互联让不同机架的加速器共享内存，保存暂时不用、随后可能复用的 KV Cache。',
-    memoryPath: '厂商方案最多容纳 32 TB 这类缓存，最远连接 50 米。IEDM 单独验证了 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。',
-    status: '方案已公布 · 光链路已验证',
-    officialUrl: 'https://www.marvell.com/company/newsroom/marvell-ai-memory-infrastructure-agentic-ai-inference.html',
+    focus: '预填充和解码设备共用一份 KV。Triton 内核按层发布数据就绪信号，主机无需逐块轮询。',
+    memoryPath: '第一代 CXL Type 3 方案含 16 个模组，每模组 64 GB HBM3 和 2 TB DDR5。整机标称 32 TB，连接距离最远 50 米。56 Gb/s 光链路已单独验证。',
+    status: '设备研发中 · 同步协议已用主机内存验证',
+    officialUrl: 'https://www.marvell.com/blogs/coordinating-kv-cache-too-big-one-accelerator.html',
   },
   {
     vendor: '天数智芯',
@@ -296,7 +314,7 @@ export const vendorRadar: VendorRadarEntry[] = [
     vendor: 'd-Matrix',
     region: '美国',
     platform: 'Corsair / Squadron',
-    focus: 'SRAM 数字存内计算与异构推理',
+    focus: '在 GPT-OSS-120B 实验中，24 张 Corsair 处理常用专家，两张 H100 计算注意力并补算未命中的专家。单请求输入 1K token 时约为每秒 543 个 token。',
     memoryPath: '单卡 2 GB SRAM + 最高 256 GB LPDDR5。16 架 Squadron 合计 2 TB 分布式 SRAM。',
     status: '服务器、SquadRack 和 Squadron 均已正式可用',
     officialUrl: 'https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/',

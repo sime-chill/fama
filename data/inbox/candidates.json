@@ -9,11 +9,12 @@
       "title": "Programmatic inference: compiling requests into self-verifying programs",
       "url": "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs",
       "discoveredAt": "2026-12-18T06:43:46.154Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": ""
+      "reviewNote": "IBM 的 ProgInf 使用程序生成器和模型执行器进行自校验。原文未提供加速器或存储层次的新证据，与另行收录的 IBM 会话缓存容量研究分开处理。",
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "737f08cb9524",
@@ -22,11 +23,12 @@
       "title": "From 20B to 120B: heterogeneous attention-FFN disaggregation for GPT-OSS-120B with d-Matrix Corsair and Nvidia H100",
       "url": "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
       "discoveredAt": "2026-12-18T06:43:46.154Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Corsair"
       ],
-      "reviewNote": ""
+      "reviewNote": "已核对 GPT-OSS-120B 异构实验，2 张 H100 PCIe 与 24 张 Corsair 的速度属于系统结果。每卡 128 GB LPDDR 是测试配置，原有 256 GB 产品上限保留。路由偏置影响输出，已附对照条件。",
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "4fdb5b2f8650",
@@ -35,11 +37,12 @@
       "title": "AI infrastructure 1M sandboxes in under 28 seconds: Scaling Agent Substrate on GKE for RL By Tomer Glottmann • 6-minute read",
       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
       "discoveredAt": "2026-12-18T06:43:46.154Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI infrastructure"
       ],
-      "reviewNote": ""
+      "reviewNote": "28 秒内启动 100 万个沙箱是单个 GKE 集群的调度测试，未给出新的 GPU 或 TPU 硬件规格，也未测量模型训练速度。",
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "98c5f60aaf44",
@@ -48,11 +51,12 @@
       "title": "Data Center Xeon CPUs deliver strong HPL-MxP performance December 17, 2026",
       "url": "https://www.intel.com/content/www/us/en/newsroom/news/data-center/xeon-hpl-mxp-performance-amx.html",
       "discoveredAt": "2026-12-18T06:43:46.154Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "Xe"
       ],
-      "reviewNote": ""
+      "reviewNote": "原文比较三种双路 CPU 节点的 HPL-MxP 混合精度线性方程求解性能，内存均为 1,536 GB DDR5。未披露新的加速器或存储架构，结果不外推至模型推理。",
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "8202f37dd224",
