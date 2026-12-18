@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-17T07:22:22.990Z",
+  "lastScanAt": "2026-12-18T06:43:46.154Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -135,18 +135,18 @@
       ]
     },
     "google-cloud-ai-infra": {
-      "fingerprint": "47a992d9f5ad3973dc5352491067bf9ea2276341eb42d1913491954f8076cad9",
-      "updatedAt": "2026-12-01T17:28:59.578Z",
+      "fingerprint": "fb45e4efe33577984a92f8b258c016e74e9102054b9963a589f3b1fba28d5b17",
+      "updatedAt": "2026-12-18T06:43:46.154Z",
       "seenUrls": [
         "https://cloud.google.com/blog/topics/training-certifications",
+        "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
         "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
         "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-tpu-sync-fast-kv-cache-and-weight-transfer-on-tpu",
         "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
         "https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive",
         "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
         "https://cloud.google.com/blog/topics/ai-infrastructure/google-cloud-infrastructure-at-nvidia-gtc-berlin-2026",
-        "https://cloud.google.com/blog/topics/ai-infrastructure/confidential-g4-gpus-are-ga",
-        "https://cloud.google.com/blog/topics/ai-infrastructure/day-0-support-with-5x-perf-for-reflection-beam-on-google-cloud"
+        "https://cloud.google.com/blog/topics/ai-infrastructure/confidential-g4-gpus-are-ga"
       ]
     },
     "groq-blog": {
@@ -273,8 +273,8 @@
       ]
     },
     "intel-ai": {
-      "fingerprint": "e68041a315cfa0fee0d67af2daf220ae6c75ff18749754d48e8cdda216c732af",
-      "updatedAt": "2026-12-17T10:14:22.596Z",
+      "fingerprint": "c029d5358d7a4fc0c7b3d720fa9ea09dc1544fc7f3f7a2c968a87d5b99a84470",
+      "updatedAt": "2026-12-18T06:43:46.154Z",
       "seenUrls": [
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon.html",
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon/max-series.html",
@@ -283,6 +283,7 @@
         "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
         "https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpu/flex-series.html",
         "https://www.intel.com/content/www/us/en/foundry/accelerator.html",
+        "https://www.intel.com/content/www/us/en/newsroom/news/data-center/xeon-hpl-mxp-performance-amx.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-edge-ai-turns-football-crowd-data-into-revenue.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/scaling-sandboxed-agentic-ai-xeon-6.html",
@@ -344,13 +345,15 @@
       ]
     },
     "dmatrix-news": {
-      "fingerprint": "a302d0ca92a3897fc8ba0e818b9b791bd7e7a9824967c010c2bb4010da4aef19",
-      "updatedAt": "2026-10-29T07:12:16.454Z",
+      "fingerprint": "d0431b0f713375b9e646619cdcd7f1c68a7ed88abb07a388bb051e2e0d79930c",
+      "updatedAt": "2026-12-18T06:43:46.154Z",
       "seenUrls": [
         "https://www.d-matrix.ai/product/",
         "https://www.d-matrix.ai/corsair-at-rack-scale/",
         "https://www.d-matrix.ai/scaling-ai-inference-with-3dimc/",
         "https://www.d-matrix.ai/solutions/inference-optimization/",
+        "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
+        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
         "https://www.d-matrix.ai/announcements/squadron-compute-clusters/",
         "https://www.d-matrix.ai/accelerating-ai-inference-with-attention-ffn-disaggregation/",
         "https://www.d-matrix.ai/frontier-class-ultra-low-latency-rack-scale-inference-with-raptor-xpus-and-nvlink-fusion/",
@@ -366,10 +369,11 @@
       "seenUrls": []
     },
     "ibm-research-ai-hardware": {
-      "fingerprint": "08692a80083c7771534b9e80de6212561116a55fcd03ec78829de071b5360137",
-      "updatedAt": "2026-12-17T07:22:22.990Z",
+      "fingerprint": "dabdf311bb455f97d445162f4a398c360fd61b5026ccfc8c005086ae7390aa79",
+      "updatedAt": "2026-12-18T06:43:46.154Z",
       "seenUrls": [
         "https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter",
+        "https://research.ibm.com/blog/programmatic-inference-compiling-requests-into-self-verifying-programs",
         "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling"
       ]
     },
