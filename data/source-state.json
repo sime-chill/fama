@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-18T06:43:46.154Z",
+  "lastScanAt": "2026-12-19T06:26:23.179Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -325,11 +325,10 @@
       ]
     },
     "microsoft-silicon": {
-      "fingerprint": "02ba314e9b9f69ac9232ed53014247184a63ac729b9aca5372795353da47a958",
-      "updatedAt": "2026-12-02T22:48:27.517Z",
+      "fingerprint": "387ecfbc1979323e14b27c2a06a3ab3807a6b54500d9aa45e32abebb180d73aa",
+      "updatedAt": "2026-12-19T06:26:23.179Z",
       "seenUrls": [
-        "https://azure.microsoft.com/en-us/solutions/high-performance-computing/ai-infrastructure/",
-        "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/"
+        "https://azure.microsoft.com/en-us/solutions/high-performance-computing/ai-infrastructure/"
       ]
     },
     "tenstorrent-news": {
