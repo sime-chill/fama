@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-18",
-  "scope": "新增 RTX PRO 6000 Blackwell 工作站版和三维存储专题。更新美光 HBM4E 送样、Corsair 异构推理、Marvell 共享内存、IBM 会话缓存容量估算、CXL 扩展卡和沐曦适配进展。",
+  "verifiedAt": "2026-12-19",
+  "scope": "新增地平线征程 7P、AMD Instinct MI350X，更新昇腾 950DT、Google Ironwood 和 Etched 推理机架，补充三星 zHBM、TraCT 共享内存、CommunityKV 与主存卸载实测。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -15,8 +15,98 @@
     "Qualcomm Data Center",
     "Broadcom AI Infrastructure"
   ],
-  "limitations": "自动抓取状态来自 12 月 18 日对 32 个入口的本地复查。美光与 Marvell 的单篇原文已另行核验。美光尚未披露本批 HBM4E 样品的堆叠层数和整堆容量，Marvell 的逐层交接测试使用主机内存模拟共享池。",
+  "limitations": "自动抓取状态来自 12 月 19 日对 32 个入口的本地复查。AMD 和 Google Cloud 的工程文章已单独打开核验。征程 7P 尚未披露片外内存规格，三星 zHBM 仍在研发，TraCT 的结果来自四节点研究原型。",
   "items": [
+    {
+      "title": "地平线发布征程 7P，计划 2027 年推向市场",
+      "summary": "征程 7P 首次搭载 BPU 黎曼。与智驾算法协同训练的 CV ISP 支持 12 路摄像头同时在线，图像处理延时最低 400 微秒。",
+      "url": "https://weibo.com/2/detail/5377426126800835",
+      "sourceId": "horizon-robotics",
+      "publisher": "地平线",
+      "kind": "车载芯片",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "AMD 公布 MI350X 八卡训练结果",
+      "summary": "NexTron 让 CPU 在主存中更新权重，GPU 按层取用。单机 8 张 MI350X、2 TB 主存，训练 Qwen3.8-27B 时两组均用 64K 序列，NexTron 的每卡吞吐为 Megatron 的 2.30 倍。",
+      "url": "https://www.amd.com/en/developer/resources/technical-articles/2026/nextron-on-amd-instinct-gpu.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD",
+      "kind": "训练实测",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Google Cloud 与 Ai2 公布 Olmo 在 Ironwood 上的推理结果",
+      "summary": "新一代 Olmo 采用 35 层 KDA 和 5 层全注意力。32K 上下文下，BF16 的 KV 缓存和循环状态合计少占 34.7% 内存。另一次采用 FP8 KV 的测试中，4 颗 Ironwood 合计每秒输出约 2.66 万个 token。",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "sourceId": "google-cloud-ai-infra",
+      "publisher": "Google Cloud",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "亚马逊详解 CommunityKV 如何减少长文本解码时的读取量",
+      "summary": "把经常一起被关注的 token 分组，每步只读取相关组。单张 H200 运行 Qwen3-8B，输入 128K、输出 32K，按查询头分组建图后吞吐为全注意力的 1.62 倍，峰值显存增加 3.1%。",
+      "url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+      "sourceId": "amazon-science",
+      "publisher": "Amazon Science",
+      "kind": "稀疏注意力",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "OpenAI 在 Etched 硬件上优化 Kimi-K3",
+      "summary": "Gated MLA 算子达到理论性能上限的 97%。另一项测试从工程师与 AI 已优化的版本出发，Kimi-K3-2.8T 单芯片预填充吞吐提高 14.2%。",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "sourceId": "openai-etched",
+      "publisher": "OpenAI",
+      "kind": "算子优化",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "DeepSeek 确认用昇腾 950DT 和英伟达 GPU 联合训练",
+      "summary": "V4.1-Flash-1214 已在网页、应用和 API 上线，团队未披露两类芯片的训练分工及数量。",
+      "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+      "sourceId": "deepseek",
+      "publisher": "DeepSeek",
+      "kind": "训练部署",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "TraCT 原型让四台服务器共享 CXL 上的 KV 缓存",
+      "summary": "四张 A6000 通过 DMA 读写 128 GB 共享内存。预填充和解码各用两台服务器，在 16 个并发会话下，请求吞吐为同容量 MooncakeStore 的 1.4 倍。",
+      "url": "https://arxiv.org/pdf/2612.13607",
+      "sourceId": "skhynix-research",
+      "publisher": "SK hynix America / Virginia Tech",
+      "kind": "研究预印本",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "三星详解 zHBM 的垂直互联",
+      "summary": "将 HBM 直接堆到处理器上方，用混合铜键合和更密的硅通孔增加并行连接。处理器向上散热时，热量也要经过存储堆栈。",
+      "url": "https://semiconductor.samsung.com/news-events/tech-blog/part-2-zhbm-next-generation-memory-for-the-data-movement-era/",
+      "sourceId": "samsung-tech-blog",
+      "publisher": "Samsung Semiconductor",
+      "kind": "封装技术",
+      "publishedAt": "2026-10-28"
+    },
+    {
+      "title": "Etched 向 Jane Street 交付首台推理机架",
+      "summary": "Jane Street 已在数据中心运行这台机架。Etched 的 Cluster Scale Memory 将 HBM 与 SRAM 组成跨芯片共享存储池。",
+      "url": "https://www.etched.com/progress/from-zero-to-one",
+      "sourceId": "etched",
+      "publisher": "Etched",
+      "kind": "首台交付",
+      "publishedAt": "2026-08-18"
+    },
+    {
+      "title": "三星在 FMS 展示 zHBM 概念模型",
+      "summary": "三星计划在存储器和 AI 处理器之间加入客户定制电路，目标是让存储密度超过 HBM5 的 10 倍，能效达到其 3 倍。",
+      "url": "https://news.samsung.com/global/samsung-unveils-next-gen-3d-memory-vision-at-fms-2026-charting-the-future-of-ai-infrastructure",
+      "sourceId": "samsung-tech-blog",
+      "publisher": "Samsung",
+      "kind": "存储研发",
+      "publishedAt": "2026-08-05"
+    },
     {
       "title": "美光向多家客户送样标准 HBM4E",
       "summary": "单片 DRAM 从 24 Gb 增至 32 Gb，每引脚设计速率最高 16 Gb/s。定制 HBM4E 项目 NVHBM 和基于 1δ 的 HBM5 仍在研发。",
@@ -855,9 +945,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-18",
-    "accepted": 1,
-    "rejected": 3,
+    "reviewedAt": "2026-12-19",
+    "accepted": 0,
+    "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
   }

@@ -351,15 +351,18 @@ const legacyChips: ChipRecord[] = [
     interconnect: 'ICI 1.2 TB/s · 3D Torus',
     software: 'XLA · JAX · PyTorch/XLA · Pallas',
     workload: '训练 / 推理 / 超大规模 Pod',
-    oneLiner: '两个各自拥有 96 GB HBM 的计算 Chiplet，通过高速 D2D 与 3D Torus 扩展到 9,216 芯片。',
+    oneLiner: '每颗 Ironwood 由两个各带 96 GiB HBM 的计算裸片组成。一个 Pod 最多通过三维环面网络连接 9,216 颗芯片。',
     overview: [
-      'Ironwood 将单芯片划分为两个独立内存空间的 Chiplet，每个 Chiplet 含一个 TensorCore、两个 SparseCore 和 96 GB HBM。框架会看到两个设备，而不是完全隐藏物理边界。',
+      '两个计算裸片各有独立的内存空间，每片包含一个 TensorCore、两个 SparseCore 和 96 GiB HBM。JAX 把一颗 Ironwood 显示为两个设备。',
       '这种设计把内存局部性显式交给 XLA、JAX 与 Pallas。高效运行不仅取决于 HBM，还取决于 VMEM 分块、D2D collectives 与 Pod 级切分。',
+      'Google Cloud 与 Ai2 为新一代 Olmo 调整了注意力结构。40 层中有 35 层用 Kimi Delta Attention（KDA）把历史信息汇入固定大小的状态，另 5 层用全注意力保留逐个 token 的键和值。全注意力的头维度从 128 调到 256，与 Ironwood 的 256 × 256 矩阵单元匹配。',
+      '两类层的比例从 4∶1 调到 7∶1 后，在 32K 上下文和 BF16 精度下，KV 缓存和循环状态合计少占 34.7% 的内存。模型预训练使用 3,072 颗 TPU v4，Ironwood 用于早期推理测试。',
+      '在输入和输出各 1K token、并发 512 的合成负载下，vLLM-TorchTPU 使用 W8A16 和 FP8 KV 缓存。4 颗 Ironwood 合计每秒输出约 2.66 万个 token，单独运行的单芯片实例每秒输出 9,241 个。',
     ],
     memoryType: 'VMEM scratchpad + 192 GiB HBM + Host offload',
     memoryLayers: [
       { name: 'VMEM', role: 'TensorCore 本地 scratchpad', detail: '容量可调，Pallas kernel 的 block size 常受其约束。' },
-      { name: 'HBM per Chiplet', role: '权重与激活主存', detail: '每个 Chiplet 96 GB；一颗 TPU 合计 192 GiB、约 7.38 TB/s。' },
+      { name: 'HBM per Chiplet', role: '权重与激活主存', detail: '每个计算裸片配备 96 GiB。整颗芯片的物理容量为 192 GiB，带宽为 7.38 TB/s。系统和运行时会预留部分空间，应用可分配的容量略低。' },
       { name: 'D2D', role: 'Chiplet 间数据交换', detail: '官方称其比一条 1D ICI 链路快六倍。' },
       { name: 'Host Memory', role: '压力缓解与卸载', detail: '通过 PCIe 卸载激活或优化器状态，但带宽明显低于 HBM。' },
     ],
@@ -368,12 +371,26 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 Chiplet', '显式 VMEM', 'D2D collectives', '9,216 芯片 3D Torus'],
     watchItems: ['HBM 具体代际未明确标注', 'Pallas 分块约束', '跨 Chiplet collective 开销'],
     officialSources: [
-      { title: 'TPU7x (Ironwood)', publisher: 'Google Cloud Documentation', url: 'https://docs.cloud.google.com/tpu/docs/tpu7x', note: '含完整规格表、内存层次、双 Chiplet 与拓扑说明。' },
+      {
+        title: 'Co-designing fully open frontier AI on Cloud TPUs with Ai2',
+        publisher: 'Google Cloud',
+        url: 'https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus',
+        date: '2026-12-18',
+        note: '架构对照表列出 32K 上下文的 BF16 内存变化。预训练使用 TPU v4，早期推理测试使用 Ironwood。',
+      },
+      {
+        title: 'Training the next Olmo with Google Cloud TPUs',
+        publisher: 'Ai2',
+        url: 'https://allenai.org/blog/google-cloud-neurips',
+        date: '2026-12-10',
+        note: '核对 KDA 如何保存固定大小的历史摘要，以及每八层安排一次全注意力的设计。',
+      },
+      { title: 'TPU7x (Ironwood)', publisher: 'Google Cloud Documentation', url: 'https://docs.cloud.google.com/tpu/docs/tpu7x', note: '规格表列出每颗芯片的物理容量和带宽，双裸片章节列出每片的 GiB 数及框架可见的设备数。' },
     ],
     thirdPartySources: [
       { title: 'With “Ironwood” TPU, Google Pushes The AI Accelerator To The Floor', publisher: 'The Next Platform', url: 'https://www.nextplatform.com/compute/2025/04/09/with-ironwood-tpu-google-pushes-the-ai-accelerator-to-the-floor/1660461', date: '2025-04-09', note: '从封装、HBM 堆栈与 Pod 拓扑分析公开资料，含推断内容。' },
     ],
-    lastVerified: verified,
+    lastVerified: '2026-12-19',
   },
   {
     id: 'microsoft-maia200',
@@ -699,7 +716,7 @@ const legacyChips: ChipRecord[] = [
     generation: 'Ascend 950',
     category: 'ASIC',
     year: '2026',
-    status: '已有整机规格与 MiniMax M4 部署记录',
+    status: '已用于 DeepSeek 联合训练与 MiniMax M4 推理',
     confidence: '高',
     accent: '#f25b58',
     process: '制程未披露 · 2 颗 AI 裸片 + 2 颗 I/O 裸片',
@@ -718,6 +735,8 @@ const legacyChips: ChipRecord[] = [
       '2026 年 7 月 17 日，华为在世界人工智能大会展示 Atlas 950 SuperPoD。液冷系统最多连接 1,024 颗 NPU，总互联带宽可达 1.72 PB/s，FP8 算力最高 1 EFLOPS。256 TB 是全局统一编址空间，不能当作 HBM 实装容量。',
       '在 Atlas 软件栈中，MindIE 的 AutoPD 根据负载调整预填充与解码的实例比例，调度时也考虑 KV Cache 的分布。训练侧的 Cube 单元可在 MXFP8 计算时即时反量化，MC2 算子让计算与通信重叠。',
       'MiniMax 公布了 M4 在 950DT 上的推理部署。其开源 MFlashKV 实现允许向量核通过 UDMA 批量读写本地 NVMe SSD，模型可将不常用的历史 KV 块移出 HBM。存储池测试与这条本地通路的性能需分别核对。',
+      '2026 年 12 月 14 日，DeepSeek 确认 V4.1-Flash-1214 由英伟达 GPU 与昇腾 950DT 联合训练。新版已在网页、应用和 API 上线。团队没有公布两类芯片的用量或训练分工。',
+      '推理方面，vLLM Ascend 给出了在 950DT 上加载 DeepSeek-V4.1-Flash 原始 MXFP 权重的示例。单节点可以独立运行，也可以让两个节点分别处理预填充和解码，选用 Mooncake 或 Memcache 共享 KV 缓存。',
     ],
     memoryType: '核内缓冲 + 双裸片共享 L2 + HBM + 灵衢互联',
     memoryLayers: [
@@ -731,6 +750,19 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 AI 裸片', 'Cube 与 Vector 直连', '分区式 L2 缓存', '灵衢 2.0'],
     watchItems: ['144 GB 版的具体整机配置', '单颗功耗', '不同上下文长度下的 KV 读取延迟'],
     officialSources: [
+      {
+        title: 'DeepSeek V4.1 Flash 进阶更新',
+        publisher: 'DeepSeek',
+        url: 'https://api-docs.deepseek.com/zh-cn/news/news261214/',
+        date: '2026-12-14',
+        note: '确认英伟达 GPU 与昇腾 950DT 联合训练，以及网页、应用和 API 切换版本的时间。',
+      },
+      {
+        title: 'DeepSeek-V4.1-Flash 部署指南',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md',
+        note: '核对 950DT 的 MXFP 权重、单节点部署与预填充和解码分离的示例。这些示例只涉及推理。',
+      },
       { title: 'Ascend 950DT 处理器技术规格', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/processor?tag=950dt', note: '处理器表列出两档容量、各精度的单元与合计峰值，以及端口复用限制。' },
       { title: 'MindIE 推理引擎', publisher: '昇腾社区', url: 'https://www.hiascend.com/eng/developer/software/mindie', note: '核对 AutoPD 和 KV 调度能力。' },
       { title: 'Atlas 推理方案', publisher: '昇腾社区', url: 'https://www.hiascend.com/eng/solutions/inference', note: '预填充和解码分离、KV 调度属于平台能力。' },
@@ -747,7 +779,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-19',
   },
   {
     id: 'df1000',
@@ -863,6 +895,8 @@ export const memoryTopics: MemoryTopic[] = [
       '美光于 2026 年 12 月 17 日确认已向多家客户送样标准 HBM4E。样品采用 1γ EUV DRAM 工艺，每片 DRAM 容量从 HBM4 的 24 Gb 增至 32 Gb，增幅约 33%。每引脚设计速率最高 16 Gb/s。此次未公布堆叠层数和整堆容量。',
     ],
     aiRole: [
+      'Etched 的 Cluster Scale Memory（CSM）通过专用互联将多颗芯片的 HBM 和 SRAM 组织成共享存储池。HBM 提供容量，SRAM 用于低延迟访问。Etched 已把首台推理机架交付 Jane Street，尚未公开每颗芯片的容量和跨芯片实测带宽。',
+      '在这套架构上，OpenAI 让模型根据硬件文档和测试反馈优化 Kimi-K3 的 Gated MLA 注意力算子。经过 28 小时，算子性能达到由计算峰值和内存带宽共同决定的理论上限的 97%。在另一项耗时 30 小时的测试中，Kimi-K3-2.8T 的单芯片预填充吞吐比工程师与 AI 已优化的版本提高了 14.2%。',
       '定制 HBM 把存储厂商和客户设计的电路集成到逻辑基底上。美光与英伟达正在联合开发定制 HBM4E，名称为 NVHBM。美光也在用 1δ 工艺开发 HBM5，并已与一家未具名客户启动首个定制 HBM5 项目。此次送样消息仅涉及标准 HBM4E。',
       'SK 海力士在 IEDM 2026 展示了系统与工艺协同优化平台（STCO）。研究团队用器件实测数据校准 TCAD 和 SPICE 模型，推算 16 层 HBM 的读写速度、容量和能耗，再模拟不同批量下的模型推理。',
       '小批量请求重视响应速度，非晶氧化物半导体（AOS）3D DRAM 读取快、刷新开销小。并发升高后，更多对话要同时保存 KV Cache，容量更大的 AOS 3D 铁电存储器（FeRAM）能减少缓存搬出和重新读回，仿真中存储子系统每焦耳最多支持生成 6.28 个 token。',
@@ -887,6 +921,27 @@ export const memoryTopics: MemoryTopic[] = [
       '算力增长仍快于带宽增长，需要缓存、量化和 kernel 融合。',
     ],
     officialSources: [
+      {
+        title: 'Frontier Inference Clusters',
+        publisher: 'Etched',
+        url: 'https://www.etched.com/progress/frontier-inference-clusters',
+        date: '2026-06-30',
+        note: '核对 N4P 首版样片及 Cluster Scale Memory 的混合存储和互联方式。',
+      },
+      {
+        title: 'From Zero to One',
+        publisher: 'Etched',
+        url: 'https://www.etched.com/progress/from-zero-to-one',
+        date: '2026-08-18',
+        note: 'Etched 确认首台机架交付，Jane Street 确认在其数据中心运行。',
+      },
+      {
+        title: 'From better models to faster inference with Etched',
+        publisher: 'OpenAI',
+        url: 'https://openai.com/index/faster-inference-with-etched/',
+        date: '2026-12-18',
+        note: '区分单个注意力算子达到性能上限的比例和模型预填充吞吐相对已有实现的增幅。',
+      },
       {
         title: 'HBM4E 送样与定制 HBM 路线',
         publisher: 'Micron',
@@ -971,16 +1026,16 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'HBM4 走向定制逻辑基底：要关注什么', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/samsung-teases-new-hbm5-with-twice-the-performance-of-hbm4e-ambitious-data-transfer-rates-could-hint-at-4-096-bit-interface', date: '2026-09', note: '追踪 HBM4E / HBM5 路线；新闻分析，需与厂商资料交叉阅读。' },
     ],
-    lastVerified: '2026-12-18',
+    lastVerified: '2026-12-19',
   },
   {
     id: '3d-memory',
     name: '三维存储堆叠与 GPU 集成',
     fullName: '3D Memory Integration',
-    maturity: 'IEDM 2026 原型 · 美光 vHBM 与 vEIM 研发中',
+    maturity: 'IEDM 2026 原型 · 三星 zHBM 与美光 vHBM、vEIM 研发中',
     accent: '#73cfe3',
     headline: '把存储芯片立起来，或让多层阵列共用一片读写电路',
-    summary: '传统 HBM 将多片 DRAM 平行堆叠，用硅通孔连接。东京大学把连线移到芯片外，imec 把重复的外围逻辑集中到一层。两条研究路线都想给存储单元腾出更多面积。',
+    summary: '传统 HBM 将多片 DRAM 平行堆叠，用硅通孔连接。东京大学把连线移到芯片外，imec 把重复的外围逻辑集中到一层。三星和美光还在研究如何把存储堆栈直接放到处理器上方，缩短数据传输距离。',
     keyMetrics: [
       { label: '东京大学原型', value: '48 片 · 凸点间距 130 μm' },
       { label: '原型信号测试', value: '最高 6.4 Gb/s' },
@@ -990,17 +1045,33 @@ export const memoryTopics: MemoryTopic[] = [
       '在存储裸片上开硅通孔（TSV），通孔和周围为避开机械应力而留出的区域都会占用面积。东京大学的 IntMOSAIC 把这部分布线移到有机中介层。',
       '每片存储芯片先贴在一片有机中介层上。沿中介层内的通孔切开，就能在截面露出电极。将叠好的组件旋转 90 度，像书架上的书一样竖起，再把电极焊到 GPU 一侧的基板上。存储裸片无需开 TSV、制作侧壁布线或进行混合键合。',
       'imec 的 nA+1C 采用另一种结构。多片 DRAM 阵列共用一片 CMOS 外围逻辑，减少每层重复放置的电路。团队在测试样品上验证了间距小于 2 μm 的混合键合和低寄生电容的介质通孔（TDV）。',
+      '三星的 zHBM 采用晶圆对晶圆堆叠和混合铜键合。缩小硅通孔的直径和间距后，同一面积能容纳更多垂直连线。分布式 I/O 让更多数据同时通过，降低了对单根连线速率的要求。',
     ],
     aiRole: [
       '东京大学在 48 片原型上确认全部测量路径导通，信号眼图测试最高达到 6.4 Gb/s。研究团队据此设计的单个存储立方体预计可提供 84 GB 容量和 3.1 TB/s 带宽，传输能耗预计为 1.10 pJ/bit。',
       'imec 对 20 层结构做了电路仿真，得到的位密度为其下一代 HBM 对照方案的 1.42 倍。该对照采用 1D DRAM 工艺节点。',
       '美光另行披露了两条研发路线。vHBM 将存储器直接堆在处理器上方，缩短连接距离。vEIM 面向机器人、汽车等功耗受限设备的实时推理。美光尚未确认这两种产品采用上述研究团队的结构。',
+      '三星在 FMS 2026 展示了 zHBM 概念模型。客户可在 HBM 和 AI 处理器之间加入定制电路。三星的设计目标是让存储密度超过 HBM5 的 10 倍，能效达到其 3 倍，实际容量与带宽仍取决于具体封装。',
     ],
     tradeoffs: [
       '原型上的信号速率只描述测试链路。要验证整堆带宽，还需同时驱动足够多的通道，并让存储阵列和控制器持续提供数据。',
       '把存储器放到处理器上方，还要给热量留出传导路径。东京大学报告的四个立方体配置来自热分析，实际温度仍取决于封装和散热条件。',
     ],
     officialSources: [
+      {
+        title: 'Samsung unveils next-gen 3D memory vision at FMS 2026',
+        publisher: 'Samsung',
+        url: 'https://news.samsung.com/global/samsung-unveils-next-gen-3d-memory-vision-at-fms-2026-charting-the-future-of-ai-infrastructure',
+        date: '2026-08-05',
+        note: 'FMS 展示的是概念模型。核对处理器上方的 HBM、中间层定制电路及相对 HBM5 的设计目标。',
+      },
+      {
+        title: 'zHBM: Next-Generation Memory for the Data Movement Era',
+        publisher: 'Samsung Semiconductor',
+        url: 'https://semiconductor.samsung.com/news-events/tech-blog/part-2-zhbm-next-generation-memory-for-the-data-movement-era/',
+        date: '2026-10-28',
+        note: '核对晶圆堆叠、混合铜键合、分布式 I/O 和堆叠高度对散热路径的影响。',
+      },
       {
         title: 'IntMOSAIC 的组装方法与 48 片原型',
         publisher: '东京大学',
@@ -1024,7 +1095,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-18',
+    lastVerified: '2026-12-19',
   },
   {
     id: 'lpddr',
@@ -1091,9 +1162,24 @@ export const memoryTopics: MemoryTopic[] = [
       'AI PC 和工作站可以把更多模型权重保留在主存中。美光于 2026 年 12 月送样 1γ 工艺的 64 GB DDR5 CSODIMM 和 CUDIMM，当前样品为 8,000 MT/s。8,800 和 9,200 MT/s 属于后续计划。',
       '服务器方面，美光已演示 512 GB RDIMM，并在 AMD / Intel 平台验证。速率目标最高 9,200 MT/s，24 槽双路服务器可达 12 TB，预计 2027 年下半年量产。',
       '主存承担数据加载和检查点，也可作为 HBM 之外的 KV Cache 或模型卸载层。CXL 可进一步将 DDR5 组织成共享内存池。',
+      'Physion Labs 的 NexTron 用主存保存 FP32 主权重、梯度和优化器状态，CPU 负责更新权重。每次只把即将计算的层调入 GPU，就能为激活值留出更多显存。在配有 2 TB 主存和 8 张 MI350X 的服务器上，AMD 用 64K 序列训练 Qwen3.8-27B，测得每卡吞吐为 Megatron 的 2.30 倍。',
     ],
     tradeoffs: ['带宽密度与能效远低于封装内 HBM。', 'NUMA、通道人口和 rank 组织强烈影响性能。', 'MRDIMM 增加缓冲延迟、功耗和平台依赖。'],
     officialSources: [
+      {
+        title: 'NexTron on AMD Instinct GPU',
+        publisher: 'AMD',
+        url: 'https://www.amd.com/en/developer/resources/technical-articles/2026/nextron-on-amd-instinct-gpu.html',
+        date: '2026-12-18',
+        note: '图 1 及文末测试环境列出八卡服务器、主存和序列长度。只比较 Qwen3.8-27B 同为 64K 的两组结果。',
+      },
+      {
+        title: 'NexTron: The Training Engine Powering Frontier AI',
+        publisher: 'Physion Labs',
+        url: 'https://physionlabs.ai/blog/nextron',
+        date: '2026-10-15',
+        note: '核对主存中的训练状态、CPU 上的 Adam 更新和逐层传输时序。',
+      },
       { title: 'Micron expands AI PC memory portfolio', publisher: 'Micron', url: 'https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio', date: '2026-12-01', note: '核对 64 GB 客户端模组、时钟驱动器、当前送样与后续速率。' },
       { title: 'Micron demonstrates 512GB DDR5 RDIMM', publisher: 'Micron', url: 'https://investors.micron.com/news/press-release/2026/Micron-Advances-Memory-Innovation-With-the-Worlds-First-Ultra-Dense-Module-for-Next-Generation-Servers/default.aspx', date: '2026-09-15', note: '512 GB / RDIMM，最高 9200 MT/s 目标，AMD/Intel 验证中；预计 2027 下半年量产。' },
       { title: 'Micron DDR5 SDRAM', publisher: 'Micron', url: 'https://www.micron.com/products/memory/dram-components/ddr5-sdram', note: 'DDR5 产品与技术支持入口。' },
@@ -1102,7 +1188,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'Performance and Energy Benefits of MRDIMMs', publisher: 'arXiv preprint', url: 'https://arxiv.org/abs/2605.02371', date: '2026-05', note: '生产服务器上的 MRDIMM 性能与能耗评估。' },
     ],
-    lastVerified: '2026-12-12',
+    lastVerified: '2026-12-19',
   },
   {
     id: 'hbf',
@@ -1210,6 +1296,8 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      '亚马逊研究团队的 CommunityKV 保留完整的 KV 缓存，减少每步解码要读的数据。它在预填充时利用注意力分数，把经常一起被关注的 token 分组。生成时先比较各组的中心向量，再从最相关的组里选出一批 token，逐个计算注意力。',
+      '在单张 H200 上用 Qwen3-8B 处理 128K 输入、生成 32K token，批量为 1。让共用键和值的查询头合用一张图后，从预填充到生成结束的吞吐由全注意力的每秒 63.49 个 token 提高到 103.02 个。图和中心向量也需要空间，峰值显存从 61.95 GiB 增至 63.86 GiB。',
       '智能体等待用户或工具返回时，GPU 可以处理其他对话，但要保留原会话的 KV。IBM 研究院按 2 万个会话、每个 12 万 token、5% 的会话驻留 HBM 估算集群容量。在所比较的三种模型及不同检查点策略下，HBM 和随服务器配置的 DRAM 只能为约 8% 至 31% 的会话保留完整状态。',
       '以 GLM-5.3 为例，论文按活跃会话配置了 256 张 GPU。若保留全部会话，还需 144.9 TiB 外部存储。这个容量来自模型推算，实际需求随并发、上下文长度和缓存保留策略变化。',
       '循环 Transformer 多次使用相同的权重，每一轮却会生成不同的 KV。IBM 与康奈尔大学的 LPT 只在第一轮保存完整的 KV，后续各轮共用这份历史，各自只保留最近 64 个 token 的局部缓存。',
@@ -1231,6 +1319,20 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'Finding communities in a token graph speeds up long-context LLM inference',
+        publisher: 'Amazon Science',
+        url: 'https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference',
+        date: '2026-12-18',
+        note: '核对预填充时如何建图，以及解码时如何按组筛选需要读取的 KV。',
+      },
+      {
+        title: 'CommunityKV: Efficient Long-Context Decoding via Graph Partitioning',
+        publisher: 'McKenna 等',
+        url: 'https://arxiv.org/pdf/2610.00418',
+        date: '2026-09-30',
+        note: '表 5 同时报告预填充至生成结束的吞吐和峰值显存。按查询头分组建图与逐头建图的开销不同。',
+      },
       {
         title: 'Building Agentic Inference Platforms: The Case for Storage',
         publisher: 'IBM Research · arXiv',
@@ -1290,7 +1392,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-18',
+    lastVerified: '2026-12-19',
   },
   {
     id: 'pim',
@@ -1404,6 +1506,8 @@ export const memoryTopics: MemoryTopic[] = [
       'Marvell 正在开发的第一代 Photonic Fabric 共享内存设备采用 CXL Type 3。每个模组配备 64 GB HBM3 和 2 TB DDR5，16 个模组组成一台标称 32 TB 的设备。',
     ],
     aiRole: [
+      'SK 海力士美国团队与弗吉尼亚理工大学的 TraCT 原型让四台各配一张 A6000 的服务器共享一台 128 GB Niagara 2.0 CXL Type-3 内存扩展器。GPU 用 DMA 直接读写 KV 块，省去主机内存中转。硬件缺少跨主机缓存一致性和原子操作，软件用锁控制写入，并确保其他主机读到更新后的数据。',
+      '研究团队用 DeepSeek-R1-Distill-Llama-8B 回放 mini-SWE-agent 的多轮任务。两个节点负责预填充，两个负责解码，关闭 GPU 前缀缓存。在 16 个并发会话下，TraCT 的请求吞吐为同容量 MooncakeStore 的 1.4 倍，平均首个 token 等待时间约为其 32%。',
       '英特尔把智能体服务的内存需求分成两类。频繁读取的 KV Cache 需要高带宽，工具调用之间闲置的沙箱和任务状态则占用大量空间。Flat Memory Mode 让硬件管理本地内存与 CXL 扩展内存之间的数据放置。',
       '在英特尔报告的等容量对照中，Flat Memory Mode 保留了原生 DDR5 方案 97.3% 的性能，内存成本降低 24% 至 39%。独立的在线硬件压缩方案在相同吞吐下最多节省 33% 的内存空间。两项结果不能叠加。',
       'Marvell 的第二代 Structera X 控制器最多连接四台主机。多个推理服务可以共享一组内存的容量，用来放置暂时不活跃的 KV Cache。共享容量仍受主机接口带宽限制。',
@@ -1419,6 +1523,13 @@ export const memoryTopics: MemoryTopic[] = [
       'CMM-DDR5、混合 DRAM / SSD、计算内存池和 cHBM 是不同方案；展示或 PoC 不代表全部量产。',
     ],
     officialSources: [
+      {
+        title: 'TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale',
+        publisher: 'SK hynix America / Virginia Tech',
+        url: 'https://arxiv.org/pdf/2612.13607',
+        date: '2026-12-08',
+        note: '预印本第 4 节介绍跨主机同步和 GPU 直传，第 5.1、5.4 节列出原型配置、缓存基线及智能体测试结果。',
+      },
       {
         title: 'Photonic Fabric 共享内存设备的模组组成',
         publisher: 'Marvell',
@@ -1470,7 +1581,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-18',
+    lastVerified: '2026-12-19',
   },
 ];
 
