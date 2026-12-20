@@ -2308,8 +2308,8 @@
       "matchedKeywords": [
         "memory"
       ],
-      "reviewNote": "补录 8 月 24 日量产公告，并核验产品页：500 MB SRAM / LPU、150 TB/s / LPU；整柜另含 128 GB SRAM 与 12 TB DDR5。早期 GroqChip 记录保留。",
-      "reviewedAt": "2026-09-29"
+      "reviewNote": "补录 8 月 24 日量产公告，并核验产品页：500 MB SRAM / LPU、150 TB/s / LPU；整柜另含 128 GB SRAM 与 12 TB DDR5。早期 GroqChip 记录保留。 12 月 20 日复核产品页及英伟达架构文表 2，补充单个 16 颗 LPU 托盘的两路 DRAM，以及 12 月 1 日公布的半柜决策实测。",
+      "reviewedAt": "2026-12-20"
     },
     {
       "id": "a425146e5e22",

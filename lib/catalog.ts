@@ -85,6 +85,8 @@ const legacyChips: ChipRecord[] = [
     workload: 'Agentic AI / 长上下文 / MoE',
     oneLiner: '把 HBM4、TMA 与 NVLink 6 组合成面向长上下文 Agent 的机架级存储与通信域。',
     overview: [
+      'HGX Rubin NVL8 使用 8 颗 Rubin SXM，可搭配 Vera 或 x86 主机。整机配备 2 TB HBM4，合计带宽为 130 TB/s，NVLink 交换带宽为 24 TB/s。八卡 NVFP4 稀疏推理和稠密训练峰值分别为 400 和 270 PFLOPS。',
+      '英伟达另在 HGX 的通用 GPU 表中列出 22 TB/s 显存带宽和 3.6 TB/s NVLink 带宽。NVL72 专页则列出每颗 19.2 TB/s 和 3 TB/s。比较具体系统时使用各自的规格表。',
       '在 MLPerf Training v6.1 的 Qwen3.5 397B 强化学习测试中，英伟达把负责预填充的 8 张 Rubin 分成两组，每组 4 张。与单组 8 卡相比，上下文处理耗时缩短 35%。每个请求只用一张卡做预填充，分组后排队和跨卡通信都减少了。',
       '2026 年 12 月 1 日，NVIDIA 与 AWS 宣布 P7 系列正式可用。P7-VeraRubin UltraServer 配备 72 颗 GPU，每颗最高 288 GB HBM4、19.2 TB/s。AWS 列出的整机总量为 20.7 TB、1,400 TB/s 和 2,520 PFLOPS 稠密 FP4。',
       '同批推出的 p7-rubin.48xlarge 使用 Xeon 6 主机和 8 颗 Rubin，每颗为 252 GB HBM4、最高 16 TB/s。实例合计 2,016 GB、130 TB/s 和 270 PFLOPS 稠密 FP4。汇总数据沿用 AWS 表中数值。',
@@ -125,11 +127,17 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双裸片统一 GPU', 'HBM4 2048-bit 级接口', '增强 TMA 数据搬移', 'NVLink 6 机架级 scale-up'],
     watchItems: [
       'Google Cloud 的 A5X 对照表与 NVIDIA 现行 NVL72 规格表对带宽的标注不同，A5X 仅列已核实的容量，不套用参考机架带宽。',
-      '官网现行 19.2 TB/s HBM、3 TB/s NVLink，与早期架构/比较资料 22 / 3.6 TB/s 区分版本',
+      'NVL72 产品页与 HGX 通用 GPU 表分别列出两组带宽，按具体系统选用',
       '50 PFLOPS NVFP4 推理为稀疏口径，不能与 35 PFLOPS 稠密训练混用',
       'MLPerf Endpoints 的相关结果仍标 provisional，需按模型和系统配置比较',
     ],
     officialSources: [
+      {
+        title: 'NVIDIA HGX Platform',
+        publisher: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/data-center/hgx/',
+        note: '按系统规格表分别核对八卡 HGX B200 和 HGX Rubin NVL8。FP4 指标按脚注区分稀疏和稠密。',
+      },
       {
         title: 'A5X accelerator-optimized bare metal instances',
         publisher: 'Google Cloud',
@@ -193,7 +201,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'NVIDIA Vera Rubin：已知规格与系统边界', publisher: 'SiliconReport', url: 'https://www.siliconreport.com/nvidia-vera-rubin-everything-we-know-33727d4d', date: '2026-07', note: '从机架级容量与带宽理解 Rubin；非官方，需与 NVIDIA 规格交叉核验。' },
     ],
-    lastVerified: '2026-12-16',
+    lastVerified: '2026-12-20',
   },
   {
     id: 'nvidia-b200',
@@ -208,34 +216,65 @@ const legacyChips: ChipRecord[] = [
     process: 'TSMC 4NP · 双裸片',
     memory: '180 GB HBM3e',
     bandwidth: '最高 8 TB/s',
-    compute: '9 PFLOPS FP4 Dense',
-    power: '最高 1,000 W',
-    interconnect: 'NVLink 5 · 900 GB/s',
+    compute: 'FP4 稠密 9 PFLOPS / GPU · 八卡 HGX 合计 72 PFLOPS',
+    power: '单颗 GPU 最高可配置 1,000 W',
+    interconnect: 'NVLink 5 双向 1.8 TB/s / GPU',
     software: 'CUDA · TensorRT-LLM · NCCL',
     workload: '大模型训练 / 推理 / HPC',
-    oneLiner: 'Blackwell 以双裸片、HBM3e 和 NVLink 5 奠定“GPU 即系统节点”的主流范式。',
+    oneLiner: '一颗 B200 内部的两片计算裸片以 10 TB/s 互联，跨 GPU 的 NVLink 双向带宽为每颗 1.8 TB/s。本地显存的峰值带宽为 8 TB/s。',
     overview: [
       'B200 是 Blackwell 数据中心 GPU 的主力形态。它把两个接近光刻掩模极限的计算裸片封装为单一逻辑 GPU，并以 HBM3e 支撑低精度 Tensor Core。',
-      '对 LLM decode，带宽常比峰值算力更重要。180 GB 容量决定单卡可驻留的模型与 KV Cache 规模，约 8 TB/s 则限定权重流经计算阵列的速度。',
+      'HGX B200 的八颗 GPU 合计配备 1.44 TB HBM3e，显存总带宽最高 64 TB/s。八卡 FP4 稠密峰值为 72 PFLOPS，使用稀疏计算时为 144 PFLOPS。',
+      'MIG 可以调整每个推理实例的缓存和显存份额。1g.23gb 与 1g.45gb 都分到七分之一的流式多处理器（SM），但显存和二级缓存的份额分别为八分之一和四分之一。后者可以多放权重或上下文。',
     ],
     memoryType: 'HBM3e + L2 / Shared Memory + NVLink 统一扩展',
     memoryLayers: [
-      { name: 'Registers / Shared Memory', role: '显式数据复用', detail: 'kernel 在 SM 内重排 tile，避免重复访问 HBM。' },
+      { name: 'Registers / Shared Memory', role: '显式数据复用', detail: '每个 SM 的 L1、纹理缓存和共享内存合用 256 KB。其中最多可划给共享内存 228 KB，单个线程块最多使用 227 KB。' },
       { name: 'L2 Cache', role: '全 GPU 共享缓存', detail: '为跨 SM、跨裸片访问提供缓存与一致地址空间。' },
       { name: 'HBM3e', role: '加速器主存', detail: '180 GB 容量，官方平台资料给出最高约 8 TB/s。' },
-      { name: 'NVLink 5', role: '跨 GPU 数据域', detail: '配合 NVSwitch 构建 8 GPU HGX 与 72 GPU NVL 系统。' },
+      { name: 'NVLink 5', role: '跨 GPU 数据域', detail: 'HGX B200 通过第四代 NVSwitch 连接 8 颗 GPU，每颗双向带宽为 1.8 TB/s，八卡合计 14.4 TB/s。上一代 HGX H100 和 H200 为每颗 900 GB/s。' },
     ],
     memoryBottleneck: 'FP4 计算吞吐增长显著快于 HBM 带宽，decode 与小 batch 场景的算术强度偏低。',
-    memoryVerdict: 'B200 的价值在 HBM3e 与 NVLink 共同提供的“驻留 + 搬移”能力；单看 FP4 峰值会高估真实 token 吞吐。',
+    memoryVerdict: '单卡能否放下模型取决于 180 GB 本地显存。切分到多卡后，还要看每层交换多少数据、通信能否与计算重叠。',
     architecture: ['双计算裸片', '第五代 Tensor Core', 'HBM3e', 'NVLink 5 + NVSwitch'],
     watchItems: ['板卡与系统功耗口径不同', '稀疏/稠密计算口径', '实际 HBM 带宽利用率'],
     officialSources: [
-      { title: 'HGX B200 Components', publisher: 'NVIDIA Documentation', url: 'https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html', note: 'HGX B200 组件、GPU 内存与互联的官方文档。' },
+      {
+        title: 'NVIDIA HGX Platform',
+        publisher: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/data-center/hgx/',
+        note: '按系统规格表分别核对八卡 HGX B200 和 HGX Rubin NVL8。FP4 指标按脚注区分稀疏和稠密。',
+      },
+      {
+        title: 'Amazon EC2 P6-B200',
+        publisher: 'AWS',
+        url: 'https://aws.amazon.com/ec2/instance-types/p6/',
+        note: '确认每颗 GPU 的第五代 NVLink 带宽和八卡实例双向总带宽。',
+      },
+      {
+        title: 'NVIDIA Blackwell Architecture',
+        publisher: 'NVIDIA',
+        url: 'https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/',
+        note: '核对台积电 4NP 制程和双裸片之间的 10 TB/s 互联。',
+      },
+      {
+        title: 'NVIDIA Blackwell Tuning Guide',
+        publisher: 'NVIDIA CUDA',
+        url: 'https://docs.nvidia.com/cuda/blackwell-tuning-guide/',
+        note: '第 1.4 节列明 B200 的片上缓存配置和每个线程块可用的共享内存。',
+      },
+      {
+        title: 'Supported MIG Profiles',
+        publisher: 'NVIDIA',
+        url: 'https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html',
+        note: '表 8 与表 11 分别列出 B200 和 RTX PRO 4500 的显存、计算单元与二级缓存分配比例。',
+      },
+      { title: 'HGX B200 Components', publisher: 'NVIDIA Documentation', url: 'https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html', note: '表 1 列出各代显存与带宽。表 2 将 B200 的 1,800 GB/s 与 H100、H200 的 900 GB/s 分开列示。' },
     ],
     thirdPartySources: [
       { title: 'Nvidia’s B200: Keeping the CUDA Juggernaut Rolling', publisher: 'Chips and Cheese', url: 'https://chipsandcheese.com/p/nvidias-b200-keeping-the-cuda-juggernaut', date: '2025', note: '含实测缓存、局部存储与 HBM 行为分析。' },
     ],
-    lastVerified: verified,
+    lastVerified: '2026-12-20',
   },
   {
     id: 'amd-mi355x',
@@ -737,6 +776,7 @@ const legacyChips: ChipRecord[] = [
       'MiniMax 公布了 M4 在 950DT 上的推理部署。其开源 MFlashKV 实现允许向量核通过 UDMA 批量读写本地 NVMe SSD，模型可将不常用的历史 KV 块移出 HBM。存储池测试与这条本地通路的性能需分别核对。',
       '2026 年 12 月 14 日，DeepSeek 确认 V4.1-Flash-1214 由英伟达 GPU 与昇腾 950DT 联合训练。新版已在网页、应用和 API 上线。团队没有公布两类芯片的用量或训练分工。',
       '推理方面，vLLM Ascend 给出了在 950DT 上加载 DeepSeek-V4.1-Flash 原始 MXFP 权重的示例。单节点可以独立运行，也可以让两个节点分别处理预填充和解码，选用 Mooncake 或 Memcache 共享 KV 缓存。',
+      'vLLM Ascend 的 Qwen3.8-27B 教程以 8 颗各带 96 GB 内存的 950DT 为例。长序列配置可用 MXFP8 保存全注意力层的 KV。另一种单机部署让四个实例处理输入，一个实例生成输出，实例间通过 Mooncake 交接缓存。',
     ],
     memoryType: '核内缓冲 + 双裸片共享 L2 + HBM + 灵衢互联',
     memoryLayers: [
@@ -750,6 +790,19 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 AI 裸片', 'Cube 与 Vector 直连', '分区式 L2 缓存', '灵衢 2.0'],
     watchItems: ['144 GB 版的具体整机配置', '单颗功耗', '不同上下文长度下的 KV 读取延迟'],
     officialSources: [
+      {
+        title: '昇腾产品与硬件型号对照表',
+        publisher: '华为',
+        url: 'https://www.hiascend.com/en-sg/document/detail/en/AscendFAQ/ProduTech/productform/hardwaredesc_0001.html',
+        note: '表 1 区分 Atlas 650、850 和带 E 后缀的系统所用处理器。',
+      },
+      {
+        title: 'Qwen3.8-27B 部署指南（12 月 19 日版本）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/abcc666d13e59a77351973b1b53a3b7c6fca3d69/docs/source/tutorials/models/Qwen3.8-27B.md',
+        date: '2026-12-19',
+        note: '第 5.3 节给出单机四个预填充实例和一个解码实例的配置，第 9.1 节说明缓存分块和前缀命中条件。',
+      },
       {
         title: 'DeepSeek V4.1 Flash 进阶更新',
         publisher: 'DeepSeek',
@@ -779,7 +832,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-19',
+    lastVerified: '2026-12-20',
   },
   {
     id: 'df1000',
@@ -1042,6 +1095,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: 'imec 键合间距', value: '小于 2 μm' },
     ],
     howItWorks: [
+      '要把 DRAM 单元做得更小，可以省掉独立电容。SK 海力士在 4F² 的垂直栅结构里用晶体管的浮体保存电荷，再通过非对称双栅和抑制漏电的结结构延长保持时间。单元测试在 85 ℃ 下保持 170 秒，在 25 ℃ 下保持 8,000 秒。',
+      '三星制作了 16 层垂直堆叠 DRAM（VS-DRAM）原型。相对放置的位线会互相干扰，团队在位线间加入屏蔽结构，降低耦合噪声，并改进环栅访问晶体管和外围电路键合。这里的 16 层指存储阵列的层数。',
       '在存储裸片上开硅通孔（TSV），通孔和周围为避开机械应力而留出的区域都会占用面积。东京大学的 IntMOSAIC 把这部分布线移到有机中介层。',
       '每片存储芯片先贴在一片有机中介层上。沿中介层内的通孔切开，就能在截面露出电极。将叠好的组件旋转 90 度，像书架上的书一样竖起，再把电极焊到 GPU 一侧的基板上。存储裸片无需开 TSV、制作侧壁布线或进行混合键合。',
       'imec 的 nA+1C 采用另一种结构。多片 DRAM 阵列共用一片 CMOS 外围逻辑，减少每层重复放置的电路。团队在测试样品上验证了间距小于 2 μm 的混合键合和低寄生电容的介质通孔（TDV）。',
@@ -1058,6 +1113,13 @@ export const memoryTopics: MemoryTopic[] = [
       '把存储器放到处理器上方，还要给热量留出传导路径。东京大学报告的四个立方体配置来自热分析，实际温度仍取决于封装和散热条件。',
     ],
     officialSources: [
+      {
+        title: 'IEDM 11-1、11-2：无电容 DRAM 与垂直堆叠 DRAM',
+        publisher: 'IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=44',
+        date: '2026-12-15',
+        note: 'PDF 第 44 至 45 页分别列出 SK 海力士的单元保持测试与三星的 16 层阵列原型。',
+      },
       {
         title: 'Samsung unveils next-gen 3D memory vision at FMS 2026',
         publisher: 'Samsung',
@@ -1095,7 +1157,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-19',
+    lastVerified: '2026-12-20',
   },
   {
     id: 'lpddr',
@@ -1118,6 +1180,8 @@ export const memoryTopics: MemoryTopic[] = [
       '美光在车载系统示例中固定使用 15 个封装，扣除元数据和链路保护开销后，12.8 Gb/s 的 LPDDR6 可用带宽约为 2.05 TB/s，9.6 Gb/s 的 LPDDR5X 约为 1.15 TB/s。这两项都是系统值。',
     ],
     aiRole: [
+      '地平线星空 6P 通过 256 位接口连接最高 128 GB LPDDR5X，峰值带宽为 273 GB/s。座舱与辅助驾驶共用内存，算力可以动态分配。地平线公布的 30% DDR 用量降幅属于舱驾一体方案，未披露对照配置。',
+      'Axelera AI 为 Titania 推理加速器设计了每封装 128 GB 的 LPDDR6，带宽目标为 2,458 GB/s。AX8 参考服务器使用 8 个封装，整机合计 1 TB、19.6 TB/s。该产品计划 2027 年第三季度投产。',
       '2026 年 12 月，美光开始向选定合作伙伴提供车规 LPDDR6 样品用于评估。多路摄像头、传感器融合和推理同时读写内存，容易争用带宽。',
       'SK 海力士的 LPDDR5X 获得 IEC 61508 SIL 3 功能安全认证，支持连续运行模式。另一个基于 ISO/SAE 21434 的认证覆盖网络安全管理流程，两者的认证对象不同。',
       '机器人使用 NAND 长期保存模型文件和记录，运行时把权重、传感器输入、中间结果和当前状态放入 LPDDR5X，供处理器反复读写。',
@@ -1125,6 +1189,33 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      {
+        title: 'Horizon Starry and KKClaw OS',
+        publisher: 'Horizon Robotics',
+        url: 'https://www.horizon.auto/en/news/horizon-news/479',
+        date: '2026-07-30',
+        note: '核对 6P 的 N5A 制程、最高内存容量、带宽和各类处理器的分工。',
+      },
+      {
+        title: '舱驾一体与独立智驾方案的 DDR 用量',
+        publisher: '地平线',
+        url: 'https://weibo.com/2/detail/5377407477614153',
+        date: '2026-12-18',
+        note: '两项降幅分别属于两种方案，原文没有给出对照配置。',
+      },
+      {
+        title: 'Titania AIPU 规格与仿真条件',
+        publisher: 'Axelera AI',
+        url: 'https://axelera.ai/aipu/titania',
+        note: '按计算芯粒、单封装和服务器核对核心、SRAM、LPDDR6 和算力。推理结果为仿真。',
+      },
+      {
+        title: 'Axelera AI Unveils Titania Architecture',
+        publisher: 'Axelera AI',
+        url: 'https://axelera.ai/news/axelera-ai-unveils-titania-architecture-hpc-class-ai-responsiveness-without-liquid-cooled-racks-targeting-110b-underserved-market',
+        date: '2026-11-12',
+        note: '核对 AX8 参考机配置、典型功耗、软件支持与计划投产季度。',
+      },
       { title: 'Industrial functional safety certification for LPDDR5X', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/iec-61508-certification-2026/', date: '2026-11-11', note: '区分 LPDDR5X 的连续运行模式认证与开发流程认证。' },
       { title: 'Automotive-grade LPDDR6 samples', publisher: 'Micron', url: 'https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx', date: '2026-12-10', note: '核对车规样品状态及 15 封装系统扣除开销后的带宽。' },
       { title: 'LPDDR6 on the Snapdragon 8 Elite Extreme Gen 6', publisher: 'Samsung Semiconductor', url: 'https://semiconductor.samsung.com/news-events/tech-blog/samsung-lpddr6-advancing-low-power-memory-for-ai-with-industry-first-validation-on-qualcomm-technologies-new-snapdragon-platform/', date: '2026-09-23', note: '16 GB LPDDR6 手机平台验证及每引脚速率。' },
@@ -1136,7 +1227,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-20',
   },
   {
     id: 'ddr',
@@ -1189,6 +1280,67 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'Performance and Energy Benefits of MRDIMMs', publisher: 'arXiv preprint', url: 'https://arxiv.org/abs/2605.02371', date: '2026-05', note: '生产服务器上的 MRDIMM 性能与能耗评估。' },
     ],
     lastVerified: '2026-12-19',
+  },
+  {
+    id: '3d-nand',
+    name: '3D NAND 与 GPU 直连存储',
+    fullName: '3D NAND Flash for AI',
+    maturity: 'IEDM 2026 器件研究 · GP2 计划 2027 年底前送样',
+    accent: '#e4ae6a',
+    headline: '闪存堆得更高之后，怎样写得准、读得快',
+    summary: '堆叠更多存储层，或让每个单元保存更多位，都能提高闪存密度。前者需要更多高压开关，后者要求电路更准确地区分相邻的电压状态。到了 AI 服务器，还要解决 GPU 读取大量零散数据时的延迟。',
+    keyMetrics: [
+      { label: '三星第九代 QLC', value: '2 Tb · 每单元 4 位' },
+      { label: '浮栅 PLC 研究', value: '240 层 · 30.9 Gb/mm²' },
+      { label: '铠侠 GP2 单盘', value: '512 B 随机读超 1,800 万 IOPS' },
+    ],
+    howItWorks: [
+      '一条字线控制一组存储单元。写入时，外围电路通过高压开关把电压送到选中的字线。层数增加，所需开关也越来越多。缩小开关占用的面积，才能把更多芯片面积留给存储阵列。',
+      'imec 用厚度为 40 nm 的栅氧化层制作高压 FinFET。器件的关态击穿电压超过 30 V，单位占地面积的驱动电流达到平面参考器件的两倍。另一种垂直堆叠的氧化铟镓锌（IGZO）环栅原型在三条字线的结构上达到超过 27 V 的关态击穿电压。',
+      '三星在第九代 2 Tb QLC 上减少隧穿氧化层与氮化物之间的浅陷阱，降低存放期间电子逸出的概率。团队还按不同字线的工艺差异调整单元间距，改善数据保持能力。',
+      'QLC 每个单元保存 4 位，要区分 16 种状态。PLC 再加 1 位，就要区分 32 种状态。Solidigm 和 SK 海力士把浮栅 PLC 从 192 层增至 240 层，并通过数字时序控制接近目标电压时的写入速度，缩小每种状态的电压分布范围。',
+    ],
+    aiRole: [
+      '一种办法是让 GPU 直接向 SSD 请求所需的数据。铠侠 GP2 使用第三代 XL-FLASH，采用 PCIe 6.0 ×4 和 NVMe 2.3。厂商报告单盘以 512 字节为单位随机读取时，每秒可完成超过 1,800 万次操作，适合访问大图中分散的节点数据。',
+      '另一种办法是先在闪存里筛选数据。旺宏、台湾大学与中研院复用 NAND 内原本检查和统计出错位的电路，并行计算向量距离。系统先查倒排索引，再按每次查询预测筛选阈值，在 SIFT-1B 数据集上实现超过 98% 的召回率。',
+    ],
+    tradeoffs: [
+      '缩窄写入状态的分布后，可以把多出的余量用于降低原始误码率，也可以增大写入电压步长、缩短编程时间。面密度本身无法说明写入寿命。',
+      'GP2 的 28 GB/s 是顺序读取预期值。厂商计划在 2027 年底前向部分客户提供评估样品。小块随机读次数和顺序读取带宽反映两种不同负载。',
+      '以上器件、向量检索原型和 SSD 来自独立项目。铠侠没有说明 GP2 使用上述 QLC 或 PLC 研究中的存储单元。',
+    ],
+    officialSources: [
+      {
+        title: 'IEDM 11-7、11-8：高密度 QLC 与浮栅 PLC NAND',
+        publisher: 'IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=46',
+        date: '2026-12-15',
+        note: 'PDF 第 46 页列出三星第九代 QLC 和 Solidigm、SK 海力士的 240 层 PLC 器件结果。',
+      },
+      {
+        title: 'High-voltage devices for 3D NAND flash periphery',
+        publisher: 'imec',
+        url: 'https://www.imec-int.com/en/press/imec-demonstrates-advanced-high-voltage-devices-3d-nand-flash-periphery-meet-rising-data',
+        date: '2026-12-16',
+        note: '区分硅 FinFET 与垂直堆叠 IGZO 环栅器件的关态击穿电压。40 nm 指栅氧厚度。',
+      },
+      {
+        title: 'IEDM 24-7：在 3D NAND 内执行向量检索',
+        publisher: 'IEEE IEDM',
+        url: 'https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=82',
+        date: '2026-12-15',
+        note: 'PDF 第 81 至 82 页介绍倒排索引、失效位检测与计数电路及 SIFT-1B 实验。',
+      },
+      {
+        title: 'KIOXIA GP2 Series SSD for GPU Memory Expansion',
+        publisher: 'Kioxia',
+        url: 'https://americas.kioxia.com/en-us/business/news/2026/ssd-20261125-2.html',
+        date: '2026-11-25',
+        note: '核对 512 字节随机读、PCIe 6.0 ×4 顺序读预期值、第三代 XL-FLASH 及送样计划。',
+      },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-20',
   },
   {
     id: 'hbf',
@@ -1287,6 +1439,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      'vLLM Ascend 的 Qwen3.8-27B 部署指南在 12 月 19 日补充了 A2 和 A3 的 INT8 KV 配置。950PR、950DT 的长序列示例则用 MXFP8 存放全注意力层的 KV。混合注意力模型还要为循环状态留出空间。vLLM Ascend 在启动时根据每颗 NPU 上的状态大小和每个 token 的 KV 大小调整缓存块，让一个注意力缓存页能容纳对应的状态页。',
+      '在这版教程中，950 系列上的 BF16 缓存默认每块 896 个 token，改用 MXFP8 后块长取 512 的整数倍。默认只复用完整块，公共前缀末尾不足一块的部分需要重算。该版本还可设置更细的前缀匹配粒度。',
       '先找已经算过的内容。多个请求可能带有相同的系统提示或代码库。llm-d 的路由器同时考虑哪个实例已缓存更多相同前缀，以及哪个实例还有处理余量。',
       '再决定缓存放在哪里。常用 KV 块留在加速器，暂时不用的块可移到主机 DRAM 或本地 NVMe SSD。再次访问时，读取缓存和重算提示词之间的时间差决定了收益。',
       'MiniMax M4 使用稀疏注意力 MSA2。模型在计算当前层时，就能确定两层之后需要哪些 KV 块。MFlashKV 将索引和热点块留在 HBM，批量读取缺失块，让读盘和中间层计算并行。',
@@ -1296,6 +1450,7 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      'Cloudflare 的 Infire 在两台各配 8 张 H200 的服务器之间用 Mooncake 和 RDMA 直接传输 KV。以 Kimi K2.7 Code 为例，256K 输入对应的 BF16 缓存在八卡上合计约 144 GB。Infire 分离部署时使用 FP8，将传输量减半。',
       '亚马逊研究团队的 CommunityKV 保留完整的 KV 缓存，减少每步解码要读的数据。它在预填充时利用注意力分数，把经常一起被关注的 token 分组。生成时先比较各组的中心向量，再从最相关的组里选出一批 token，逐个计算注意力。',
       '在单张 H200 上用 Qwen3-8B 处理 128K 输入、生成 32K token，批量为 1。让共用键和值的查询头合用一张图后，从预填充到生成结束的吞吐由全注意力的每秒 63.49 个 token 提高到 103.02 个。图和中心向量也需要空间，峰值显存从 61.95 GiB 增至 63.86 GiB。',
       '智能体等待用户或工具返回时，GPU 可以处理其他对话，但要保留原会话的 KV。IBM 研究院按 2 万个会话、每个 12 万 token、5% 的会话驻留 HBM 估算集群容量。在所比较的三种模型及不同检查点策略下，HBM 和随服务器配置的 DRAM 只能为约 8% 至 31% 的会话保留完整状态。',
@@ -1319,6 +1474,27 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'Qwen3.8-27B 部署教程更新 #26896',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/26896',
+        date: '2026-12-19',
+        note: '核对合并时间及 A2、A3 上新增的 INT8 缓存部署说明。',
+      },
+      {
+        title: 'Qwen3.8-27B 部署指南（12 月 19 日版本）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/abcc666d13e59a77351973b1b53a3b7c6fca3d69/docs/source/tutorials/models/Qwen3.8-27B.md',
+        date: '2026-12-19',
+        note: '第 5.3 节给出单机四个预填充实例和一个解码实例的配置，第 9.1 节说明缓存分块和前缀命中条件。',
+      },
+      {
+        title: 'Open-sourcing Infire: Lessons from building an inference engine in Rust',
+        publisher: 'Cloudflare',
+        url: 'https://blog.cloudflare.com/open-sourcing-infire/',
+        date: '2026-12-11',
+        note: '核对 Kimi K2.7 Code 的两台八卡服务器、Mooncake 传输路径及 BF16 对照缓存量。',
+      },
       {
         title: 'Finding communities in a token graph speeds up long-context LLM inference',
         publisher: 'Amazon Science',
@@ -1392,7 +1568,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-19',
+    lastVerified: '2026-12-20',
   },
   {
     id: 'pim',

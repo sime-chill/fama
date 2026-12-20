@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-19",
-  "scope": "新增地平线征程 7P、AMD Instinct MI350X，更新昇腾 950DT、Google Ironwood 和 Etched 推理机架，补充三星 zHBM、TraCT 共享内存、CommunityKV 与主存卸载实测。",
+  "verifiedAt": "2026-12-20",
+  "scope": "新增星空 6P、RTX PRO 4500 服务器版、曦云 C500、H200 SXM 和 Titania，新增 3D NAND 专题。修正 B200 互联带宽，补充 Rubin、Groq 3、昇腾及存储研究进展。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -8,15 +8,131 @@
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
     "Tenstorrent",
-    "Google Cloud AI Infrastructure",
-    "Taalas"
+    "Google Cloud AI Infrastructure"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
-    "Broadcom AI Infrastructure"
+    "Broadcom AI Infrastructure",
+    "Taalas"
   ],
-  "limitations": "自动抓取状态来自 12 月 19 日对 32 个入口的本地复查。AMD 和 Google Cloud 的工程文章已单独打开核验。征程 7P 尚未披露片外内存规格，三星 zHBM 仍在研发，TraCT 的结果来自四节点研究原型。",
+  "limitations": "12 月 20 日复查了 32 个监控入口，复核一条此前已采纳的 Groq 3 LPX 记录。高通、博通和 Taalas 入口未提取到匹配链接。Titania 和 GP2 仍处于研发阶段，相关性能按厂商仿真或预期值标明。地平线未披露风云 T9L 的实际内存容量。",
   "items": [
+    {
+      "title": "vLLM Ascend 更新 Qwen3.8-27B 部署说明",
+      "summary": "A2、A3 可用 INT8 保存 KV。950PR、950DT 的长序列示例使用 MXFP8，缓存块按 512 个 token 对齐。块大小会影响公共提示词能复用多少。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26896",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "部署指南",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "地平线星空 6P 已量产搭载全新风云 T9L",
+      "summary": "一颗芯片同时运行座舱和辅助驾驶，通过统一内存共享容量。星空 6P 最高支持 128 GB LPDDR5X、273 GB/s，车上实际容量未披露。",
+      "url": "https://weibo.com/2/detail/5377540740352882",
+      "sourceId": "horizon-robotics",
+      "publisher": "地平线",
+      "kind": "量产上车",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "AWS 将 EC2 G7 扩展到四个区域",
+      "summary": "新增特拉维夫、东京、首尔与加拿大中部。实例最多配置 8 张 RTX PRO 4500 Blackwell 服务器版，单卡 32 GB GDDR7、800 GB/s。",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
+      "sourceId": "aws-ec2",
+      "publisher": "AWS",
+      "kind": "云端部署",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "沐曦在曦云 C500 上优化材料模拟模型",
+      "summary": "智能体简化了 MACE 的 14.5 万余次计算调用。首组 32 轮训练从约 30 分钟缩短至 26 分钟，独立复测报告性能提高 17.1%。",
+      "url": "https://www.metax-tech.com/ndetail/12716.html",
+      "sourceId": "metax",
+      "publisher": "沐曦股份",
+      "kind": "训练实测",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "imec 缩小 3D NAND 的高压开关",
+      "summary": "采用 40 nm 厚栅氧的 FinFET 关态击穿电压超过 30 V，单位占地面积驱动电流为平面参考器件的两倍。三字线 IGZO 环栅原型的关态击穿电压超过 27 V。",
+      "url": "https://www.imec-int.com/en/press/imec-demonstrates-advanced-high-voltage-devices-3d-nand-flash-periphery-meet-rising-data",
+      "sourceId": "imec",
+      "publisher": "imec",
+      "kind": "器件研究",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "IEDM 展示两种提高 DRAM 密度的方法",
+      "summary": "SK 海力士的无电容单元在 85 ℃ 下保持数据 170 秒。三星制成 16 层垂直 DRAM 阵列原型，通过屏蔽降低相邻位线的耦合噪声。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=44",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "研究原型",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "三星、Solidigm 与 SK 海力士分别展示 QLC 和 PLC 研究",
+      "summary": "三星改进第九代 2 Tb QLC 的电荷保持能力。Solidigm 与 SK 海力士的浮栅 PLC 从 192 层增至 240 层，每平方毫米存储 30.9 Gb。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=46",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "存储器件",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "旺宏等团队复用 NAND 检错电路做向量搜索",
+      "summary": "通过失效位检测与计数电路并行计算距离，结合倒排索引和按查询预测的筛选阈值，在 SIFT-1B 上实现超过 98% 的召回率。",
+      "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=82",
+      "sourceId": "iedm",
+      "publisher": "IEEE IEDM",
+      "kind": "存内计算",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Cloudflare 开源 Infire 推理引擎",
+      "summary": "在 Kimi K2.7 Code 的部署中，两台各配 8 张 H200 的服务器用 RDMA 直接交接 KV 缓存。传输采用 FP8，数据量比 BF16 减半。",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "sourceId": "cloudflare-blog",
+      "publisher": "Cloudflare",
+      "kind": "推理部署",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "英伟达公布 Groq 3 LPX 单步决策延迟",
+      "summary": "Gemma 4 31B 处理 2,000 至 8,000 个输入 token 时，半柜 128 颗 LPU 的单次决策延迟中位数为 54.5 毫秒，95 分位为 55.5 毫秒。",
+      "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "铠侠公布面向 GPU 直接访问的 GP2 SSD",
+      "summary": "第三代 XL-FLASH 单盘以 512 字节随机读取时超过 1,800 万 IOPS。28 GB/s 是顺序读目标，计划 2027 年底前向部分客户提供评估样品。",
+      "url": "https://americas.kioxia.com/en-us/business/news/2026/ssd-20261125-2.html",
+      "sourceId": "kioxia",
+      "publisher": "Kioxia",
+      "kind": "存储研发",
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "title": "Axelera AI 公布 Titania 存内计算架构",
+      "summary": "单封装含两颗计算芯粒，计划配备 128 GB LPDDR6、2,458 GB/s 带宽和 2.5 PFLOPS FP8 算力。2027 年第三季度为计划投产时间。",
+      "url": "https://axelera.ai/news/axelera-ai-unveils-titania-architecture-hpc-class-ai-responsiveness-without-liquid-cooled-racks-targeting-110b-underserved-market",
+      "sourceId": "axelera-ai",
+      "publisher": "Axelera AI",
+      "kind": "架构发布",
+      "publishedAt": "2026-11-12"
+    },
+    {
+      "title": "核对 HGX B200 和 Rubin NVL8 的互联带宽",
+      "summary": "修正 B200 每颗 GPU 的 NVLink 双向带宽为 1.8 TB/s，八卡合计 14.4 TB/s。HGX Rubin NVL8 八卡合计配备 2 TB HBM4、130 TB/s 显存带宽和 24 TB/s NVLink 交换带宽。",
+      "url": "https://www.nvidia.com/en-us/data-center/hgx/",
+      "sourceId": "nvidia-datacenter",
+      "publisher": "NVIDIA",
+      "kind": "规格修订"
+    },
     {
       "title": "地平线发布征程 7P，计划 2027 年推向市场",
       "summary": "征程 7P 首次搭载 BPU 黎曼。与智驾算法协同训练的 CV ISP 支持 12 路摄像头同时在线，图像处理延时最低 400 微秒。",
@@ -945,8 +1061,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-19",
-    "accepted": 0,
+    "reviewedAt": "2026-12-20",
+    "accepted": 1,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
