@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-20",
-  "scope": "新增星空 6P、RTX PRO 4500 服务器版、曦云 C500、H200 SXM 和 Titania，新增 3D NAND 专题。修正 B200 互联带宽，补充 Rubin、Groq 3、昇腾及存储研究进展。",
+  "verifiedAt": "2026-12-21",
+  "scope": "新增 GB300 NVL72、RNGD 和 Rebel100 档案，更新 SN50 跨机房推理方案。补充 KV 缓存分组、回迁和部署案例，以及 DDR5、LPDDR5X 与持久内存标准进展。",
   "failedSources": [
     "Micron Newsroom",
     "AMD Instinct",
@@ -8,15 +8,97 @@
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
     "Tenstorrent",
-    "Google Cloud AI Infrastructure"
+    "Google Cloud AI Infrastructure",
+    "Taalas",
+    "Cerebras"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
-    "Broadcom AI Infrastructure",
-    "Taalas"
+    "Broadcom AI Infrastructure"
   ],
-  "limitations": "12 月 20 日复查了 32 个监控入口，复核一条此前已采纳的 Groq 3 LPX 记录。高通、博通和 Taalas 入口未提取到匹配链接。Titania 和 GP2 仍处于研发阶段，相关性能按厂商仿真或预期值标明。地平线未披露风云 T9L 的实际内存容量。",
+  "limitations": "本轮复查 32 个监控入口，高通和博通未提取到匹配链接。另核对了 FuriosaAI 与 Rebellions 的三条既有候选。GB300 单颗显存容量在架构文章和产品资料表中标注不一，暂按整架列示。SN50 跨机房传输量为厂商估算，PERRY 数据来自预印本。",
   "items": [
+    {
+      "title": "vLLM Ascend 修正 Kimi K3.1 Pro 的 16 节点 A3 预设",
+      "summary": "两组各 4 台的预填充节点共享 8 台解码节点。每台解码机为 KV 卸载预留 64 GiB 主存。此次修正避免漏注册解码端点，950DT 预设未变。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27329",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "部署配置",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "高丽大学提出 PERRY，减少 KV 回迁时的排队",
+      "summary": "将 KV 大块搬入显存后再分发到各页，小块推理输入单独复制。单张 H100 运行 Qwen2.5-7B 时，KV 平均回迁速度为 52.9 GB/s。",
+      "url": "https://arxiv.org/pdf/2612.29939",
+      "sourceId": "korea-university",
+      "publisher": "高丽大学",
+      "kind": "预印本",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "SNIA 与 JEDEC 推进 LPDDR-PMEM 标准",
+      "summary": "新工作组研究如何让 MRAM 等存储器通过低功耗 DDR 接口按字节读写并在断电时保留数据。标准仍在制定。",
+      "url": "https://www.snia.org/news_events/newsroom/and-jedecr-expand-alliance-support-lpddr-persistent-memory",
+      "sourceId": "snia",
+      "publisher": "SNIA",
+      "kind": "标准进展",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "SambaNova 与 Arista 验证跨机房推理方案",
+      "summary": "英伟达 GPU 与 SN50 分别处理输入和生成。SambaNova 估算，若历史已缓存在解码端，10 万 token 的 Kimi K3 请求只需跨机房传约 0.46 GB，完整传输约需 5.0 GB。",
+      "url": "https://sambanova.ai/blog/scale-across-inference-ai-capacity-wherever-the-power-is",
+      "sourceId": "sambanova-rdu",
+      "publisher": "SambaNova",
+      "kind": "方案验证",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "昇腾 CANN 介绍 openPangu 的 KV 分组去重",
+      "summary": "Grouped SFA 让相邻四个查询共用一次 KV 读取。昇腾 A3 的典型场景中，算子速度超过基线的两倍，整网耗时下降约 5%。",
+      "url": "https://mp.weixin.qq.com/s/5CPaOPHRuaqdkpkhFzMSIQ",
+      "sourceId": "huawei-ascend",
+      "publisher": "昇腾 CANN",
+      "kind": "算子优化",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "英伟达公布 GB300 NVL72 上的 NIM 调优结果",
+      "summary": "Llama 3.1 8B Instruct 采用 NVFP4、TP1、32 路并发时，每颗 GPU 的输出吞吐达到同配置 vLLM 基线的 1.96 倍。同步补录机架规格及 AWS 云端部署。",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "三星披露 512 GB DDR5 RDIMM 与 LPDDR5X SOCAMM2 规格",
+      "summary": "用 32 Gb 颗粒把同容量 RDIMM 从八层减到四层，功耗最多降低 15%。另一款可拆卸 SOCAMM2 的单条带宽最高为 153.6 GB/s。",
+      "url": "https://news.samsung.com/global/samsungs-latest-products-recognized-by-consumer-technology-association-ahead-of-ces-2027",
+      "sourceId": "samsung-tech-blog",
+      "publisher": "三星电子",
+      "kind": "模组规格",
+      "publishedAt": "2026-11-15"
+    },
+    {
+      "title": "FuriosaAI 为 RNGD 加入实验性三级前缀缓存",
+      "summary": "SDK 2026.4 允许把可复用的 KV 从加速卡备份到主存，再通过 Mooncake 在推理副本间共享。单卡有 48 GB HBM3，当前双槽卡的 TDP 为 180 W。",
+      "url": "https://furiosa.ai/blog/furiosa-sdk-2026-4",
+      "sourceId": "furiosa-news",
+      "publisher": "FuriosaAI",
+      "kind": "软件与架构",
+      "publishedAt": "2026-10-16"
+    },
+    {
+      "title": "Rebellions 详解 Rebel100 的四芯粒设计",
+      "summary": "原名 Rebel Quad。四颗芯粒各配一叠 12 层 HBM3E，合计 144 GB、4.8 TB/s。UCIe-A 每通道双向带宽为 1 TB/s。",
+      "url": "https://rebellions.ai/rebel100-chiplet-interconnects/",
+      "sourceId": "rebellions-news",
+      "publisher": "Rebellions",
+      "kind": "芯粒互联",
+      "publishedAt": "2026-10-05"
+    },
     {
       "title": "vLLM Ascend 更新 Qwen3.8-27B 部署说明",
       "summary": "A2、A3 可用 INT8 保存 KV。950PR、950DT 的长序列示例使用 MXFP8，缓存块按 512 个 token 对齐。块大小会影响公共提示词能复用多少。",
@@ -1061,8 +1143,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-20",
-    "accepted": 1,
+    "reviewedAt": "2026-12-21",
+    "accepted": 3,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0

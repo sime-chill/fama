@@ -1175,11 +1175,13 @@ export const memoryTopics: MemoryTopic[] = [
       { label: 'AI 角色', value: '端侧模型 / 大容量低功耗推理' },
     ],
     howItWorks: [
+      'SNIA 与 JEDEC 在 2026 年 12 月扩展合作，JEDEC 的 JC-42.6 分委会下设工作组制定 LPDDR-PMEM 标准。目标是让 MRAM 等非易失存储器通过低功耗 DDR 接口按字节读写，断电后保留数据。普通 LPDDR5X 和 LPDDR6 仍是易失性 DRAM。',
       'LPDDR6 通过更细的子通道并行处理不同请求。三星使用动态电压频率调节（DVFS）和动态效率模式（DEM），产品页给出的能效改善上限为 21%，对照为 LPDDR5X。',
       '2026 年 9 月，三星在骁龙 8 Elite Extreme Gen 6 上验证了 16 GB LPDDR6，I/O 速率最高为每引脚 10.7 Gb/s。平台验证和产品系列的带宽上限对应不同条件。',
       '美光在车载系统示例中固定使用 15 个封装，扣除元数据和链路保护开销后，12.8 Gb/s 的 LPDDR6 可用带宽约为 2.05 TB/s，9.6 Gb/s 的 LPDDR5X 约为 1.15 TB/s。这两项都是系统值。',
     ],
     aiRole: [
+      '三星的服务器用 LPDDR5X SOCAMM2 采用可拆卸的卧式模组，单条带宽最高 153.6 GB/s。服务器可以直接更换内存条或升级容量，无需更换主板。',
       '地平线星空 6P 通过 256 位接口连接最高 128 GB LPDDR5X，峰值带宽为 273 GB/s。座舱与辅助驾驶共用内存，算力可以动态分配。地平线公布的 30% DDR 用量降幅属于舱驾一体方案，未披露对照配置。',
       'Axelera AI 为 Titania 推理加速器设计了每封装 128 GB 的 LPDDR6，带宽目标为 2,458 GB/s。AX8 参考服务器使用 8 个封装，整机合计 1 TB、19.6 TB/s。该产品计划 2027 年第三季度投产。',
       '2026 年 12 月，美光开始向选定合作伙伴提供车规 LPDDR6 样品用于评估。多路摄像头、传感器融合和推理同时读写内存，容易争用带宽。',
@@ -1189,6 +1191,26 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      {
+        title: 'SNIA and JEDEC Expand Alliance to Support LPDDR Persistent Memory',
+        publisher: 'SNIA',
+        url: 'https://www.snia.org/news_events/newsroom/and-jedecr-expand-alliance-support-lpddr-persistent-memory',
+        date: '2026-12-16',
+        note: '确认 JC-42.6 下新工作组的任务及字节寻址、断电保留的目标。公告没有发布成品规格。',
+      },
+      {
+        title: 'LPDDR5X SOCAMM2',
+        publisher: '三星电子',
+        url: 'https://semiconductor.samsung.com/dram/module/socamm2/',
+        note: '三星给出的最高 153.6 GB/s 对应单条模组。',
+      },
+      {
+        title: '三星 CES 2027 创新奖产品公告',
+        publisher: '三星电子',
+        url: 'https://news.samsung.com/global/samsungs-latest-products-recognized-by-consumer-technology-association-ahead-of-ces-2027',
+        date: '2026-11-15',
+        note: '服务器内存部分对比 32 Gb 与 16 Gb 颗粒的 512 GB DDR5 RDIMM，并介绍可拆卸 LPDDR5X SOCAMM2。',
+      },
       {
         title: 'Horizon Starry and KKClaw OS',
         publisher: 'Horizon Robotics',
@@ -1227,13 +1249,13 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-21',
   },
   {
     id: 'ddr',
     name: 'DDR5 / MRDIMM',
     fullName: 'Double Data Rate Main Memory',
-    maturity: 'DDR5 主流 · 64 GB 客户端模组送样 · 512 GB RDIMM 验证中',
+    maturity: 'DDR5 主流 · 64 GB 客户端模组送样 · 美光 512 GB RDIMM 验证中',
     accent: '#a88cff',
     headline: '容量、可维护性与成本主导的主机内存层',
     summary: 'DDR5 是 CPU 主存与大容量内存池的基础。MRDIMM 通过多路复用 rank 和缓冲逻辑提升有效数据率，使主机侧带宽更适合数据预处理、Embedding、KV Cache 卸载与 disaggregated serving。',
@@ -1250,6 +1272,7 @@ export const memoryTopics: MemoryTopic[] = [
       '服务器 MRDIMM 通过缓冲器聚合多个 rank 的数据，提高主机侧数据传输速率。',
     ],
     aiRole: [
+      '三星用 1b 工艺的 32 Gb DRAM 颗粒制作 512 GB DDR5 RDIMM。与同容量的 16 Gb 颗粒方案相比，堆叠从八层减到四层，模组功耗最多降低 15%。在 16 个通道各装一条 512 GB 模组的服务器中，主存可达 8 TB。',
       'AI PC 和工作站可以把更多模型权重保留在主存中。美光于 2026 年 12 月送样 1γ 工艺的 64 GB DDR5 CSODIMM 和 CUDIMM，当前样品为 8,000 MT/s。8,800 和 9,200 MT/s 属于后续计划。',
       '服务器方面，美光已演示 512 GB RDIMM，并在 AMD / Intel 平台验证。速率目标最高 9,200 MT/s，24 槽双路服务器可达 12 TB，预计 2027 年下半年量产。',
       '主存承担数据加载和检查点，也可作为 HBM 之外的 KV Cache 或模型卸载层。CXL 可进一步将 DDR5 组织成共享内存池。',
@@ -1257,6 +1280,13 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['带宽密度与能效远低于封装内 HBM。', 'NUMA、通道人口和 rank 组织强烈影响性能。', 'MRDIMM 增加缓冲延迟、功耗和平台依赖。'],
     officialSources: [
+      {
+        title: '三星 CES 2027 创新奖产品公告',
+        publisher: '三星电子',
+        url: 'https://news.samsung.com/global/samsungs-latest-products-recognized-by-consumer-technology-association-ahead-of-ces-2027',
+        date: '2026-11-15',
+        note: '服务器内存部分对比 32 Gb 与 16 Gb 颗粒的 512 GB DDR5 RDIMM，并介绍可拆卸 LPDDR5X SOCAMM2。',
+      },
       {
         title: 'NexTron on AMD Instinct GPU',
         publisher: 'AMD',
@@ -1279,7 +1309,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'Performance and Energy Benefits of MRDIMMs', publisher: 'arXiv preprint', url: 'https://arxiv.org/abs/2605.02371', date: '2026-05', note: '生产服务器上的 MRDIMM 性能与能耗评估。' },
     ],
-    lastVerified: '2026-12-19',
+    lastVerified: '2026-12-21',
   },
   {
     id: '3d-nand',
@@ -1439,6 +1469,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      '同一行 KV 可能被多个查询同时选中。openPangu 的 Grouped SFA 把相邻的四个查询放在一组，合并各自选出的索引，组内每行 KV 只读一次。一个四位掩码记录哪些查询需要这一行，避免把它算进其他查询。',
+      '高丽大学的 PERRY 将主机上的 KV 分几次大块搬到 GPU 的连续缓冲区，再由 GPU 计算单元将数据分发到目标页。少量推理输入由单独的内核复制，避免在同一条 DMA 队列里等待大批 KV。',
       'vLLM Ascend 的 Qwen3.8-27B 部署指南在 12 月 19 日补充了 A2 和 A3 的 INT8 KV 配置。950PR、950DT 的长序列示例则用 MXFP8 存放全注意力层的 KV。混合注意力模型还要为循环状态留出空间。vLLM Ascend 在启动时根据每颗 NPU 上的状态大小和每个 token 的 KV 大小调整缓存块，让一个注意力缓存页能容纳对应的状态页。',
       '在这版教程中，950 系列上的 BF16 缓存默认每块 896 个 token，改用 MXFP8 后块长取 512 的整数倍。默认只复用完整块，公共前缀末尾不足一块的部分需要重算。该版本还可设置更细的前缀匹配粒度。',
       '先找已经算过的内容。多个请求可能带有相同的系统提示或代码库。llm-d 的路由器同时考虑哪个实例已缓存更多相同前缀，以及哪个实例还有处理余量。',
@@ -1450,6 +1482,10 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      'vLLM Ascend 为 Kimi K3.1 Pro 修正了 Atlas 800I A3 的 16 节点部署预设。两组各 4 台预填充节点共享一组 8 台解码节点。每台解码机运行 16 个进程，每个进程为 KV 卸载预留 4 GiB 主存，合计 64 GiB。1M 示例的输入和输出合计最多 1,048,576 个 token。',
+      '昇腾 CANN 在 A3 上测试 Grouped SFA 时，相邻四个查询选出的索引通常有 65% 至 70% 可以合并。典型场景中，该算子的速度超过基线的两倍，整个模型耗时下降约 5%。',
+      'PERRY 预印本用一张 80 GB H100 经 PCIe 5.0 ×16 连接主机，主机划出 160 GB 用于缓存卸载。运行 Qwen2.5-7B 和 LooGLE 时，在每秒 10 至 50 个请求的五档负载下，KV 回迁速度平均为 52.9 GB/s，相当于论文所列 PCIe 带宽（55.4 GB/s）的 95%。',
+      '跨机房时，缓存命中还可以减少传输量。SambaNova 与 Arista 正在验证的方案将同一会话固定在同一对机房。若 SN50 已保存历史，预填充端只需补发新 token 对应的 KV 和循环状态。',
       'Cloudflare 的 Infire 在两台各配 8 张 H200 的服务器之间用 Mooncake 和 RDMA 直接传输 KV。以 Kimi K2.7 Code 为例，256K 输入对应的 BF16 缓存在八卡上合计约 144 GB。Infire 分离部署时使用 FP8，将传输量减半。',
       '亚马逊研究团队的 CommunityKV 保留完整的 KV 缓存，减少每步解码要读的数据。它在预填充时利用注意力分数，把经常一起被关注的 token 分组。生成时先比较各组的中心向量，再从最相关的组里选出一批 token，逐个计算注意力。',
       '在单张 H200 上用 Qwen3-8B 处理 128K 输入、生成 32K token，批量为 1。让共用键和值的查询头合用一张图后，从预填充到生成结束的吞吐由全注意力的每秒 63.49 个 token 提高到 103.02 个。图和中心向量也需要空间，峰值显存从 61.95 GiB 增至 63.86 GiB。',
@@ -1474,6 +1510,40 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'Kimi K3.1 Pro 的 A3 部署预设修订（#27329）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/27329',
+        date: '2026-12-21',
+        note: '合并记录说明原预设会漏注册解码端点。修改 A3 的基础和 1M 示例，950DT 配置保持不变。',
+      },
+      {
+        title: 'Kimi K3.1 Pro 部署指南（固定版本）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/74b2457e67274bc336e3a36afc13b6633fab2d65/docs/source/tutorials/models/Kimi-K3.1-Pro.md',
+        note: '主机内存要求及第 5 节分别列出 A3 的 16 节点拓扑、每个解码进程的卸载预算和可选共享缓存池。',
+      },
+      {
+        title: 'Reducing KV Cache Restoration Stalls in LLM Serving',
+        publisher: '高丽大学',
+        url: 'https://arxiv.org/pdf/2612.29939',
+        date: '2026-12-18',
+        note: '预印本第 III-A、VI 节和图 9d 说明 H100 测试环境及 KV 回迁速度。Qwen2.5 和 Phi-3 使用的 GPU 数量不同。',
+      },
+      {
+        title: 'openPangu 昇腾算子性能优化实践',
+        publisher: '昇腾 CANN',
+        url: 'https://mp.weixin.qq.com/s/5CPaOPHRuaqdkpkhFzMSIQ',
+        date: '2026-12-14',
+        note: '第 2.2 节给出相邻查询的索引重合率、分组掩码及 A3 算子和整网的对照结果。',
+      },
+      {
+        title: 'Scale-Across Inference: AI Capacity, Wherever the Power Is',
+        publisher: 'SambaNova',
+        url: 'https://sambanova.ai/blog/scale-across-inference-ai-capacity-wherever-the-power-is',
+        date: '2026-12-14',
+        note: '与 Arista 验证中的跨机房方案。Kimi K3 传输量随解码端已有的会话历史变化，文中给出的是设计估算。',
+      },
       {
         title: 'Qwen3.8-27B 部署教程更新 #26896',
         publisher: 'vLLM Ascend',
@@ -1568,7 +1638,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-21',
   },
   {
     id: 'pim',

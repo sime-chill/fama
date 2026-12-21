@@ -2281,7 +2281,8 @@
       "matchedKeywords": [
         "RNGD"
       ],
-      "reviewNote": "2026-11-24 官方产品页核验：Furiosa NXT 为 8 RNGD、384 GB HBM3、12 TB/s、3 kW 和 1 TB 主机 DDR5，均标注服务器口径。"
+      "reviewNote": "复核 NXT 的 8 卡配置、384 GB HBM3、12 TB/s、1 TB 主存和 3 kW 整机规格。RNGD 新档案另按当前单卡产品页和开发手册列出 180 W TDP。",
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "1033bfc82fae",
@@ -2392,8 +2393,8 @@
       "matchedKeywords": [
         "inference"
       ],
-      "reviewNote": "已读 TCP 官方架构页，补充厂商雷达的编译期数据布局描述；未披露新的 HBM 参数。",
-      "reviewedAt": "2026-09-29"
+      "reviewNote": "复核 TCP 的数据通路和片上 SRAM 复用，写入 RNGD 架构说明。三级前缀缓存由 SDK 2026.4 公告与开发手册另行确认。",
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "9b197cbb5b69",
@@ -2689,8 +2690,8 @@
       "matchedKeywords": [
         "REBEL"
       ],
-      "reviewNote": "官方新闻页列出 9 月 15 日与 ai& 的日本推理基础设施合作；本次只更新合作状态与来源，不据此修改芯片内存规格。",
-      "reviewedAt": "2026-09-29"
+      "reviewNote": "复核东京数据中心的 RebelRack 部署计划。约 100 个机架是目标规模。Rebel100 与原名 Rebel Quad 的对应关系、四颗芯粒和存储规格另据架构文章与产品页核对。",
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "9b73f9d1ebd5",
