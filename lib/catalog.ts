@@ -296,6 +296,8 @@ const legacyChips: ChipRecord[] = [
     workload: '生成式 AI / HPC',
     oneLiner: '以 288 GB HBM3e、256 MB Infinity Cache 与 3D Chiplet 争取更大的单卡模型驻留空间。',
     overview: [
+      'AMD 在三套系统上各选一颗 GPU，用 Triton Inference Server 26.10 的 PyTorch 后端运行 ViT-B/16。128 路并发时，MI355X、B200 和 GB300 每秒分别完成 2,525.3、1,198.8 和 1,292.4 次推理。',
+      '每个请求携带一张 224 × 224 的 FP32 全零图像，服务端动态合批，单批最多 128 张。每档测试 3 次，每次采样 15 秒，取中位数。主机、虚拟化环境与 PyTorch 版本存在差异，这组结果只适用于上述视觉推理服务。',
       '在 GLM-5.3-Flash 的长对话中，即使只新增几百个 token，索引器也要扫描整段历史。TokenSpeed 先用 KPool 将每 4 个相邻的键合成一组，再用 Gluon 内核让 8 个查询共用同一批从显存读入的 64 组键。一次筛出最相关的 512 组，就能定位 2,048 个 token。',
       'AMD 在 MI355X 上缓存 30 万个 token，再输入 512 个 token。优化后，稀疏注意力每层的索引耗时从 1.59 毫秒降至 0.63 毫秒。另一项四卡测试新增 8,192 个 token，首个 token 的等待时间从 473 毫秒降至 370 毫秒。',
       '2026 年 11 月，橡树岭国家实验室的 Lux 超算向科研用户开放。HPE 在该系统中集成 MI355X、EPYC、Pensando 网络与 ROCm，提供了科研负载部署实例。',
@@ -315,6 +317,13 @@ const legacyChips: ChipRecord[] = [
     watchItems: ['1,400 W 液冷部署门槛', '跨 XCD 访问代价', 'ROCm kernel 成熟度'],
     officialSources: [
       {
+        title: 'Triton Inference Server 26.10 on AMD Instinct MI355X GPU',
+        publisher: 'AMD ROCm',
+        url: 'https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html',
+        date: '2026-12-18',
+        note: '原文记录三台机器各用一颗 GPU 的 ViT-B/16 服务测试。配置表与并发扫描给出主机、容器、框架和输入条件。',
+      },
+      {
         title: 'TokenSpeed 在 MI355X 上优化 GLM-5.3-Flash',
         publisher: 'AMD',
         url: 'https://www.amd.com/en/developer/resources/technical-articles/2026/tokenspeed-sets-the-state-of-the-art-for-glm-5-3-flash.html',
@@ -328,7 +337,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'AMD’s CDNA 4 Architecture Announcement', publisher: 'Chips and Cheese', url: 'https://chipsandcheese.com/p/amds-cdna-4-architecture-announcement', date: '2025-06-17', note: '从缓存、Chiplet 与统一访存角度拆解 CDNA 4。' },
     ],
-    lastVerified: '2026-12-17',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'amd-mi300x',
@@ -392,6 +401,8 @@ const legacyChips: ChipRecord[] = [
     workload: '训练 / 推理 / 超大规模 Pod',
     oneLiner: '每颗 Ironwood 由两个各带 96 GiB HBM 的计算裸片组成。一个 Pod 最多通过三维环面网络连接 9,216 颗芯片。',
     overview: [
+      '谷歌在 Ironwood 上用 JAX 和 XLA 实现 Splash Attention。查询、键和值分块进入片上 VMEM，当前块计算时用 DMA 提前取下一块。对于因果注意力，未来 token 所在的整块可以跳过。程序逐块更新 Softmax 统计量，省去把完整注意力分数矩阵写回 HBM 的开销。',
+      '在 20 组注意力配置上，相对专用内核的几何平均加速比从默认配置的 0.98 倍升至调优后的 1.15 倍。批量为 1、128 个头、序列长度为 4,096 的一组测试采用五重缓冲等优化，耗时 2,691 微秒，专用内核为 2,954 微秒。这里比较的是注意力算子。',
       '两个计算裸片各有独立的内存空间，每片包含一个 TensorCore、两个 SparseCore 和 96 GiB HBM。JAX 把一颗 Ironwood 显示为两个设备。',
       '这种设计把内存局部性显式交给 XLA、JAX 与 Pallas。高效运行不仅取决于 HBM，还取决于 VMEM 分块、D2D collectives 与 Pod 级切分。',
       'Google Cloud 与 Ai2 为新一代 Olmo 调整了注意力结构。40 层中有 35 层用 Kimi Delta Attention（KDA）把历史信息汇入固定大小的状态，另 5 层用全注意力保留逐个 token 的键和值。全注意力的头维度从 128 调到 256，与 Ironwood 的 256 × 256 矩阵单元匹配。',
@@ -411,6 +422,13 @@ const legacyChips: ChipRecord[] = [
     watchItems: ['HBM 具体代际未明确标注', 'Pallas 分块约束', '跨 Chiplet collective 开销'],
     officialSources: [
       {
+        title: 'Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)',
+        publisher: 'Google',
+        url: 'https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/',
+        date: '2026-12-08',
+        note: '分块、显式布局和异步预取。区分单个 4,096 token 案例及 20 组配置相对专用内核的几何平均加速比。',
+      },
+      {
         title: 'Co-designing fully open frontier AI on Cloud TPUs with Ai2',
         publisher: 'Google Cloud',
         url: 'https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus',
@@ -429,7 +447,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'With “Ironwood” TPU, Google Pushes The AI Accelerator To The Floor', publisher: 'The Next Platform', url: 'https://www.nextplatform.com/compute/2025/04/09/with-ironwood-tpu-google-pushes-the-ai-accelerator-to-the-floor/1660461', date: '2025-04-09', note: '从封装、HBM 堆栈与 Pod 拓扑分析公开资料，含推断内容。' },
     ],
-    lastVerified: '2026-12-19',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'microsoft-maia200',
@@ -768,6 +786,10 @@ const legacyChips: ChipRecord[] = [
     workload: '大模型解码 / 全量训练',
     oneLiner: '每颗 950DT 可配 96 或 144 GB HBM。Atlas 650E、850E 和 950 超节点的公开配置均采用 96 GB 版本。',
     overview: [
+      'vLLM Ascend 在分派混合专家模型的输入时，直接把 BF16 激活值量化并打包成 MXFP4。这样可以避免把同一 token 按选中的专家复制成多行 BF16 数据，再写入显存、读出量化。',
+      '在单颗 950DT 上，团队按 GLM-5.3-Flash W4A4 的形状测试了 16,384 个 token，隐藏维度为 4,096，每个 token 选 8 个专家。路由和输入量化的中位耗时从 0.972 降至 0.370 毫秒，峰值新增内存从 1,312.5 降至 293.0 MiB。这是合并前原型的算子测试。合入的代码只对满足条件且展开后至少有 4,194,304 个元素的输入启用融合。',
+      '权重放不下时，单颗 950DT 还可以从主机内存调入专家。vLLM Ascend 给出的 DeepSeek-V4-Flash-0731 示例每层预留 84 个常驻槽位。用 DSpark 一次猜测 5 个 token，两条请求一次验证 12 个位置，每个位置选 6 个专家，解码图回放需要 72 个槽位。增加槽位会减少 KV 可用空间。',
+      '在 DeepSeek-V4.1-Flash-1214 双机方案中，DeepInfer 的预填充节点通过 AscendStoreConnector 复用内存和 SSD 上的前缀，再由 MooncakeConnectorV2 把 KV 传给解码节点。单机专家卸载与双机前缀缓存分别解决权重和历史上下文的容量问题。',
       '昇腾 950PR 和 950DT 共用第三代达芬奇架构。950DT 在封装内放入 4 个高速内存模块，带宽达到每颗 4 TB/s，适合逐个生成 token 时反复读取权重和 KV Cache。',
       '950DT 提供 36、32 或 28 个 Cube 核心，对应 72、64 或 56 个 Vector 核心。最高配置只计 Cube 时为 1,946 TFLOPS MXFP4 和 973 TFLOPS FP8。华为另列两类核心的合计峰值，未将每档核心数与内存容量一一绑定。',
       '风冷 Atlas 650E 和 850E 的单个计算节点均配备 8 颗 950DT，合计 768 GB HBM。650E 的 MXFP4 理论峰值为 12.48 PFLOPS，双机可组成 16 颗 NPU 全互联。850E 的高配节点为 14.27 PFLOPS，最大输入功耗 15.6 kW。两项功耗上限都包含整台设备。',
@@ -790,6 +812,34 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 AI 裸片', 'Cube 与 Vector 直连', '分区式 L2 缓存', '灵衢 2.0'],
     watchItems: ['144 GB 版的具体整机配置', '单颗功耗', '不同上下文长度下的 KV 读取延迟'],
     officialSources: [
+      {
+        title: '在 AllGather 路由时完成 MXFP4 激活量化（#26921）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/26921',
+        date: '2026-12-21',
+        note: '原型的 16K 测试给出单颗 950DT 的耗时和峰值新增内存。合并版本包含适用条件，输入规模较小时收益不同。',
+      },
+      {
+        title: '单颗昇腾 950 的 MoE 专家卸载指南',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/c0a3685e61bcb27477a3fcc8b46bc7156fc3cb61/docs/source/user_guide/feature_guide/moe_expert_offload.md',
+        date: '2026-12-22',
+        note: '固定版本说明预填充和解码的不同搬运方式。示例采用原生路由，区分图回放所需的槽位和 KV 可用空间。',
+      },
+      {
+        title: 'DeepSeek-V4.1-Flash 的 950DT DeepInfer 部署指南',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/4273a17d87b2da4bf7c59969d6f5e91a47db659d/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md',
+        date: '2026-12-21',
+        note: '固定版本第 5.3.2 节说明 Mooncake 与 AscendStore 的分工，以及两台主机为缓存池和磁盘 I/O 准备的内存。',
+      },
+      {
+        title: 'DeepSeek-V4.1-Flash-1214 的 DeepInfer 配置（#27060）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/27060',
+        date: '2026-12-21',
+        note: '直连和共享缓存池两套预设对应同一双节点拓扑。',
+      },
       {
         title: '昇腾产品与硬件型号对照表',
         publisher: '华为',
@@ -832,7 +882,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'df1000',
@@ -1175,6 +1225,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: 'AI 角色', value: '端侧模型 / 大容量低功耗推理' },
     ],
     howItWorks: [
+      '服务器上的 LPDDR5X 要让四路时钟在正确的时间采样。三星在 SOCAMM2 上采用四相自校准，自动修正时钟之间的偏差，令相位偏差的波动最多减少 33.7%。交流耦合电路放宽了读写时序和电压的容差，单个 24 GB LPDDR5X 封装可稳定运行在 10.7 Gb/s。',
+      '三星用低摆幅信号把数据总线工作电压从 1.05 V 降至 0.7 V。团队还根据温度调整刷新策略，使测试系统的总功耗降低 6%。三星给出的两项百分比均以上一代 1a 产品在室温、1.05 V 代表性电压下的表现为参照。',
       'SNIA 与 JEDEC 在 2026 年 12 月扩展合作，JEDEC 的 JC-42.6 分委会下设工作组制定 LPDDR-PMEM 标准。目标是让 MRAM 等非易失存储器通过低功耗 DDR 接口按字节读写，断电后保留数据。普通 LPDDR5X 和 LPDDR6 仍是易失性 DRAM。',
       'LPDDR6 通过更细的子通道并行处理不同请求。三星使用动态电压频率调节（DVFS）和动态效率模式（DEM），产品页给出的能效改善上限为 21%，对照为 LPDDR5X。',
       '2026 年 9 月，三星在骁龙 8 Elite Extreme Gen 6 上验证了 16 GB LPDDR6，I/O 速率最高为每引脚 10.7 Gb/s。平台验证和产品系列的带宽上限对应不同条件。',
@@ -1191,6 +1243,13 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      {
+        title: 'LPDDR5X SOCAMM2 的时钟、接口与刷新设计',
+        publisher: '三星电子',
+        url: 'https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory',
+        date: '2026-12-22',
+        note: '研发团队访谈第 4 问及脚注 3、8 给出单封装速率、相位校准和系统功耗的比较条件。',
+      },
       {
         title: 'SNIA and JEDEC Expand Alliance to Support LPDDR Persistent Memory',
         publisher: 'SNIA',
@@ -1249,7 +1308,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'ddr',
@@ -1335,11 +1394,19 @@ export const memoryTopics: MemoryTopic[] = [
       '另一种办法是先在闪存里筛选数据。旺宏、台湾大学与中研院复用 NAND 内原本检查和统计出错位的电路，并行计算向量距离。系统先查倒排索引，再按每次查询预测筛选阈值，在 SIFT-1B 数据集上实现超过 98% 的召回率。',
     ],
     tradeoffs: [
+      '低轨卫星和在轨数据中心还要应对辐射与周期性温度变化。铠侠于 2026 年 12 月 21 日宣布启动独立的 SSD 研发项目，计划用固件减轻宇宙射线引起的软错误，并利用轨道周期中温度较高的时段，尝试恢复因反复写入而退化的闪存特性。目标是沿用市售 SSD，尚无在轨实测结果。',
       '缩窄写入状态的分布后，可以把多出的余量用于降低原始误码率，也可以增大写入电压步长、缩短编程时间。面密度本身无法说明写入寿命。',
       'GP2 的 28 GB/s 是顺序读取预期值。厂商计划在 2027 年底前向部分客户提供评估样品。小块随机读次数和顺序读取带宽反映两种不同负载。',
       '以上器件、向量检索原型和 SSD 来自独立项目。铠侠没有说明 GP2 使用上述 QLC 或 PLC 研究中的存储单元。',
     ],
     officialSources: [
+      {
+        title: '铠侠启动低轨环境自恢复 SSD 研发',
+        publisher: '铠侠',
+        url: 'https://www.kioxia.com/en-jp/about/news/2026/20261221-1.html',
+        date: '2026-12-21',
+        note: '区分 3 月项目入选和 12 月获资助后启动研发。公告只给出固件与温度利用方案，未给出在轨测试数据。',
+      },
       {
         title: 'IEDM 11-7、11-8：高密度 QLC 与浮栅 PLC NAND',
         publisher: 'IEEE IEDM',
@@ -1370,7 +1437,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'hbf',
@@ -1482,6 +1549,8 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      '在昇腾 950DT 的 DeepInfer 双机示例中，一台机器负责预填充，一台负责解码。AscendStoreConnector 让预填充端从 HBM、主机 DRAM 和 SSD 组成的缓存池中复用历史前缀，MooncakeConnectorV2 把本轮 KV 送到解码端。新建缓存池时，每台机器约留 160 GiB 主存用于缓存，另留 40 GiB 处理磁盘读写。这些数值是主机内存预算。',
+      '摩尔线程和宇万智能在 16 卡上运行 Ergo 1.1T，把前缀连续放在 NVMe 上，通过 O_DIRECT 绕过系统页缓存。32K token 前缀的首个 token 等待时间由 8,471 毫秒降至 316 毫秒。绕过页缓存并不意味着 GPU 直接发起了磁盘读取。',
       'vLLM Ascend 为 Kimi K3.1 Pro 修正了 Atlas 800I A3 的 16 节点部署预设。两组各 4 台预填充节点共享一组 8 台解码节点。每台解码机运行 16 个进程，每个进程为 KV 卸载预留 4 GiB 主存，合计 64 GiB。1M 示例的输入和输出合计最多 1,048,576 个 token。',
       '昇腾 CANN 在 A3 上测试 Grouped SFA 时，相邻四个查询选出的索引通常有 65% 至 70% 可以合并。典型场景中，该算子的速度超过基线的两倍，整个模型耗时下降约 5%。',
       'PERRY 预印本用一张 80 GB H100 经 PCIe 5.0 ×16 连接主机，主机划出 160 GB 用于缓存卸载。运行 Qwen2.5-7B 和 LooGLE 时，在每秒 10 至 50 个请求的五档负载下，KV 回迁速度平均为 52.9 GB/s，相当于论文所列 PCIe 带宽（55.4 GB/s）的 95%。',
@@ -1510,6 +1579,27 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'DeepSeek-V4.1-Flash 的 950DT DeepInfer 部署指南',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/blob/4273a17d87b2da4bf7c59969d6f5e91a47db659d/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md',
+        date: '2026-12-21',
+        note: '固定版本第 5.3.2 节说明 Mooncake 与 AscendStore 的分工，以及两台主机为缓存池和磁盘 I/O 准备的内存。',
+      },
+      {
+        title: '950DT 双节点 DeepInfer 与 Memcache 部署（#26734）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/26734',
+        date: '2026-12-21',
+        note: '新增预填充与解码分离的部署说明，给出共享缓存的验证办法。',
+      },
+      {
+        title: '宇万智能与摩尔线程的物理智能计算实践',
+        publisher: '摩尔线程',
+        url: 'https://developer.mthreads.com/news/124',
+        date: '2026-12-16',
+        note: '分别核对 Ergo 的 16 卡前缀读取和 DeepSeek 的分层缓存测试。前者报告首个 token 的等待时间，后者报告前缀恢复耗时。',
+      },
       {
         title: 'Kimi K3.1 Pro 的 A3 部署预设修订（#27329）',
         publisher: 'vLLM Ascend',
@@ -1638,7 +1728,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'pim',

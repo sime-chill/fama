@@ -1,23 +1,128 @@
 {
-  "verifiedAt": "2026-12-21",
-  "scope": "新增 GB300 NVL72、RNGD 和 Rebel100 档案，更新 SN50 跨机房推理方案。补充 KV 缓存分组、回迁和部署案例，以及 DDR5、LPDDR5X 与持久内存标准进展。",
+  "verifiedAt": "2026-12-22",
+  "scope": "新增摩尔线程 MTT S5000、英特尔 Loihi 2 和 IBM Spyre 档案。补充昇腾的专家卸载与分层缓存、Ironwood 和 MI355X 的实测结果、三星 SOCAMM2 设计、铠侠低轨 SSD 研究及 AMD 收购 Taalas 的进展。",
   "failedSources": [
-    "Micron Newsroom",
-    "AMD Instinct",
-    "Marvell Custom Silicon",
-    "Li Auto Investor Relations",
-    "Xiaomi Investor Relations",
     "Tenstorrent",
-    "Google Cloud AI Infrastructure",
-    "Taalas",
-    "Cerebras"
+    "Xiaomi Investor Relations",
+    "Li Auto Investor Relations",
+    "Micron Newsroom",
+    "AMD Instinct"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
-    "Broadcom AI Infrastructure"
+    "Broadcom AI Infrastructure",
+    "Taalas"
   ],
-  "limitations": "本轮复查 32 个监控入口，高通和博通未提取到匹配链接。另核对了 FuriosaAI 与 Rebellions 的三条既有候选。GB300 单颗显存容量在架构文章和产品资料表中标注不一，暂按整架列示。SN50 跨机房传输量为厂商估算，PERRY 数据来自预印本。",
+  "limitations": "12 月 22 日的自动扫描未从高通、博通和 Taalas 入口提取到匹配链接，另行核对了厂商资料。MTT S5000 与 Spyre 的峰值未注明对应精度。Loihi 2 的生成能耗为估算值。昇腾的部署示例未给出端到端加速比。",
   "items": [
+    {
+      "title": "三星详解 LPDDR5X SOCAMM2 的时钟校准与刷新设计",
+      "summary": "低摆幅信号将数据总线电压从 1.05 V 降到 0.7 V。按温度调整刷新策略后，三星测试系统总功耗降低 6%。单个 24 GB 封装的速率与整条模组带宽分别列示。",
+      "url": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory",
+      "sourceId": "samsung-tech-blog",
+      "publisher": "三星电子",
+      "kind": "电路设计",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "昇腾 950PR 和 950DT 新增单芯片专家卸载指南",
+      "summary": "把路由专家的权重存入主机内存，解码时按需调入。DeepSeek-V4-Flash 示例每层预留 84 个槽位，两个请求同时达到 128K 上限仍取决于 KV 空间。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27365",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "部署指南",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "vLLM Ascend 开始适配昇腾 960DT 与 960PR",
+      "summary": "合入构建配置和基础算子注册。模型支持还需逐项验证。华为规划在 2027 年第一季度和第三季度分别推出 960DT 与 960PR。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27298",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "软件适配",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "950DT 双机 DeepInfer 示例增加三级 KV 池",
+      "summary": "DeepSeek-V4.1-Flash-1214 的预填充端跨 HBM、主机内存和 SSD 复用前缀，解码端经 Mooncake 接收 KV。每台机器为池预留约 160 GiB 主存，磁盘读写另需 40 GiB。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26734",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "部署指南",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "昇腾 950DT 在分派专家时同步量化激活值",
+      "summary": "直接生成 MXFP4 数据，省去展开后 BF16 中间结果的写回和重读。单颗 950DT 的 16K 原型测试中，路由和量化的峰值新增内存由 1,312.5 降至 293.0 MiB。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26921",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "算子优化",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "铠侠启动面向低轨卫星和在轨数据中心的 SSD 研发",
+      "summary": "计划利用轨道升温时段恢复因反复写入而退化的闪存特性，并通过固件减轻宇宙射线引起的软错误。尚无在轨实测结果。",
+      "url": "https://www.kioxia.com/en-jp/about/news/2026/20261221-1.html",
+      "sourceId": "kioxia",
+      "publisher": "铠侠",
+      "kind": "研发项目",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "AMD 公布 MI355X 的 ViT-B/16 单卡推理结果",
+      "summary": "在 Triton 26.10、128 路并发和动态合批下，MI355X 每秒完成 2,525.3 次推理。三套对照系统的主机与软件版本有差异。",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD ROCm",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "摩尔线程与宇万智能用 NVMe 缩短长前缀等待时间",
+      "summary": "16 张卡运行 Ergo 1.1T 时，用 O_DIRECT 连续读取 32K 前缀，首个 token 等待从 8,471 毫秒降至 316 毫秒。同步补录 MTT S5000 单卡 80 GB 显存及 60 MB 末级缓存。",
+      "url": "https://developer.mthreads.com/news/124",
+      "sourceId": "moore-threads",
+      "publisher": "摩尔线程",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "八颗 Loihi 2 运行 3.7 亿参数递归语言模型",
+      "summary": "三值权重把投影中的乘法换成加减，递归状态替代逐个 token 累积的 KV。批量为 1 时每秒生成 99.7 个 token，能耗按芯片功耗估算，未计主机的输入嵌入和输出投影。",
+      "url": "https://www.nature.com/articles/s43588-026-01089-4",
+      "sourceId": "intel-ai",
+      "publisher": "Nature Computational Science",
+      "kind": "论文实测",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "谷歌优化 Ironwood 上的分块注意力计算",
+      "summary": "JAX 和 XLA 在片上 VMEM 处理分块，跳过完全被掩码遮住的部分。20 组配置相对专用内核的几何平均加速比由 0.98 倍升至 1.15 倍。",
+      "url": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x/",
+      "sourceId": "google-cloud-ai-infra",
+      "publisher": "Google",
+      "kind": "算子优化",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "AMD 完成收购 Taalas",
+      "summary": "AMD 计划将模型专用推理技术与 Instinct GPU 结合。HC1 的固定权重和可编程 SRAM 结构延续原记录，后续产品未披露交付时间。",
+      "url": "https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation/",
+      "sourceId": "amd-newsroom",
+      "publisher": "AMD",
+      "kind": "厂商路线",
+      "publishedAt": "2026-11-17"
+    },
+    {
+      "title": "IBM 披露 Spyre 的片上存储和单槽功耗控制",
+      "summary": "单卡 128 GB LPDDR5，16 通道合计峰值 204 GB/s。32 个工作核心通过环网交换数据，每核配备两级可编程 SRAM，整卡功耗预算 75 W。",
+      "url": "https://research.ibm.com/blog/lifting-the-cover-on-the-ibm-spyre-accelerator",
+      "sourceId": "ibm-research-ai-hardware",
+      "publisher": "IBM Research",
+      "kind": "架构补录",
+      "publishedAt": "2026-02-18"
+    },
     {
       "title": "vLLM Ascend 修正 Kimi K3.1 Pro 的 16 节点 A3 预设",
       "summary": "两组各 4 台的预填充节点共享 8 台解码节点。每台解码机为 KV 卸载预留 64 GiB 主存。此次修正避免漏注册解码端点，950DT 预设未变。",
@@ -1143,8 +1248,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-21",
-    "accepted": 3,
+    "reviewedAt": "2026-12-22",
+    "accepted": 1,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0

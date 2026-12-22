@@ -1599,7 +1599,8 @@
       "matchedKeywords": [
         "Spyre"
       ],
-      "reviewNote": "2026-11-24 官方原文核验：Spyre 的 torch-spyre / vLLM 软件接入更新，补入厂商雷达；未据此修改内存参数。"
+      "reviewNote": "复核 torch-spyre 与 vLLM 插件，补入 Spyre 档案。Granite 3.3 8B 的 1.7 倍预填充和 2.4 倍解码速度来自软件调度优化。卡上内存与 75 W 预算另据 IBM Redbooks 第 4.3 节和 ISSCC 技术解读。",
+      "reviewedAt": "2026-12-22"
     },
     {
       "id": "ed2ab90be65b",
