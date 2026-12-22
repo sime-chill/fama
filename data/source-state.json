@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-19T06:26:23.179Z",
+  "lastScanAt": "2026-12-22T07:36:51.988Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -135,12 +135,12 @@
       ]
     },
     "google-cloud-ai-infra": {
-      "fingerprint": "fb45e4efe33577984a92f8b258c016e74e9102054b9963a589f3b1fba28d5b17",
-      "updatedAt": "2026-12-18T06:43:46.154Z",
+      "fingerprint": "e001bf3763fc119269a48a4c855f0154f01a433151dffe6b35e1d76745609f39",
+      "updatedAt": "2026-12-22T07:36:51.988Z",
       "seenUrls": [
         "https://cloud.google.com/blog/topics/training-certifications",
-        "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
         "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+        "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
         "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-tpu-sync-fast-kv-cache-and-weight-transfer-on-tpu",
         "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
         "https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive",
