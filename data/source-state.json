@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-22T07:36:51.988Z",
+  "lastScanAt": "2026-12-23T07:21:03.707Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -273,8 +273,8 @@
       ]
     },
     "intel-ai": {
-      "fingerprint": "c029d5358d7a4fc0c7b3d720fa9ea09dc1544fc7f3f7a2c968a87d5b99a84470",
-      "updatedAt": "2026-12-18T06:43:46.154Z",
+      "fingerprint": "716fce022a607989207f6a906542c5ee1988dd21f64ddfc8a5cfe28812c6916b",
+      "updatedAt": "2026-12-23T07:21:03.707Z",
       "seenUrls": [
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon.html",
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon/max-series.html",
@@ -290,7 +290,6 @@
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/boosting-agentic-ai-throughput-with-intel-xeon-cpus.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/intel-agent-toolkit-adds-nvidia-openshell-for-policy-enforced-sandboxes.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-and-sambanova-advance-agentic-ai-with-xeon-6.html",
-        "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-xeon-6-used-as-host-cpus-in-nvidia-dgx-rubin-nvl8-systems.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-launches-new-intel-xeon-600-processors-for-workstation.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-appoints-aparna-bawa-as-executive-vice-president-and-chief-legal-people-officer.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/intel-puts-agentic-ai-xeon-6-networking-ai-systems.html",
@@ -305,8 +304,8 @@
       ]
     },
     "cerebras-blog": {
-      "fingerprint": "2b90edf9f500d13564e54f678afbaaae2ad579f18f0a14285fed3ed288c64644",
-      "updatedAt": "2026-12-17T07:22:22.990Z",
+      "fingerprint": "11ef99617dba1d4beb70670f71752acdc8df9cf7e1936f5f30f401e3c5896e1d",
+      "updatedAt": "2026-12-23T07:21:03.707Z",
       "seenUrls": [
         "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
         "https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference",
@@ -320,8 +319,7 @@
         "https://www.cerebras.ai/blog/cerebras-kimi-k2-Enterprise",
         "https://www.cerebras.ai/blog/introducing-multi-lora-on-cerebras-inference",
         "https://www.cerebras.ai/blog/ecosystem",
-        "https://www.cerebras.ai/blog/disaggregated-inference",
-        "https://www.cerebras.ai/blog/speedandaccuracyblog"
+        "https://www.cerebras.ai/blog/disaggregated-inference"
       ]
     },
     "microsoft-silicon": {
