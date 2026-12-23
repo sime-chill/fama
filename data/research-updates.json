@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-22",
-  "scope": "新增摩尔线程 MTT S5000、英特尔 Loihi 2 和 IBM Spyre 档案。补充昇腾的专家卸载与分层缓存、Ironwood 和 MI355X 的实测结果、三星 SOCAMM2 设计、铠侠低轨 SSD 研究及 AMD 收购 Taalas 的进展。",
+  "verifiedAt": "2026-12-23",
+  "scope": "新增 AMD Instinct MI325X、NVIDIA GB200 NVL72 和摩尔线程 MTT E300 档案，补全理想马赫 M100 的存储层次和车型配置。补充昇腾 950DT、MI355X 和 Cerebras 的推理优化，以及可变粒度 HBM、垂直通道和存内计算三项研究。",
   "failedSources": [
     "Tenstorrent",
-    "Xiaomi Investor Relations",
     "Li Auto Investor Relations",
+    "Xiaomi Investor Relations",
     "Micron Newsroom",
     "AMD Instinct"
   ],
@@ -13,8 +13,107 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "12 月 22 日的自动扫描未从高通、博通和 Taalas 入口提取到匹配链接，另行核对了厂商资料。MTT S5000 与 Spyre 的峰值未注明对应精度。Loihi 2 的生成能耗为估算值。昇腾的部署示例未给出端到端加速比。",
+  "limitations": "12 月 23 日部分自动扫描入口未返回可用链接，另行查阅厂商文档、公告和论文。VG-HBM、VC-HBM 和 LLM-PTP 的结果来自仿真。HY4-Flash 和 MiniMax-M3.1 测试均复用了大量前缀，吞吐量受命中率影响。",
   "items": [
+    {
+      "title": "昇腾 950DT 支持 HY4-Flash，批量更新索引并跳过空块",
+      "summary": "8 颗 950DT 中，4 颗负责预填充，4 颗负责解码。32 并发、前缀命中率超过 99.98% 时，组合优化使稳态总输出提高 19.76%。每组只测一轮，两项准确率评测得分略降，分离部署仍处于实验阶段。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27079",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "昇腾 950DT 以分块布局存放路由专家的下投影权重",
+      "summary": "单颗 950DT 使用 DeepSeek-V4-Pro 的 8 个专家权重和合成激活。均分 272 行时，GMM2 内核平均耗时缩短 18.91%，均分 4,352 行时仅缩短 0.27%。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27462",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "算子实测",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "AMD 公布 64 张 Instinct MI325X 训练 Poro 3 的配置",
+      "summary": "单颗 GPU 配备 256 GB HBM3E，带宽最高 6 TB/s。团队按 64K、128K、256K 三个阶段调整并行方式和激活重算，长上下文训练速度达到初始配置的 2.1 倍。",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/poro3-playbook/README.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD ROCm",
+      "kind": "训练实测",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "VG-HBM 按需读取 128 B 至 4 KB 数据",
+      "summary": "与通道数和带宽相同的整行读取方案 RoMe 相比，按 token 选择历史记录时，DeepSeek-V3.2 解码仿真平均提速 13.6%。按页选取时平均提速 3.5%，连续滑窗时持平。",
+      "url": "https://arxiv.org/pdf/2612.36913",
+      "sourceId": "seoul-national-university",
+      "publisher": "首尔大学 · arXiv",
+      "kind": "存储仿真",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "LLM-PTP 以地址转换替代 GPU 预先重排 KV 数据",
+      "summary": "片上 SRAM 保存当前映射和备用映射，空闲时迁移数据，完成后切换。调度器按各层近期用时选择 GPU 或 PIM。论文图 6 只比较调度策略。",
+      "url": "https://arxiv.org/pdf/2612.36251",
+      "sourceId": "iccd",
+      "publisher": "Gang Liu 等 · ICCD 2026 / arXiv",
+      "kind": "存内计算",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "MI355X 八卡节点以四级流水线加速 MiniMax-M3.1 预填充",
+      "summary": "4 张预填充卡省去逐层跨卡归约，并配合算子优化。50 并发下，平均首个 token 延迟从 6.44 秒降至 2.90 秒。每条输入 75,000 个 token，约 90% 命中前缀缓存。",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/m3.1flash-sglang-speculative/README.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD ROCm",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "VC-HBM 将本地通孔放在计算单元上方",
+      "summary": "在 8 层堆叠的 FLAME-MoE 热仿真中，垂直通道让 DRAM 峰温从 141.7 ℃ 降到 114.2 ℃。进一步分散热门专家后，峰温降至 101.3 ℃，低于模型设定的 105 ℃ 门限。",
+      "url": "https://arxiv.org/pdf/2612.32492",
+      "sourceId": "uc-riverside",
+      "publisher": "加州大学河滨分校 · arXiv",
+      "kind": "堆叠仿真",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "Dynamo 在 GB200 NVL72 上用独立 Rust 服务转发生成结果",
+      "summary": "GB200 NVL72 整架拥有 13.4 TB HBM3E 和 17 TB LPDDR5X。用 AgentX 测试 DSV4.1 Flash 时，独立服务利用多个 CPU 核心，高并发吞吐量比进程内 Python 后端高约 20%。",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "sourceId": "nvidia-blog",
+      "publisher": "NVIDIA",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Cerebras 详解 Inkling 2 Small 如何节省晶圆上的 KV 空间",
+      "summary": "48 层中只有 8 层保存完整历史，另外 40 层各保留最近 1,024 个 token。按 26.2 万 token 的上下文估算，缓存位置数约为全部使用全局注意力时的六分之一。",
+      "url": "https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras",
+      "sourceId": "cerebras-blog",
+      "publisher": "Cerebras",
+      "kind": "缓存设计",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "摩尔线程在 MTT E300 上优化 π0.5 推理",
+      "summary": "64 GB 模组通过 MUSA 原生算子和整图下发减少重复搬运与调度。相对同一模组上的初始 PyTorch 桥接版，BF16 速度约为原来的 9 倍，INT8 动态量化约为 13 倍。",
+      "url": "https://developer.mthreads.com/news/101",
+      "sourceId": "moore-threads",
+      "publisher": "摩尔线程",
+      "kind": "模组实测",
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "title": "理想马赫 M100 论文披露 64 GB LPDDR5X 和片上分发路径",
+      "summary": "论文中的 8 个 LPDDR5X 子系统合计提供 273 GB/s 峰值带宽。中央控制块配有 32 MB SRAM，56 个张量处理块各有 2 MB 共享存储。各车型实装容量仍需单独核对。",
+      "url": "https://arxiv.org/pdf/2604.17862",
+      "sourceId": "li-auto-ir",
+      "publisher": "理想汽车 · ISCA 2026 Industry Track",
+      "kind": "架构论文",
+      "publishedAt": "2026-04-20"
+    },
     {
       "title": "三星详解 LPDDR5X SOCAMM2 的时钟校准与刷新设计",
       "summary": "低摆幅信号将数据总线电压从 1.05 V 降到 0.7 V。按温度调整刷新策略后，三星测试系统总功耗降低 6%。单个 24 GB 封装的速率与整条模组带宽分别列示。",
@@ -1248,8 +1347,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-22",
-    "accepted": 1,
+    "reviewedAt": "2026-12-23",
+    "accepted": 0,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
