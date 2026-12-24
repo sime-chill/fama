@@ -85,6 +85,9 @@ const legacyChips: ChipRecord[] = [
     workload: 'Agentic AI / 长上下文 / MoE',
     oneLiner: '把 HBM4、TMA 与 NVLink 6 组合成面向长上下文 Agent 的机架级存储与通信域。',
     overview: [
+      'Nebius 用两路 2:4 稀疏数据表示一组 FP4 激活值。每路在四个位置中保留两个值，允许两路选中同一位置。重叠时，第二路用更细的刻度补偿第一路的舍入误差，代价是部分其他位置可能被舍弃。',
+      '在 WikiText-2 上，Nemotron-3-Nano-30B-A3B 的困惑度由稠密四位就近舍入的 6.85 降至 5.57，原始 16 位模型为 5.33。困惑度越低，模型对这组文本的预测越准确。',
+      '在 Rubin 上，VR-SparseQuant 使用模拟 MiniMax 层形状的输入做矩阵乘法。计入激活准备后，速度为 BF16 的 1.7 至 3.1 倍。输入至少 16 行时，耗时比对应形状下最快的稠密四位内核高 7% 至 27%。测试未计权重准备与通信。',
       'HGX Rubin NVL8 使用 8 颗 Rubin SXM，可搭配 Vera 或 x86 主机。整机配备 2 TB HBM4，合计带宽为 130 TB/s，NVLink 交换带宽为 24 TB/s。八卡 NVFP4 稀疏推理和稠密训练峰值分别为 400 和 270 PFLOPS。',
       '英伟达另在 HGX 的通用 GPU 表中列出 22 TB/s 显存带宽和 3.6 TB/s NVLink 带宽。NVL72 专页则列出每颗 19.2 TB/s 和 3 TB/s。比较具体系统时使用各自的规格表。',
       '在 MLPerf Training v6.1 的 Qwen3.5 397B 强化学习测试中，英伟达把负责预填充的 8 张 Rubin 分成两组，每组 4 张。与单组 8 卡相比，上下文处理耗时缩短 35%。每个请求只用一张卡做预填充，分组后排队和跨卡通信都减少了。',
@@ -132,6 +135,20 @@ const legacyChips: ChipRecord[] = [
       'MLPerf Endpoints 的相关结果仍标 provisional，需按模型和系统配置比较',
     ],
     officialSources: [
+      {
+        title: 'Fifteen numbers are enough for 4-bit inference',
+        publisher: 'Nebius',
+        url: 'https://nebius.com/blog/posts/4-bit-quantization-llm-inference',
+        date: '2026-12-23',
+        note: '核对两路稀疏激活如何分配位置，以及 WikiText-2 上的困惑度与不同精度的矩阵乘法对照。',
+      },
+      {
+        title: 'VR-SparseQuant: Accurate FP4 Quantization with 2:4 Sparsity on Vera Rubin',
+        publisher: 'Nebius、MIT · arXiv',
+        url: 'https://arxiv.org/pdf/2611.25717',
+        date: '2026-11-19',
+        note: '表格与图 5 区分模型质量和合成矩阵乘法。时延包括激活处理，不含权重准备和通信。',
+      },
       {
         title: 'NVIDIA HGX Platform',
         publisher: 'NVIDIA',
@@ -201,7 +218,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'NVIDIA Vera Rubin：已知规格与系统边界', publisher: 'SiliconReport', url: 'https://www.siliconreport.com/nvidia-vera-rubin-everything-we-know-33727d4d', date: '2026-07', note: '从机架级容量与带宽理解 Rubin；非官方，需与 NVIDIA 规格交叉核验。' },
     ],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-24',
   },
   {
     id: 'nvidia-b200',
@@ -804,6 +821,8 @@ const legacyChips: ChipRecord[] = [
     workload: '大模型解码 / 全量训练',
     oneLiner: '每颗 950DT 可配 96 或 144 GB HBM。Atlas 650E、850E 和 950 超节点的公开配置均采用 96 GB 版本。',
     overview: [
+      '2026 年 12 月 24 日，vLLM Ascend 合入 HY4 Flash 逐层缓存复用功能。每层注意力计算前先等待对应的缓存页就绪，计算后把索引池和位置状态一起保存，供后续请求复用。',
+      '单机 8 颗 950DT，预填充和解码各用 4 颗。每个请求输入 133,120 个、输出 600 个 token，前缀命中率 96.01%，峰值并发 32。HBM 复用一个共享前缀时，稳态平均首个 token 延迟为 2,086.5 毫秒。MemCache 复用 320 个不同前缀时为 2,092.5 毫秒。两组前缀分布不同，SSD 只在预热时向 DRAM 填入数据，计时期间由 DRAM 响应缓存池读取。',
       '2026 年 12 月 23 日，vLLM Ascend 将 HY4-Flash 列入 950DT 支持清单，预填充与解码分离部署仍处于实验阶段。解码时，系统批量更新分页索引，每次检查 32 行位置，整块都是填充时就跳过读取，还将四路 INT8 Engram 查表合并执行。',
       '测试使用 8 颗 950DT，预填充和解码各用 4 颗。32 并发下，整套系统的稳态输出从每秒 3,147.49 个 token 增至 3,769.47 个，提升 19.76%。各配置只测一轮，重复输入同一段 133,141 token 的提示，每次生成 1,024 个 token，两端前缀命中率均超过 99.98%。GPQA Diamond 经复核答对数从 182 降到 179，AIME 2026 从 30 降到 29。',
       '另一次单芯片测试把 W4A4 MXFP4 路由专家的下投影权重 W2 从普通 ND 布局改排为分块 NZ 布局，再创建转置视图。使用 DeepSeek-V4-Pro 一层中 8 个专家的真实权重和合成激活，均分 272 行时，第二次分组矩阵乘法（GMM2）平均用时从 38.297 降到 31.054 微秒。均分 4,352 行时仅缩短 0.27%。计时不含通信和服务调度。',
@@ -833,6 +852,13 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 AI 裸片', 'Cube 与 Vector 直连', '分区式 L2 缓存', '灵衢 2.0'],
     watchItems: ['144 GB 版的具体整机配置', '单颗功耗', '不同上下文长度下的 KV 读取延迟'],
     officialSources: [
+      {
+        title: 'HY4 Flash 逐层复用 KV 缓存',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/28083',
+        date: '2026-12-24',
+        note: '主线合并记录 #28083。核对两组请求的前缀分布、稳态计时窗口和 DRAM 读取条件。',
+      },
       {
         title: '950DT 的 HY4-Flash 支持状态与 DFly 5 配置',
         publisher: 'vLLM Ascend',
@@ -924,7 +950,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-23',
+    lastVerified: '2026-12-24',
   },
   {
     id: 'df1000',
@@ -1273,11 +1299,12 @@ export const memoryTopics: MemoryTopic[] = [
     id: 'lpddr',
     name: 'LPDDR5X → LPDDR6',
     fullName: 'Low Power Double Data Rate DRAM',
-    maturity: 'LPDDR5X 量产 · LPDDR6 手机平台验证及车规送样',
+    maturity: 'LPDDR6 已在手机量产商用 · 车规 LPDDR6 已送样',
     accent: '#62c8ff',
     headline: '以能效和容量密度承接端侧 AI，也开始进入服务器',
     summary: 'LPDDR 原本服务移动设备，随着边缘模型和推理服务器追求每瓦容量，它正扩展到 AI PC、汽车与大容量服务器。LPDDR6 通过更多、更窄的子通道提高并发，并加强动态电压频率管理。',
     keyMetrics: [
+      { label: '小米 18 Fold', value: '长鑫 LPDDR6 · 16 GB · 每引脚 10.667 Gb/s' },
       { label: '三星手机平台验证', value: '16 GB · 最高 10.7 Gb/s / pin' },
       { label: '三星产品带宽', value: '最高 125 GB/s' },
       { label: '美光车规样品', value: '12.8 Gb/s / pin' },
@@ -1285,6 +1312,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: 'AI 角色', value: '端侧模型 / 大容量低功耗推理' },
     ],
     howItWorks: [
+      '长鑫 LPDDR6 采用双子通道，常规模式下有 24 位数据接口。各引脚可以单独调整预加重和均衡参数，双轨动态电压频率调节允许分别控制供电。单颗粒容量为 16 Gb，成品封装为 16 GB。',
+      '2026 年 9 月 20 日，长鑫另行宣布第五代 DRAM 平台 G5 量产，两款单颗 24 Gb 的 LPDDR5X 已规模量产。11.95 nm 指存储阵列有源区半间距。公告没有说明此前的 LPDDR6 使用该平台。',
       '服务器上的 LPDDR5X 要让四路时钟在正确的时间采样。三星在 SOCAMM2 上采用四相自校准，自动修正时钟之间的偏差，令相位偏差的波动最多减少 33.7%。交流耦合电路放宽了读写时序和电压的容差，单个 24 GB LPDDR5X 封装可稳定运行在 10.7 Gb/s。',
       '三星用低摆幅信号把数据总线工作电压从 1.05 V 降至 0.7 V。团队还根据温度调整刷新策略，使测试系统的总功耗降低 6%。三星给出的两项百分比均以上一代 1a 产品在室温、1.05 V 代表性电压下的表现为参照。',
       'SNIA 与 JEDEC 在 2026 年 12 月扩展合作，JEDEC 的 JC-42.6 分委会下设工作组制定 LPDDR-PMEM 标准。目标是让 MRAM 等非易失存储器通过低功耗 DDR 接口按字节读写，断电后保留数据。普通 LPDDR5X 和 LPDDR6 仍是易失性 DRAM。',
@@ -1293,6 +1322,7 @@ export const memoryTopics: MemoryTopic[] = [
       '美光在车载系统示例中固定使用 15 个封装，扣除元数据和链路保护开销后，12.8 Gb/s 的 LPDDR6 可用带宽约为 2.05 TB/s，9.6 Gb/s 的 LPDDR5X 约为 1.15 TB/s。这两项都是系统值。',
     ],
     aiRole: [
+      '2026 年 9 月 7 日，长鑫宣布 LPDDR6 已量产商用，首发用于小米 18 Fold。产品支持每引脚最高 12.8 Gb/s，搭配这款手机的 SoC 时为 10.667 Gb/s。美光在 12 月披露的车规 LPDDR6 则处于客户送样阶段。',
       '理想汽车在 M100 架构论文中给出一个车端实例。8 个 LPDDR5X 子系统合计 64 GB、峰值 273 GB/s。如果多个张量处理块需要同一批权重，DMA 引擎可以读一次后经片上环形总线广播，减少重复访问外部内存。',
       '三星的服务器用 LPDDR5X SOCAMM2 采用可拆卸的卧式模组，单条带宽最高 153.6 GB/s。服务器可以直接更换内存条或升级容量，无需更换主板。',
       '地平线星空 6P 通过 256 位接口连接最高 128 GB LPDDR5X，峰值带宽为 273 GB/s。座舱与辅助驾驶共用内存，算力可以动态分配。地平线公布的 30% DDR 用量降幅属于舱驾一体方案，未披露对照配置。',
@@ -1304,6 +1334,20 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      {
+        title: '长鑫 LPDDR6 率先实现旗舰手机端首发量产',
+        publisher: '长鑫存储',
+        url: 'https://www.cxmt.com/news/info_96.html',
+        date: '2026-09-07',
+        note: '区分单颗粒 16 Gb、单封装 16 GB、产品最高速率和小米 18 Fold 的实际搭配速率。',
+      },
+      {
+        title: '长鑫存储第五代技术平台正式量产，实现微缩工艺新突破',
+        publisher: '长鑫存储',
+        url: 'https://www.cxmt.com/news/info_97.html',
+        date: '2026-09-20',
+        note: '核对 G5 的阵列有源区半间距与两款 24 Gb LPDDR5X 产品的量产状态。',
+      },
       {
         title: 'M100: An Orchestrated Dataflow Architecture Powering General AI Computing',
         publisher: '理想汽车 · ISCA 2026 Industry Track',
@@ -1376,7 +1420,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-23',
+    lastVerified: '2026-12-24',
   },
   {
     id: 'ddr',
@@ -1511,20 +1555,54 @@ export const memoryTopics: MemoryTopic[] = [
     id: 'hbf',
     name: 'HBF',
     fullName: 'High Bandwidth Flash',
-    maturity: '2026 首版开放规格 · 工程导入期',
+    maturity: 'OCP v0.7 开放规格 · 系统研究与仿真',
     accent: '#ffc45e',
-    headline: '把 NAND 做成封装内高带宽容量层，瞄准权重与 KV 的冷/温数据',
-    summary: 'HBF 试图在 HBM 与 SSD 之间建立新层级：使用堆叠 NAND、宽 package-local 接口和面向只读/低写入 AI 数据的控制方式，以 TB 级容量和接近 HBM 的顺序读取带宽降低每 bit 成本。',
+    headline: '让堆叠闪存分担权重和长对话缓存',
+    summary: '高带宽闪存（HBF）把多层 NAND 叠在控制芯片上，通过宽接口连接加速器。它能在有限的封装面积内存下更多模型参数和 KV 数据。要用好这些容量，控制器需要把零散的读取请求合并起来，让多个存储平面同时工作。',
     keyMetrics: [
-      { label: '首版容量目标', value: '最高 512 GB / package' },
-      { label: '带宽目标', value: '最高约 3 TB/s' },
-      { label: '堆叠', value: '8-Hi / 16-Hi NAND' },
-      { label: '定位', value: 'HBM 与 NVMe SSD 之间' },
+      { label: 'OCP v0.7 容量示例', value: '16 层 · 每堆 512 GiB · 每页 4 KiB' },
+      { label: '用户带宽分档', value: '0.384 / 1.536 / 3.072 TB/s' },
+      { label: '最高档接口', value: '16 个 64 位 UCIe 通道 · 32 GT/s' },
+      { label: '典型数据', value: '模型权重 / 已分组的历史 KV' },
     ],
-    howItWorks: ['用 3D NAND 获得远高于 DRAM 的密度。', '通过宽并行接口和封装内连接减少传统 SSD 协议开销。', '围绕模型权重等读多写少数据简化 FTL 与耐久需求。'],
-    aiRole: ['9 月 17 日 SK hynix 展示 HBF 结构模型；同期 SALT-KV 演示按上下文复用价值在 HBM、DRAM 和 SSD 间分层 KV Cache，不能理解为 HBF 已量产部署。', '存放不常更新的模型权重。', '作为超大 KV Cache 的温数据层。', '配合 HBM 做容量扩展，减少频繁经过 PCIe/NVMe。'],
-    tradeoffs: ['NAND 写入延迟和耐久性远逊于 DRAM。', '控制器、刷新、地址转换与软件分层仍未成熟。', '公开规格刚起步，2026–2027 以样片与生态验证为主。'],
+    howItWorks: [
+      'OCP 于 2026 年 8 月公开架构规格 v0.7。最高档示例的接口原始带宽合计 4,096 GB/s，按 AXI 链路协议效率 75% 计算，单堆有效带宽为 3,072 GB/s。规格表的 16 层容量示例用 512 GiB，SK 海力士新闻稿则写作 512 GB。以上均为规格说明。',
+      '权重很少改写，KV 却会随会话增长。规格第 13.3.3 节建议将两者分配到不同通道，既可以均分通道、借重写权重的机会均衡磨损，也可以按模型大小划分，减少空置容量。',
+      '香港科技大学和北京大学提出的 HBFound 记录上一次读取的字线和存储块，按同组最慢一页计算并行读取耗时。基底控制器向前查看 16 页请求，把可同时读取的页面编入同一条命令。',
+    ],
+    aiRole: [
+      '在 HSim 中回放一批 SGLang 请求，HBFound 把多平面并读的填充率从先到先服务的 25% 提高到 82%，有效带宽从 252.8 升至 688.2 GB/s。保留另一组 vLLM 请求的原始到达时序后，各策略带宽差距小于 0.05%。',
+      '高丽大学另行模拟每张 GPU 配一堆 36 GiB HBM 和七堆各 512 GiB 的 HBF。近期和等待聚类的 KV 先放在 HBM，分组后再交错写入闪存。每步从闪存中读取相关性最高的 1.8% 的簇，其余用簇中心、大小和值的总和估算贡献。',
+      '在 16 张 GPU 的长上下文解码仿真中，每个输出 token 限时 100 毫秒。对闪存单页读取耗时 1 微秒和 4 微秒两种情况取平均，Llama 3.1 405B 与 Llama 4 Maverick 的单卡吞吐量分别为同配置稠密注意力的 3.33 倍和 2.61 倍。',
+      'SK 海力士在 2026 年 9 月展示了 HBF 结构模型。同期 SALT-KV 演示按复用价值在 HBM、DRAM 和 SSD 之间分层保存 KV，未在该演示中验证 HBF 量产部署。',
+    ],
+    tradeoffs: [
+      '每组读取都要等最慢的一页完成。请求过于分散或到达间隔较长时，调度器很难凑齐足够的并行请求。',
+      '近期 KV 如果反复写入闪存，后续聚类还要再次读取和改写。高丽大学的方案保留最近 256 个 token，每积累 64 个待处理的 token 就进行聚类。Llama 3.1 405B 为此预留的 HBM 空间从每个请求 535.5 MiB 减至 161.4 MiB。',
+      '高丽大学的模拟未计入垃圾回收和磨损均衡，短上下文下额外的聚类和估算开销可能抵消节省的读取时间。',
+    ],
     officialSources: [
+      {
+        title: 'OCP HBF Architecture Specification v0.7',
+        publisher: 'Open Compute Project',
+        url: 'https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/',
+        date: '2026-08-03',
+        note: '第 16 页表 2 至表 4 给出接口带宽计算、16 层容量示例和三档速率。第 13.3.3 节说明按通道分开存储权重与 KV。',
+      },
+      {
+        title: 'HBFound: Rebuilding the Foundations of HBF for Next-Generation AI Infrastructure',
+        publisher: '香港科技大学、北京大学 · arXiv',
+        url: 'https://arxiv.org/pdf/2612.39128',
+        date: '2026-12-23',
+        note: '第 6 页以先到先服务为基线，分别核对 SGLang 批次回放与保留 vLLM 到达时序的模拟结果。',
+      },
+      {
+        title: 'Pushing the Capacity-Throughput Frontier of High-bandwidth Flash via Sparse Attention in LLM',
+        publisher: '高丽大学 · IEEE CAL / arXiv',
+        url: 'https://arxiv.org/pdf/2612.38637',
+        date: '2026-12-23',
+        note: '作者稿表 II、图 4 对比相同 HBM 与 HBF 配比下的稀疏和稠密注意力。16 张 GPU 的两档闪存读取延迟分别计算后取平均。',
+      },
       { title: 'HBF, PIM/AiMX and SALT-KV at AI Infra Summit 2026', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/ai-infra-summit-2026/', date: '2026-09-17', note: 'HBF 结构模型和 PIM/AiMX 演示；SALT-KV 在 HBM、DRAM、SSD 分层，并非 HBF 量产声明。' },
       { title: 'First HBF standard specifications at FMS 2026', publisher: 'SK hynix', url: 'https://news.skhynix.com/en/hbf-at-fms-2026/', date: '2026-08-04', note: '补录官方首版规格：最高 512 GB、0.4–3.0 TB/s 分档、8/16-high NAND 与 UCIe。' },
       { title: 'SK hynix and Sandisk Begin Global Standardization of HBF', publisher: 'SK hynix Newsroom', url: 'https://news.skhynix.com/en/sk-hynix-and-sandisk-begin-global-standardization-ofnext-generation-memory-hbf/', date: '2026-02-26', note: 'HBF 定位、标准化与 AI 推理目标。' },
@@ -1534,7 +1612,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'New HBF spec: up to 512GB and 3 TB/s', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/ssds/sandisk-and-sk-hynix-unveil-hbf-spec-up-to-16-hi-nand-stacks-3-tb-s-bandwidth-ucie', date: '2026-08-04', note: '首版规格与 UCIe 路线新闻解读。' },
       { title: 'Full-Stack Characterization of HBF for KV-Centric LLM Serving', publisher: 'arXiv preprint', url: 'https://arxiv.org/abs/2608.11668', date: '2026-08', note: '分析 HBF 在 KV-centric serving 中的潜力与限制。' },
     ],
-    lastVerified: '2026-09-29',
+    lastVerified: '2026-12-24',
   },
   {
     id: 'ufs',
@@ -1604,6 +1682,7 @@ export const memoryTopics: MemoryTopic[] = [
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      '复用前缀时，混合注意力模型还要恢复线性注意力层的递归状态。英特尔在 D270 上为 Qwen4 的这部分状态设置检查点。推测解码验证期间先为每个候选保留状态，验证完成后只提交已接受的部分。',
       '同一行 KV 可能被多个查询同时选中。openPangu 的 Grouped SFA 把相邻的四个查询放在一组，合并各自选出的索引，组内每行 KV 只读一次。一个四位掩码记录哪些查询需要这一行，避免把它算进其他查询。',
       '高丽大学的 PERRY 将主机上的 KV 分几次大块搬到 GPU 的连续缓冲区，再由 GPU 计算单元将数据分发到目标页。少量推理输入由单独的内核复制，避免在同一条 DMA 队列里等待大批 KV。',
       'vLLM Ascend 的 Qwen3.8-27B 部署指南在 12 月 19 日补充了 A2 和 A3 的 INT8 KV 配置。950PR、950DT 的长序列示例则用 MXFP8 存放全注意力层的 KV。混合注意力模型还要为循环状态留出空间。vLLM Ascend 在启动时根据每颗 NPU 上的状态大小和每个 token 的 KV 大小调整缓存块，让一个注意力缓存页能容纳对应的状态页。',
@@ -1617,6 +1696,7 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      '昇腾 950DT 的 HY4 Flash 测试把历史前缀按层调入。8 颗 NPU 上，HBM 中复用同一个前缀和 MemCache 中复用 320 个不同前缀时，稳态总输出分别为每秒 1,702.74 和 1,699.81 个 token。两组命中率均为 96.01%，后者在计时期间从 DRAM 读数据。该测试没有测量从 SSD 冷读的延迟。',
       '同一段历史无需在每层保存同样久。Inkling 2 Small 有 8 层全局注意力和 40 层滑动窗口注意力，后者各保留最近 1,024 个 token。按 26.2 万 token 的上下文计算，逐层相加约需 214 万个 KV 位置。若 48 层都保留完整历史，约需 1,258 万个。六分之一指缓存位置数的比例，模型权重等其他开销仍在。',
       '在昇腾 950DT 的 DeepInfer 双机示例中，一台机器负责预填充，一台负责解码。AscendStoreConnector 让预填充端从 HBM、主机 DRAM 和 SSD 组成的缓存池中复用历史前缀，MooncakeConnectorV2 把本轮 KV 送到解码端。新建缓存池时，每台机器约留 160 GiB 主存用于缓存，另留 40 GiB 处理磁盘读写。这些数值是主机内存预算。',
       '摩尔线程和宇万智能在 16 卡上运行 Ergo 1.1T，把前缀连续放在 NVMe 上，通过 O_DIRECT 绕过系统页缓存。32K token 前缀的首个 token 等待时间由 8,471 毫秒降至 316 毫秒。绕过页缓存并不意味着 GPU 直接发起了磁盘读取。',
@@ -1648,6 +1728,20 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'HY4 Flash 逐层复用 KV 缓存',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/28083',
+        date: '2026-12-24',
+        note: '主线合并记录 #28083。核对两组请求的前缀分布、稳态计时窗口和 DRAM 读取条件。',
+      },
+      {
+        title: 'Intel GPU D270: Software Ready for Evolving AI Models',
+        publisher: 'Intel',
+        url: 'https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html',
+        date: '2026-12-23',
+        note: '核对 Qwen4 的混合缓存、MTP、AIPerf 输入输出长度、单卡预量产配置以及总吞吐和每个输出 token 的平均耗时。',
+      },
       {
         title: 'Inkling 2 Small: Unique Attention, Optimized on Cerebras',
         publisher: 'Cerebras',
@@ -1804,7 +1898,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-23',
+    lastVerified: '2026-12-24',
   },
   {
     id: 'pim',

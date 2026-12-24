@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-23",
-  "scope": "新增 AMD Instinct MI325X、NVIDIA GB200 NVL72 和摩尔线程 MTT E300 档案，补全理想马赫 M100 的存储层次和车型配置。补充昇腾 950DT、MI355X 和 Cerebras 的推理优化，以及可变粒度 HBM、垂直通道和存内计算三项研究。",
+  "verifiedAt": "2026-12-24",
+  "scope": "新增 Adelia 推理原型和 DEEPX DX-M2 档案。补充 HBF 接口规格、两项闪存仿真和长鑫量产进展，更新 D270、Corsair、SN50、H200、Rubin 与昇腾的推理结果和软件支持状态。",
   "failedSources": [
     "Tenstorrent",
+    "Marvell Custom Silicon",
     "Li Auto Investor Relations",
-    "Xiaomi Investor Relations",
     "Micron Newsroom",
     "AMD Instinct"
   ],
@@ -13,8 +13,134 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "12 月 23 日部分自动扫描入口未返回可用链接，另行查阅厂商文档、公告和论文。VG-HBM、VC-HBM 和 LLM-PTP 的结果来自仿真。HY4-Flash 和 MiniMax-M3.1 测试均复用了大量前缀，吞吐量受命中率影响。",
+  "limitations": "部分自动扫描入口未返回可用链接，已另行查阅一手资料。DX-M2 规格仍可能调整，Adelia 的外存带宽由片上电路模拟。两项 HBF 研究均为仿真。不同平台的模型、并发量、缓存命中率和计时方式各异。",
   "items": [
+    {
+      "title": "vLLM Ascend 撤回昇腾 960 的基础构建配置",
+      "summary": "主线撤回 12 月 22 日合入的 960DT、960PR 构建、算子注册与硬件识别改动。华为公布的两款芯片推出计划分别为 2027 年第一季度和第三季度，本次软件回退未涉及硬件时间表。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28224",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "软件回退",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "昇腾 950DT 支持逐层复用 HY4 Flash 的 KV 缓存",
+      "summary": "8 颗 950DT 在 MemCache 中复用 320 个不同前缀，命中率 96.01%，稳态平均首个 token 延迟约 2.09 秒。SSD 在预热时填入数据，计时读取全部来自 DRAM。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28083",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "缓存复用",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "13 张 Corsair 运行 GPT-OSS-20B，每个 token 只需两次跨节点传输",
+      "summary": "PP2-AFD 在每台机器内完成注意力与专家通信。批量 1 时，单用户报告值为每秒 1,304 个 token。同样 13 张卡按 13 级流水线运行时为 1,031 个。前者的输出头耗时采用后者实测值。",
+      "url": "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "英特尔在单张预量产 D270 上运行 Qwen4",
+      "summary": "MXFP4 缓存可在相同空间内保存约 3 倍于 BF16 的 token。输入 8,192 个、输出 1,024 个 token 并开启多 token 预测时，单卡高吞吐配置的并发总输出超过每秒 2,000 个 token。",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "sourceId": "intel-ai",
+      "publisher": "Intel",
+      "kind": "工程测试",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "KAIST 与 HyperAccel 公开 Adelia 的 JSSC 论文作者稿",
+      "summary": "4 nm 原型用脉动参数通路将权重送往四个矩阵引擎，FP16 峰值 8.19 TFLOPS。性能测试由片上电路模拟 1.64 TB/s 外存，另用 FPGA 验证真实权重。论文已刊于 2026 年 4 月。",
+      "url": "https://arxiv.org/abs/2612.38093",
+      "sourceId": "hyperaccel",
+      "publisher": "Sukbin Lim 等 · IEEE JSSC / arXiv",
+      "kind": "芯片论文",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "HBFound 将可同时读取的闪存页编入同一条命令",
+      "summary": "回放 SGLang 批次时，向前查看 16 页请求使有效带宽从 252.8 升到 688.2 GB/s。保留 vLLM 请求的原始到达时序时，各策略的带宽差距小于 0.05%。",
+      "url": "https://arxiv.org/pdf/2612.39128",
+      "sourceId": "hkust-pku",
+      "publisher": "香港科技大学、北京大学 · arXiv",
+      "kind": "存储仿真",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "高丽大学用 HBM 暂存近期 KV，让 HBF 保存已分组的历史",
+      "summary": "在 16 张 GPU 的长上下文仿真中，每步读取最相关的 1.8% 的簇。Llama 3.1 405B 和 Llama 4 Maverick 的单卡吞吐分别为相同存储配置下稠密注意力的 3.33 倍和 2.61 倍。",
+      "url": "https://arxiv.org/pdf/2612.38637",
+      "sourceId": "korea-university",
+      "publisher": "高丽大学 · IEEE CAL / arXiv",
+      "kind": "解码仿真",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "蚂蚁国际在八卡 H200 上优化 DeepSeek-V4.1-Flash",
+      "summary": "四卡预填充、四卡解码。多条查询共用解包后的键，结合 CUDA 图重放与专家算子优化，目标前缀命中率 93%、32 并发时，平均端到端延迟缩短 23.35%。",
+      "url": "https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d",
+      "sourceId": "lmsys",
+      "publisher": "蚂蚁国际 · LMSYS",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "Nebius 在 Rubin 上用两路稀疏激活补偿四位舍入误差",
+      "summary": "VR-SparseQuant 在合成矩阵乘法测试中的速度为 BF16 的 1.7 至 3.1 倍。输入至少 16 行时，比对应形状最快的稠密四位内核多耗时 7% 至 27%。",
+      "url": "https://nebius.com/blog/posts/4-bit-quantization-llm-inference",
+      "sourceId": "nebius",
+      "publisher": "Nebius",
+      "kind": "低精度计算",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "SambaRack SN50 开始支持 Kimi K3.1 Pro",
+      "summary": "在 AgentX 测试中，192 颗 B200 负责预填充，8 架共 128 颗 SN50 负责解码。520 个并发会话下，P90 单用户速率为每秒 218 个 token。",
+      "url": "https://sambanova.ai/blog/the-best-air-cooled-chip-for-ai-inference",
+      "sourceId": "sambanova-rdu",
+      "publisher": "SambaNova",
+      "kind": "系统实测",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "DEEPX 披露 DX-M2 送样与供货计划",
+      "summary": "三星 2 nm 端侧处理器已交付原型设计，计划 2027 年 3 月取得首批芯片，第二季度送样，第四季度开始量产供货。主型号最高 96 GB LPDDR5X、153.6 GB/s，均为设计值。",
+      "url": "https://newsroom.deepx.ai/news/deepx-ces-2027-physical-ai-showcase",
+      "sourceId": "deepx",
+      "publisher": "DEEPX",
+      "kind": "流片进展",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "长鑫 G5 平台和两款 24 Gb LPDDR5X 实现量产",
+      "summary": "长鑫将阵列有源区半间距缩小至 11.95 nm。两款 LPDDR5X 分别采用 496 球和 245 球封装，单颗容量均为 24 Gb。",
+      "url": "https://www.cxmt.com/news/info_97.html",
+      "sourceId": "cxmt",
+      "publisher": "长鑫存储",
+      "kind": "量产进展",
+      "publishedAt": "2026-09-20"
+    },
+    {
+      "title": "长鑫 LPDDR6 在小米 18 Fold 上量产商用",
+      "summary": "单颗粒 16 Gb、单封装 16 GB，产品上限为每引脚 12.8 Gb/s，搭配手机 SoC 时运行在每引脚 10.667 Gb/s。车规 LPDDR6 的客户送样另列。",
+      "url": "https://www.cxmt.com/news/info_96.html",
+      "sourceId": "cxmt",
+      "publisher": "长鑫存储",
+      "kind": "量产进展",
+      "publishedAt": "2026-09-07"
+    },
+    {
+      "title": "OCP HBF v0.7 列出三档用户带宽和通道分区方案",
+      "summary": "16 层容量示例为每堆 512 GiB。最高档 16 个通道的原始带宽合计 4,096 GB/s，按 75% 的接口效率计算，用户带宽为 3,072 GB/s。规格还给出按通道分别存储权重和 KV 的方法。",
+      "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/",
+      "sourceId": "open-compute-project",
+      "publisher": "Open Compute Project",
+      "kind": "架构规格",
+      "publishedAt": "2026-08-03"
+    },
     {
       "title": "昇腾 950DT 支持 HY4-Flash，批量更新索引并跳过空块",
       "summary": "8 颗 950DT 中，4 颗负责预填充，4 颗负责解码。32 并发、前缀命中率超过 99.98% 时，组合优化使稳态总输出提高 19.76%。每组只测一轮，两项准确率评测得分略降，分离部署仍处于实验阶段。",
@@ -1347,8 +1473,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-23",
-    "accepted": 0,
+    "reviewedAt": "2026-12-24",
+    "accepted": 2,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0

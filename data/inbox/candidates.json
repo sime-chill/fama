@@ -6,27 +6,29 @@
       "id": "640a6c7f5dd2",
       "sourceId": "dmatrix-newsroom",
       "publisher": "d-Matrix Newsroom",
-      "title": "Read More &gt;",
+      "title": "GPT-OSS-20B on Corsair: Delivering ultra-low latency experiences with homogeneous infrastructure",
       "url": "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
       "discoveredAt": "2026-12-24T07:29:52.477Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Corsair"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 12 月 23 日原文及表注。PP2-AFD 把跨节点传输从每个 token 48 次降到 2 次。1,304 token/s 是两节点 13 卡、批量 1 的单用户报告值，输出头用时沿用 PP13。",
+      "reviewedAt": "2026-12-24"
     },
     {
       "id": "acd902f271f8",
       "sourceId": "intel-ai",
       "publisher": "Intel AI Newsroom",
-      "title": "Artificial Intelligence (AI) Intel GPU D270: Software for Evolving AI Models December 23, 2026",
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
       "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
       "discoveredAt": "2026-12-24T07:29:52.477Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "GPU"
       ],
-      "reviewNote": ""
+      "reviewNote": "核对 12 月 23 日工程测试和配置脚注。四卡机只使用一张 160 GiB 预量产卡。超过 2,000 token/s 为并发总输出，约 3 倍为相对 BF16 的 KV 容量。",
+      "reviewedAt": "2026-12-24"
     },
     {
       "id": "2f6d31406c2a",
