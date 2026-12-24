@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:21:03.707Z",
+  "generatedAt": "2026-12-24T07:29:52.477Z",
   "items": [
+    {
+      "id": "640a6c7f5dd2",
+      "sourceId": "dmatrix-newsroom",
+      "publisher": "d-Matrix Newsroom",
+      "title": "Read More &gt;",
+      "url": "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
+      "discoveredAt": "2026-12-24T07:29:52.477Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Corsair"
+      ],
+      "reviewNote": ""
+    },
+    {
+      "id": "acd902f271f8",
+      "sourceId": "intel-ai",
+      "publisher": "Intel AI Newsroom",
+      "title": "Artificial Intelligence (AI) Intel GPU D270: Software for Evolving AI Models December 23, 2026",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "discoveredAt": "2026-12-24T07:29:52.477Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "GPU"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "2f6d31406c2a",
       "sourceId": "ibm-research-ai-hardware",

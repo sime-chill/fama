@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-23T07:21:03.707Z",
+  "lastScanAt": "2026-12-24T07:29:52.477Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -273,8 +273,8 @@
       ]
     },
     "intel-ai": {
-      "fingerprint": "716fce022a607989207f6a906542c5ee1988dd21f64ddfc8a5cfe28812c6916b",
-      "updatedAt": "2026-12-23T07:21:03.707Z",
+      "fingerprint": "a8e1d193b29885d82fc14340df76e1e1f19a30ca465f701b0505bfeec534af41",
+      "updatedAt": "2026-12-24T07:29:52.477Z",
       "seenUrls": [
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon.html",
         "https://www.intel.com/content/www/us/en/products/details/processors/xeon/max-series.html",
@@ -283,6 +283,7 @@
         "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
         "https://www.intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpu/flex-series.html",
         "https://www.intel.com/content/www/us/en/foundry/accelerator.html",
+        "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/xeon-hpl-mxp-performance-amx.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/data-center/why-intel-gpu-d270-belongs-in-the-hpc-conversation.html",
         "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-edge-ai-turns-football-crowd-data-into-revenue.html",
@@ -390,19 +391,19 @@
       ]
     },
     "dmatrix-newsroom": {
-      "fingerprint": "d3ff5ed6e1426d5c7f26ae26b2a2c926d8eec673eb5ea967f3a2f959869119be",
-      "updatedAt": "2026-12-15T20:24:08.514Z",
+      "fingerprint": "ebf0cb82df50777dc605d36842c0e79c0a8e4fe543edf4b369055c5d55a74f84",
+      "updatedAt": "2026-12-24T07:29:52.477Z",
       "seenUrls": [
         "https://www.d-matrix.ai/product/",
         "https://www.d-matrix.ai/corsair-at-rack-scale/",
         "https://www.d-matrix.ai/scaling-ai-inference-with-3dimc/",
         "https://www.d-matrix.ai/solutions/inference-optimization/",
         "https://www.d-matrix.ai/announcements/squadron-compute-clusters/",
-        "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
         "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
-        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
-        "https://www.d-matrix.ai/corsair-speculative-decoding/",
-        "https://www.d-matrix.ai/demo-cloud-low-latency-inference/"
+        "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
+        "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
+        "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
+        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/"
       ]
     },
     "micron-hbm": {
