@@ -240,6 +240,8 @@ const legacyChips: ChipRecord[] = [
     workload: '大模型训练 / 推理 / HPC',
     oneLiner: '一颗 B200 内部的两片计算裸片以 10 TB/s 互联，跨 GPU 的 NVLink 双向带宽为每颗 1.8 TB/s。本地显存的峰值带宽为 8 TB/s。',
     overview: [
+      'Red Hat 在 vLLM 中为 Amazon Ergo 试验了稀疏算子。每个专家把送到它的 token 合起来检查，只有至少一个 token 用到某行下投影权重时，才从显存读取这一行。送给同一专家的 token 越多，能跳过的行往往越少。',
+      'AgentX 测试用两台各配 8 颗 B200 的服务器分别处理输入和生成输出。4 至 32 个编程会话并发时，总吞吐量相近，单用户解码速度提高 7% 至 10%。16 个会话时，每位用户从每秒 295 个 token 提高到 325 个。实验路径默认关闭，开启后每步超过 64 个 token（含草稿）便默认切回稠密计算。',
       'B200 是 Blackwell 数据中心 GPU 的主力形态。它把两个接近光刻掩模极限的计算裸片封装为单一逻辑 GPU，并以 HBM3e 支撑低精度 Tensor Core。',
       'HGX B200 的八颗 GPU 合计配备 1.44 TB HBM3e，显存总带宽最高 64 TB/s。八卡 FP4 稠密峰值为 72 PFLOPS，使用稀疏计算时为 144 PFLOPS。',
       'MIG 可以调整每个推理实例的缓存和显存份额。1g.23gb 与 1g.45gb 都分到七分之一的流式多处理器（SM），但显存和二级缓存的份额分别为八分之一和四分之一。后者可以多放权重或上下文。',
@@ -256,6 +258,13 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双计算裸片', '第五代 Tensor Core', 'HBM3e', 'NVLink 5 + NVSwitch'],
     watchItems: ['板卡与系统功耗口径不同', '稀疏/稠密计算口径', '实际 HBM 带宽利用率'],
     officialSources: [
+      {
+        title: 'Exploiting Activation Sparsity in Amazon Ergo',
+        publisher: 'Red Hat · vLLM',
+        url: 'https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity',
+        date: '2026-12-22',
+        note: '图 5 区分两台八卡 B200 的 AgentX 结果和其他平台的随机请求测试。稀疏路径为实验实现，默认关闭。',
+      },
       {
         title: 'NVIDIA HGX Platform',
         publisher: 'NVIDIA',
@@ -291,7 +300,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Nvidia’s B200: Keeping the CUDA Juggernaut Rolling', publisher: 'Chips and Cheese', url: 'https://chipsandcheese.com/p/nvidias-b200-keeping-the-cuda-juggernaut', date: '2025', note: '含实测缓存、局部存储与 HBM 行为分析。' },
     ],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-25',
   },
   {
     id: 'amd-mi355x',
@@ -313,6 +322,8 @@ const legacyChips: ChipRecord[] = [
     workload: '生成式 AI / HPC',
     oneLiner: '以 288 GB HBM3e、256 MB Infinity Cache 与 3D Chiplet 争取更大的单卡模型驻留空间。',
     overview: [
+      'AMD 的 ReWiND 让草稿模型只读取最近 4,096 个 token，并把旋转位置编码的索引移回训练范围，保持窗口内相对距离不变。Kimi-K3 仍用完整上下文验证候选，主模型用 FP8 保存 KV，草稿缓存保留原精度。',
+      '一台八卡 MI355X 服务器运行集成 ReWiND 补丁的 vLLM 0.34.0。在 PG19 的 400 万 token 上下文中，Kimi-K3 单独解码为每秒 32 个 token。加入读取完整前缀的 Inferact DSpark 后，速度降至基准的 0.40 倍，启用 ReWiND 后达到 2.60 倍。测试为单请求贪心解码，每种长度取 5 个样本。',
       'AMD 在一台八卡 MI355X 服务器上用 SGLang 运行 MiniMax-M3.1。四张卡负责预填充，从四路张量并行改为四级流水线后，每张卡计算完整的一组层，省去每层结束时的跨卡归约。团队还针对新的矩阵形状优化了专家计算和读取 NVFP4 KV 缓存的稀疏注意力算子。另四张卡负责解码。',
       '50 个请求并发时，平均首个 token 延迟从 6.44 秒降至 2.90 秒，每张预填充卡的输入吞吐量从 146,326 增至 322,060 token/s。每个请求的 75,000 个输入 token 中，67,500 个是组内共享前缀。约 90% 的输入命中缓存，仍计入吞吐。预填充和解码分别测速。',
       'AMD 在三套系统上各选一颗 GPU，用 Triton Inference Server 26.10 的 PyTorch 后端运行 ViT-B/16。128 路并发时，MI355X、B200 和 GB300 每秒分别完成 2,525.3、1,198.8 和 1,292.4 次推理。',
@@ -335,6 +346,13 @@ const legacyChips: ChipRecord[] = [
     architecture: ['8 XCD + 4 IOD', '3D Chiplet', '256 MB Infinity Cache', '开放 ROCm 软件栈'],
     watchItems: ['1,400 W 液冷部署门槛', '跨 XCD 访问代价', 'ROCm kernel 成熟度'],
     officialSources: [
+      {
+        title: 'ReWiND：短上下文草稿模型处理 400 万 token',
+        publisher: 'AMD ROCm',
+        url: 'https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html',
+        date: '2026-12-11',
+        note: '表 1 以 Kimi-K3 单独解码为基准。单节点八卡 MI355X，TP8，PG19 各长度 5 个样本，批量 1，贪心解码。',
+      },
       {
         title: 'Optimizing MiniMax-M3.1 Serving on AMD Instinct MI355X GPUs with Pipeline Parallelism in SGLang',
         publisher: 'AMD ROCm',
@@ -363,7 +381,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'AMD’s CDNA 4 Architecture Announcement', publisher: 'Chips and Cheese', url: 'https://chipsandcheese.com/p/amds-cdna-4-architecture-announcement', date: '2025-06-17', note: '从缓存、Chiplet 与统一访存角度拆解 CDNA 4。' },
     ],
-    lastVerified: '2026-12-23',
+    lastVerified: '2026-12-25',
   },
   {
     id: 'amd-mi300x',
@@ -821,6 +839,8 @@ const legacyChips: ChipRecord[] = [
     workload: '大模型解码 / 全量训练',
     oneLiner: '每颗 950DT 可配 96 或 144 GB HBM。Atlas 650E、850E 和 950 超节点的公开配置均采用 96 GB 版本。',
     overview: [
+      'vLLM Ascend 为 HiSparse 增加了从主机内存预取 KV 的路径。在符合条件的纯数据并行解码中，每四层组成一组，首层确定缺失的 KV 行。后面三层通过 URMA 提前搬运各自需要的数据，让传输与前面各层的计算重叠。',
+      '一台八颗 950DT 的服务器运行 GLM-5.2-w4a4c8-mxfp4，使用 FP8 KV，每个进程有 64 GiB 主机缓存。输入 128K、输出 256 个 token，关闭多 token 预测。全局批量为 32 时，四组负载的稳态解码吞吐量较改动前提高 1.54% 至 3.03%。批量增至 64 时，LongBenchV2 反而下降 4.46%。',
       '2026 年 12 月 24 日，vLLM Ascend 合入 HY4 Flash 逐层缓存复用功能。每层注意力计算前先等待对应的缓存页就绪，计算后把索引池和位置状态一起保存，供后续请求复用。',
       '单机 8 颗 950DT，预填充和解码各用 4 颗。每个请求输入 133,120 个、输出 600 个 token，前缀命中率 96.01%，峰值并发 32。HBM 复用一个共享前缀时，稳态平均首个 token 延迟为 2,086.5 毫秒。MemCache 复用 320 个不同前缀时为 2,092.5 毫秒。两组前缀分布不同，SSD 只在预热时向 DRAM 填入数据，计时期间由 DRAM 响应缓存池读取。',
       '2026 年 12 月 23 日，vLLM Ascend 将 HY4-Flash 列入 950DT 支持清单，预填充与解码分离部署仍处于实验阶段。解码时，系统批量更新分页索引，每次检查 32 行位置，整块都是填充时就跳过读取，还将四路 INT8 Engram 查表合并执行。',
@@ -852,6 +872,13 @@ const legacyChips: ChipRecord[] = [
     architecture: ['双 AI 裸片', 'Cube 与 Vector 直连', '分区式 L2 缓存', '灵衢 2.0'],
     watchItems: ['144 GB 版的具体整机配置', '单颗功耗', '不同上下文长度下的 KV 读取延迟'],
     officialSources: [
+      {
+        title: 'HiSparse 在昇腾 950 上预取后续层 KV（#26131）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/26131',
+        date: '2026-12-25',
+        note: '按主线合入日记录。950DT 单节点对照取预热后三次运行的中位数，比较自动预取和改动前的稳态解码，排除跨机传输。',
+      },
       {
         title: 'HY4 Flash 逐层复用 KV 缓存',
         publisher: 'vLLM Ascend',
@@ -950,7 +977,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-24',
+    lastVerified: '2026-12-25',
   },
   {
     id: 'df1000',
@@ -1304,6 +1331,7 @@ export const memoryTopics: MemoryTopic[] = [
     headline: '以能效和容量密度承接端侧 AI，也开始进入服务器',
     summary: 'LPDDR 原本服务移动设备，随着边缘模型和推理服务器追求每瓦容量，它正扩展到 AI PC、汽车与大容量服务器。LPDDR6 通过更多、更窄的子通道提高并发，并加强动态电压频率管理。',
     keyMetrics: [
+      { label: '地平线征程 7P', value: 'SoC 内存接口峰值 768 GB/s' },
       { label: '小米 18 Fold', value: '长鑫 LPDDR6 · 16 GB · 每引脚 10.667 Gb/s' },
       { label: '三星手机平台验证', value: '16 GB · 最高 10.7 Gb/s / pin' },
       { label: '三星产品带宽', value: '最高 125 GB/s' },
@@ -1322,6 +1350,7 @@ export const memoryTopics: MemoryTopic[] = [
       '美光在车载系统示例中固定使用 15 个封装，扣除元数据和链路保护开销后，12.8 Gb/s 的 LPDDR6 可用带宽约为 2.05 TB/s，9.6 Gb/s 的 LPDDR5X 约为 1.15 TB/s。这两项都是系统值。',
     ],
     aiRole: [
+      '地平线计划于 2027 年推出的征程 7P 支持 LPDDR6，整颗 SoC 的内存接口峰值为 768 GB/s。12 路摄像头同时工作时，ISP 处理图像也会占用带宽。减少这部分流量，可以让负责感知推理的 BPU 多读一些模型数据。',
       '2026 年 9 月 7 日，长鑫宣布 LPDDR6 已量产商用，首发用于小米 18 Fold。产品支持每引脚最高 12.8 Gb/s，搭配这款手机的 SoC 时为 10.667 Gb/s。美光在 12 月披露的车规 LPDDR6 则处于客户送样阶段。',
       '理想汽车在 M100 架构论文中给出一个车端实例。8 个 LPDDR5X 子系统合计 64 GB、峰值 273 GB/s。如果多个张量处理块需要同一批权重，DMA 引擎可以读一次后经片上环形总线广播，减少重复访问外部内存。',
       '三星的服务器用 LPDDR5X SOCAMM2 采用可拆卸的卧式模组，单条带宽最高 153.6 GB/s。服务器可以直接更换内存条或升级容量，无需更换主板。',
@@ -1334,6 +1363,13 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      {
+        title: '地平线技术生态大会公布征程 7P 设计细节',
+        publisher: '地平线',
+        url: 'https://www.horizon.auto/news/technology/495',
+        date: '2026-12-24',
+        note: '对应 12 月 18 日大会。确认 LPDDR6 峰值 768 GB/s、第四代 BPU 黎曼与 CV ISP，以及 2027 年市场计划。',
+      },
       {
         title: '长鑫 LPDDR6 率先实现旗舰手机端首发量产',
         publisher: '长鑫存储',
@@ -1420,7 +1456,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-24',
+    lastVerified: '2026-12-25',
   },
   {
     id: 'ddr',
@@ -1682,6 +1718,9 @@ export const memoryTopics: MemoryTopic[] = [
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      'SSD 回填主机内存时，调度器可能已经拿到地址，数据却还没写完。vLLM Ascend 先把这类请求放回队列，每隔 20 毫秒检查一次，让其他已就绪的请求先运行。等待达到 30 秒或探测失败时，调度器恢复原有读取流程。',
+      '多颗 NPU 共用一个 MemCache 对象时，解码上下文并行（DCP）会把 KV 切成几份。旧实现把每份的起点对齐到 2 MiB。新实现按各层的实际字节数相加，紧接着放下一份。旧键名对应的偏移会改变，升级时要暂停读写并重建受影响的缓存池。',
+      'Rivus 让源端 CPU 把同一层零散的 KV 拼成连续块。网卡通过 GPUDirect RDMA 直接写入目标 GPU 的环形缓冲区，省去在目标主机内存中转的一步。GPU 计算当前层时，后续层的数据已经在路上。',
       '复用前缀时，混合注意力模型还要恢复线性注意力层的递归状态。英特尔在 D270 上为 Qwen4 的这部分状态设置检查点。推测解码验证期间先为每个候选保留状态，验证完成后只提交已接受的部分。',
       '同一行 KV 可能被多个查询同时选中。openPangu 的 Grouped SFA 把相邻的四个查询放在一组，合并各自选出的索引，组内每行 KV 只读一次。一个四位掩码记录哪些查询需要这一行，避免把它算进其他查询。',
       '高丽大学的 PERRY 将主机上的 KV 分几次大块搬到 GPU 的连续缓冲区，再由 GPU 计算单元将数据分发到目标页。少量推理输入由单独的内核复制，避免在同一条 DMA 队列里等待大批 KV。',
@@ -1696,6 +1735,12 @@ export const memoryTopics: MemoryTopic[] = [
       '共享内存池需要保证读写顺序。Marvell 把同步操作放进 Triton 内核，预填充端每算完一层就分块写入 KV，更新该层已就绪的块数。解码端等到所需数据就绪再读取，主机无需反复查询进度。',
     ],
     aiRole: [
+      '在昇腾 A3 上运行 GLM-5.3-Flash，32 个请求并发，每个请求输入 128K、只输出 1 个 token。相比原来的异步回填，调整调度后平均首 token 等待从 17.562 秒降至 11.994 秒，预填充阶段的 HBM 命中率从 0 升至 36.54%。',
+      'HiSparse 在昇腾 950DT 上按四层一组复用首层的缺失行判断。后面三层提前从主机读取 KV，传输能否被计算掩盖取决于批量和缺失行数。八颗 950DT 跑 LongBenchV2 时，全局批量 32 的解码吞吐量提高 3.03%，批量 64 时下降 4.46%。',
+      'KVBits 保留最初 4 个和最近 128 个 token 的原精度 KV，将中间每个 token 跨层的键和值编码成一份 INT4 数据。原模型参数冻结，编解码器另行训练。Qwen3-4B 每个历史 token 的缓存从 147,456 字节缩至 2,048 字节，LongBench 八项子集均分从 57.31 变为 56.92，每项各测 50 个提示词。',
+      '在单张 24 GB 的 NVIDIA L4 上，每条序列长 32,000 个 token。原始 BF16 缓存在批量 4 时显存不足，KVBits 在批量 64 时占用 19.02 GB，所有序列合计每秒解码 66.6 个 token。',
+      'AMD 的 ReWiND 只缩短负责提出候选的草稿模型的读取窗口。它每步读取最近 4,096 个 token，重新定位旋转位置编码，主模型仍核对完整前缀。这样能控制草稿阶段的访存量，同时保留主模型的长上下文。',
+      'Google Cloud 在六台 A3 Mega 上通过 Managed Lustre 共享已算好的前缀。推理引擎通常把 KV 拆成 10 至 64 MiB 的文件，按命中的前缀取回相应片段。回收程序按最近使用时间清除旧文件。',
       '昇腾 950DT 的 HY4 Flash 测试把历史前缀按层调入。8 颗 NPU 上，HBM 中复用同一个前缀和 MemCache 中复用 320 个不同前缀时，稳态总输出分别为每秒 1,702.74 和 1,699.81 个 token。两组命中率均为 96.01%，后者在计时期间从 DRAM 读数据。该测试没有测量从 SSD 冷读的延迟。',
       '同一段历史无需在每层保存同样久。Inkling 2 Small 有 8 层全局注意力和 40 层滑动窗口注意力，后者各保留最近 1,024 个 token。按 26.2 万 token 的上下文计算，逐层相加约需 214 万个 KV 位置。若 48 层都保留完整历史，约需 1,258 万个。六分之一指缓存位置数的比例，模型权重等其他开销仍在。',
       '在昇腾 950DT 的 DeepInfer 双机示例中，一台机器负责预填充，一台负责解码。AscendStoreConnector 让预填充端从 HBM、主机 DRAM 和 SSD 组成的缓存池中复用历史前缀，MooncakeConnectorV2 把本轮 KV 送到解码端。新建缓存池时，每台机器约留 160 GiB 主存用于缓存，另留 40 GiB 处理磁盘读写。这些数值是主机内存预算。',
@@ -1720,6 +1765,8 @@ export const memoryTopics: MemoryTopic[] = [
       '报告中的多机 GPU 实验与昇腾适配分开看。开源实现支持 950DT 的向量核经 UDMA 对本地 NVMe SSD 发起批量读写，前述吞吐不代表该 NPU 的实测性能。',
     ],
     tradeoffs: [
+      '少申请空间和减少实际内存占用要分开测。在昇腾 A3 的四卡测试中，去掉分片填充后，8 层 GLM-5.3 的 MemCache 申请量从 96 降至 42.94 MiB，12 层 Kimi-K3 从 1,152 降至 913.78 MiB。两个裁剪模型回读的 KV 逐字节一致，测试未测量物理内存占用和吞吐量。',
+      '容量压缩不一定等比例减少读取流量。KVBits 每层计算分数和加权求和要各读一遍编码。若两遍都读完整的 2 KiB，流量仍有 4 KiB。论文让每层只读公共区和对应分区，合占编码的 3/8，两遍共读 1.5 KiB。',
       'Marvell 用主机 DRAM 模拟共享池，并以合成负载模拟前向计算。针对 30 MiB 的 KV 区域，改为逐层分块写入后，从前向计算结束到数据可读的等待时间由 2.52 毫秒缩短至 0.17 毫秒。该测试仅验证交接协议，未测量光互联整机性能。',
       'Marvell 在 IEDM 2026 报告的实测对象是 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。论文中的整机吞吐与节能结果来自仿真，光链路速率也不能直接当作整个共享内存池的带宽。',
       '数据不经过主机内存，不等于 GPU 自行发出每条存储命令。英伟达的 cuFile 面向文件，cuObject 用 RDMA 访问对象存储。需要 GPU 主动请求细小数据块时，厂商另提供 SCADA 服务器开发套件。',
@@ -1728,6 +1775,61 @@ export const memoryTopics: MemoryTopic[] = [
       '比较前应固定模型、上下文、并发、缓存预算和采样方式。MiniMax 的回放实验模拟了推测解码的接受过程，每秒输出量是系统结果。',
     ],
     officialSources: [
+      {
+        title: 'HiSparse 在昇腾 950 上预取后续层 KV（#26131）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/26131',
+        date: '2026-12-25',
+        note: '按主线合入日记录。950DT 单节点对照取预热后三次运行的中位数，比较自动预取和改动前的稳态解码，排除跨机传输。',
+      },
+      {
+        title: '逐层 MemCache 去掉解码分片间的填充（#27686）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/27686',
+        date: '2026-12-25',
+        note: '按主线合入日记录。昇腾 A3 四卡，TP4、DCP4，每版三组请求对，同一键只计一次。数据来自 SDK 申请量与 HBM 回读比对。',
+      },
+      {
+        title: 'MemCache 等待 SSD 回填时调度其他请求（#27054）',
+        publisher: 'vLLM Ascend',
+        url: 'https://github.com/vllm-project/vllm-ascend/pull/27054',
+        date: '2026-12-25',
+        note: '按主线合入日记录。采用昇腾 A3 上两种异步回填路径的平均首 token 延迟对照。不同分支对 DRAM 配置的记载有出入。',
+      },
+      {
+        title: 'The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache',
+        publisher: 'Lucian Bicsi · arXiv',
+        url: 'https://arxiv.org/pdf/2612.40502',
+        date: '2026-12-24',
+        note: '预印本表 1 和表 3 分别报告 LongBench 八项子集与单卡批量解码。72 倍指 Qwen3-4B 历史段原始 KV 字节数之比。',
+      },
+      {
+        title: 'Rivus：从远端主机逐层读取 KV 缓存',
+        publisher: '清华大学、无问芯穹等 · arXiv',
+        url: 'https://arxiv.org/pdf/2612.40458',
+        date: '2026-12-24',
+        note: '预印本第 5.1、5.3 节及图 12b。远端 DRAM 与本地显存对照单独计量预填充，排除 9.4 至 23.2 毫秒的一次性元数据查找。',
+      },
+      {
+        title: 'ReWiND：短上下文草稿模型处理 400 万 token',
+        publisher: 'AMD ROCm',
+        url: 'https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html',
+        date: '2026-12-11',
+        note: '表 1 以 Kimi-K3 单独解码为基准。单节点八卡 MI355X，TP8，PG19 各长度 5 个样本，批量 1，贪心解码。',
+      },
+      {
+        title: 'GKE 训练与推理中的 Managed Lustre',
+        publisher: 'Google Cloud',
+        url: 'https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre?hl=en',
+        note: '12 月的技术回顾补充 48 颗 H100 和常见文件分块大小，复述的是同一组推理数据。',
+      },
+      {
+        title: '在 GKE 上用 Managed Lustre 跨节点复用 KV 缓存',
+        publisher: 'Google Cloud',
+        url: 'https://cloud.google.com/blog/topics/developers-practitioners/scaling-llm-inference-multi-node-kv-cache-offloading-with-gke-managed-lustre?hl=en',
+        date: '2026-07-01',
+        note: '核对六节点 Llama-3.3-70B 的提示词、问题与输出长度。GPU 小时节省量取自 95% 命中率的实验。',
+      },
       {
         title: 'HY4 Flash 逐层复用 KV 缓存',
         publisher: 'vLLM Ascend',
@@ -1898,7 +2000,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-24',
+    lastVerified: '2026-12-25',
   },
   {
     id: 'pim',

@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-24",
-  "scope": "新增 Adelia 推理原型和 DEEPX DX-M2 档案。补充 HBF 接口规格、两项闪存仿真和长鑫量产进展，更新 D270、Corsair、SN50、H200、Rubin 与昇腾的推理结果和软件支持状态。",
+  "verifiedAt": "2026-12-25",
+  "scope": "补录曦云 C550、H100 SXM 和征程 7P 的 LPDDR6 规格。更新昇腾、MI355X、B200、GB300 与 H200 的推理案例，补充跨层压缩、远程读取和 SSD 回填实验。",
   "failedSources": [
     "Tenstorrent",
     "Marvell Custom Silicon",
@@ -13,8 +13,107 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "部分自动扫描入口未返回可用链接，已另行查阅一手资料。DX-M2 规格仍可能调整，Adelia 的外存带宽由片上电路模拟。两项 HBF 研究均为仿真。不同平台的模型、并发量、缓存命中率和计时方式各异。",
+  "limitations": "部分监控入口未返回可用链接，已补查厂商资料和项目原文。征程 7P 尚未上市。C550 的 GLM-5.4 配置为部署示例。昇腾软件更新按主线合入时间记录，SSD 对照未采用不同分支记载不一致的 DRAM 容量。",
   "items": [
+    {
+      "title": "昇腾 950DT 可提前读取后续三层的 KV",
+      "summary": "HiSparse 每四层判断一次哪些 KV 行需要从主机补回。单机八颗 950DT 运行 GLM-5.2，全局批量为 32 时，四组负载的稳态解码吞吐量提高 1.54% 至 3.03%。批量 64 时，LongBenchV2 下降 4.46%。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26131",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "主机缓存预取",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "title": "MemCache 按实际大小连续存放解码分片",
+      "summary": "四颗昇腾 A3 NPU 去掉分片之间的对齐填充后，8 层 GLM-5.3 与 12 层 Kimi-K3 的缓存申请量分别减少 55.27% 和 20.68%。两项均用裁剪模型验证，未测量物理内存用量。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27686",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "缓存布局",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "title": "从 SSD 回填 KV 时，先执行数据已经就绪的请求",
+      "summary": "在昇腾 A3 上运行 GLM-5.3-Flash，输入 128K、输出 1 个 token、并发 32。相比原有异步回填方式，调整调度后平均首 token 等待从 17.562 秒缩短至 11.994 秒。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27054",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "SSD 预取",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "title": "地平线确认征程 7P 支持 LPDDR6，峰值带宽 768 GB/s",
+      "summary": "地平线补充了 12 月 18 日发布的征程 7P 的内存规格。768 GB/s 是 SoC 内存接口峰值，BPU 可用带宽还受图像处理器等模块的访存量影响。产品计划于 2027 年推向市场。",
+      "url": "https://www.horizon.auto/news/technology/495",
+      "sourceId": "horizon-robotics",
+      "publisher": "地平线",
+      "kind": "规格补充",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "曦云 C550 有了 GLM-5.4 的四机部署示例",
+      "summary": "沐曦与 FlagOS 提供 W8A8 权重。模型卡采用四台八卡 C550 服务器，启用张量、流水线和专家并行。每个模组配备 64 GB HBM2e，896 GB/s 是八卡互连带宽。",
+      "url": "https://www.metax-tech.com/ndetail/12725.html",
+      "sourceId": "metax",
+      "publisher": "沐曦股份",
+      "kind": "芯片与部署",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "Rivus 把远端主机上的 KV 逐层送入 H200",
+      "summary": "GLM-5.3 命中 16K 至 128K 前缀并新增 2,048 至 8,192 个 token 时，远端主机内存命中比本地显存命中多花 0.3% 至 4.8% 的预填充时间。该测试排除了一次性元数据查找。",
+      "url": "https://arxiv.org/pdf/2612.40458",
+      "sourceId": "rivus",
+      "publisher": "清华大学、无问芯穹等 · arXiv",
+      "kind": "预印本",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "KVBits 将 Qwen3-4B 每个历史 token 的跨层 KV 压到 2 KiB",
+      "summary": "首 4 个和最近 128 个 token 保留原精度。中间每个 token 的 KV 从 144 KiB 降至 2 KiB，LongBench 八项子集均分从 57.31 变为 56.92。",
+      "url": "https://arxiv.org/pdf/2612.40502",
+      "sourceId": "kvbits",
+      "publisher": "Lucian Bicsi · arXiv",
+      "kind": "预印本",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "title": "GB300 上的 GLM-5.4 将跨卡通信和层间计算合并",
+      "summary": "两个计算托盘共 8 颗 GPU，使用 MXFP8 权重、NVFP4 KV、32K 输入和 DFlash2。专用解码路径把单会话每步耗时中位数从 12.80 毫秒降到 8.90 毫秒，16 会话从 28.64 毫秒降到 24.69 毫秒。",
+      "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+      "sourceId": "vllm",
+      "publisher": "Inferact · vLLM",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "B200 运行 Amazon Ergo 时可跳过无用的权重读取",
+      "summary": "两台八卡 B200 服务器分别预填充和解码。AgentX 上 4 至 32 个会话并发时，单用户解码速度提高 7% 至 10%，总吞吐量接近。稀疏算子目前是默认关闭的实验实现。",
+      "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+      "sourceId": "vllm",
+      "publisher": "Red Hat · vLLM",
+      "kind": "算子原型",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "AMD 用 4,096 个 token 的窗口为长上下文生成草稿",
+      "summary": "八颗 MI355X 运行 Kimi-K3，主模型读取完整上下文，ReWiND 缩短草稿模型的读取窗口并调整位置索引。PG19 的 400 万 token 单请求测试中，Inferact DSpark 方案的解码速度达到主模型单独运行的 2.60 倍。",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html",
+      "sourceId": "amd-instinct",
+      "publisher": "AMD ROCm",
+      "kind": "推理实测",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "六台 A3 Mega 用 Managed Lustre 共享长提示词前缀",
+      "summary": "补录 H100 SXM 的 80 GB HBM3 和 3.35 TB/s 显存带宽。Google Cloud 用 48 颗 H100 服务 Llama-3.3-70B，在 5 万 token 提示词和 95% 前缀命中率下，所需 GPU 小时数减少近 60%。",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/scaling-llm-inference-multi-node-kv-cache-offloading-with-gke-managed-lustre?hl=en",
+      "sourceId": "google-cloud-ai-infra",
+      "publisher": "Google Cloud",
+      "kind": "芯片与部署",
+      "publishedAt": "2026-07-01"
+    },
     {
       "title": "vLLM Ascend 撤回昇腾 960 的基础构建配置",
       "summary": "主线撤回 12 月 22 日合入的 960DT、960PR 构建、算子注册与硬件识别改动。华为公布的两款芯片推出计划分别为 2027 年第一季度和第三季度，本次软件回退未涉及硬件时间表。",
@@ -1473,8 +1572,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-24",
-    "accepted": 2,
+    "reviewedAt": "2026-12-25",
+    "accepted": 0,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
