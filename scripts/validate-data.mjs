@@ -70,7 +70,7 @@ for (const item of inbox.items) {
 
 const research = await readJson('data/research-updates.json');
 const briefs = await readJson('data/briefs.json');
-const topics = new Set(['LLM 模型', 'AI 芯片', '硬件架构论文']);
+const topics = new Set(['LLM 模型', 'AI 芯片', '学术论文']);
 const validDay = (value) =>
   /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) &&
@@ -123,7 +123,7 @@ for (const [i, issue] of briefs.issues.entries()) {
       topics.has(entry.topic) && entry.body.trim(),
       '半周报分类或正文无效 ' + day,
     );
-    if (entry.topic === '硬件架构论文') {
+    if (entry.topic === '学术论文') {
       assert(entry.paper?.trim(), '请填写论文原题 ' + day);
     }
     if (entry.date) {

@@ -54,7 +54,7 @@ export default function UpdatesPage() {
           数据维护与更新监控
         </h1>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          每天检查官方来源，核对原文后更新产品规格、架构和供货状态。模型发布、芯片动态与硬件架构论文每周汇编两次。
+          每天检查官方来源，核对原文后更新产品规格、架构和供货状态。模型发布、芯片动态与学术论文每周汇编两次。
         </p>
       </section>
 

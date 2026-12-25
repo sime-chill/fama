@@ -32,7 +32,7 @@
         },
         {
           "date": "2026-12-23",
-          "topic": "硬件架构论文",
+          "topic": "学术论文",
           "body": "[KAIST 与 HyperAccel](https://arxiv.org/abs/2612.38093) 公开 [Adelia](/chips/hyperaccel-adelia/) 的论文录用稿。这颗 4 nm 推理芯片让四个矩阵引擎共用一次权重读取。预填充时并行处理同一句话中的多个 token，解码时同时处理不同请求的下一个 token。",
           "note": "论文已发表于 2026 年 4 月的 IEEE JSSC。原型芯片的 FP16 峰值为 8.19 TFLOPS，性能测试用片上电路模拟 1.64 TB/s 的外存带宽。",
           "paper": "Adelia: A 4-nm LLM Processing Unit With Streamlined Dataflow and Dual-Mode Parallelism for Maximizing Hardware Efficiency"
@@ -51,14 +51,14 @@
         },
         {
           "date": "2026-12-24",
-          "topic": "硬件架构论文",
+          "topic": "学术论文",
           "body": "清华大学、无问芯穹等团队提交 [Rivus 预印本](https://arxiv.org/pdf/2612.40458)。源端 CPU 把分散的 KV 按层拼成连续块，网卡通过 GPUDirect RDMA 直接写进目标 [H200](/chips/nvidia-h200/)，让计算和传输同时进行。",
           "note": "实验平台有 4 台服务器，每台配备 8 颗 H200 和 8 张 400 Gb/s 网卡。在 GLM-5.3 上，命中 16K 至 128K 前缀并新增 2,048 至 8,192 个 token 时，远端主机内存命中比本地显存命中多花 0.3% 至 4.8% 的预填充时间。测量排除了 9.4 至 23.2 毫秒的一次性元数据查找。",
           "paper": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed"
         },
         {
           "date": "2026-12-24",
-          "topic": "硬件架构论文",
+          "topic": "学术论文",
           "body": "Lucian Bicsi 提交 [KVBits 预印本](https://arxiv.org/pdf/2612.40502)，将 Qwen3-4B 跨层的 [KV 缓存](/memory/kv-cache/) 合成一份 INT4 编码。最初 4 个和最近 128 个 token 保持原精度，中间每个 token 的缓存从 144 KiB 降到 2 KiB。",
           "note": "单张 24 GB NVIDIA L4 处理每条 32,000 个 token 的序列时，BF16 缓存在批量 4 时显存不足，KVBits 在批量 64 时占用 19.02 GB。LongBench 八项子集均分从 57.31 变为 56.92。",
           "paper": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache"

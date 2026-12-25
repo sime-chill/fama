@@ -4,7 +4,7 @@ import briefs from '@/data/briefs.json';
 import { famaPath } from '@/lib/paths';
 
 type Issue = (typeof briefs.issues)[number];
-const topics = ['LLM 模型', 'AI 芯片', '硬件架构论文'];
+const topics = ['LLM 模型', 'AI 芯片', '学术论文'];
 
 // The editorial format only supports plain text and links. React escapes the text.
 function WithLinks({ text }: { text: string }) {
