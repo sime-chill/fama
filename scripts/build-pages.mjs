@@ -73,6 +73,8 @@ try {
     '/memory/',
     '/vendors/',
     '/sources/',
+    '/sources/month/',
+    '/sources/all/',
     '/updates/',
     '/briefs/',
     '/briefs/archive/',
