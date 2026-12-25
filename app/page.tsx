@@ -3,7 +3,7 @@ import {
   ArrowRight,
   BadgeCheck,
   BookOpenText,
-  Braces,
+  Newspaper,
   Cpu,
   Database,
   Layers3,
@@ -13,6 +13,7 @@ import {
 
 import { ChipCard } from '@/components/chip-card';
 import { InstallGuide } from '@/components/install-guide';
+import briefs from '@/data/briefs.json';
 import { chips, memoryTopics } from '@/lib/catalog';
 import { famaPath } from '@/lib/paths';
 
@@ -114,6 +115,20 @@ export default function Home() {
           </div>
         </aside>
       </section>
+
+      <a
+        href={famaPath('/briefs/')}
+        className="group mt-5 flex items-center gap-4 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 transition hover:bg-primary/10"
+      >
+        <Newspaper className="hidden size-5 shrink-0 text-primary sm:block" />
+        <div className="min-w-0 grow sm:flex sm:items-center sm:gap-5">
+          <div className="flex shrink-0 items-center gap-2 text-xs font-semibold text-primary">
+            半周报 <time className="font-mono font-normal">{briefs.issues[0].date}</time>
+          </div>
+          <p className="mt-1.5 text-sm leading-6 sm:mt-0">{briefs.issues[0].title}</p>
+        </div>
+        <ArrowRight className="size-4 shrink-0 text-primary transition group-hover:translate-x-1" />
+      </a>
 
       <section className="grid grid-cols-2 gap-3 pt-5 sm:grid-cols-4">
         {[
@@ -235,24 +250,6 @@ export default function Home() {
               </p>
             </div>
           ))}
-        </div>
-        <div className="mt-3 flex items-center justify-between rounded-[24px] border border-primary/16 bg-primary/[0.055] p-5">
-          <div className="flex items-start gap-3">
-            <Braces className="mt-0.5 size-5 text-primary" />
-            <div>
-              <p className="text-sm font-semibold">可持续更新的数据层</p>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                官方源增量监测已配置；当前由 Codex 运行，接入 GitHub
-                后每日自动执行。
-              </p>
-            </div>
-          </div>
-          <a
-            href={famaPath('/updates/')}
-            className="ml-4 shrink-0 text-xs font-medium text-primary"
-          >
-            查看监控
-          </a>
         </div>
       </section>
     </main>

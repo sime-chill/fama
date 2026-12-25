@@ -64,6 +64,9 @@ worker.stderr.on('data', (chunk) => {
 try {
   await waitForServer(origin, worker);
   const { chips, memoryTopics } = await import('../lib/catalog.ts');
+  const { issues } = JSON.parse(
+    await readFile(path.join(root, 'data/briefs.json'), 'utf8'),
+  );
   const routes = [
     '/',
     '/chips/',
@@ -71,6 +74,9 @@ try {
     '/vendors/',
     '/sources/',
     '/updates/',
+    '/briefs/',
+    '/briefs/archive/',
+    ...issues.map((issue) => `/briefs/${issue.date}/`),
     ...chips.map((chip) => `/chips/${chip.id}/`),
     ...memoryTopics.map((topic) => `/memory/${topic.id}/`),
   ];

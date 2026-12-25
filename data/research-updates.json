@@ -22,7 +22,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "主机缓存预取",
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "MemCache 按实际大小连续存放解码分片",
@@ -31,7 +32,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "缓存布局",
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "从 SSD 回填 KV 时，先执行数据已经就绪的请求",
@@ -40,7 +42,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "SSD 预取",
-      "publishedAt": "2026-12-25"
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "地平线确认征程 7P 支持 LPDDR6，峰值带宽 768 GB/s",
@@ -49,7 +52,8 @@
       "sourceId": "horizon-robotics",
       "publisher": "地平线",
       "kind": "规格补充",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "曦云 C550 有了 GLM-5.4 的四机部署示例",
@@ -58,7 +62,8 @@
       "sourceId": "metax",
       "publisher": "沐曦股份",
       "kind": "芯片与部署",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "Rivus 把远端主机上的 KV 逐层送入 H200",
@@ -67,7 +72,8 @@
       "sourceId": "rivus",
       "publisher": "清华大学、无问芯穹等 · arXiv",
       "kind": "预印本",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "KVBits 将 Qwen3-4B 每个历史 token 的跨层 KV 压到 2 KiB",
@@ -76,7 +82,8 @@
       "sourceId": "kvbits",
       "publisher": "Lucian Bicsi · arXiv",
       "kind": "预印本",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "GB300 上的 GLM-5.4 将跨卡通信和层间计算合并",
@@ -85,7 +92,8 @@
       "sourceId": "vllm",
       "publisher": "Inferact · vLLM",
       "kind": "推理实测",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "B200 运行 Amazon Ergo 时可跳过无用的权重读取",
@@ -94,7 +102,8 @@
       "sourceId": "vllm",
       "publisher": "Red Hat · vLLM",
       "kind": "算子原型",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "AMD 用 4,096 个 token 的窗口为长上下文生成草稿",
@@ -103,7 +112,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD ROCm",
       "kind": "推理实测",
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-11",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "六台 A3 Mega 用 Managed Lustre 共享长提示词前缀",
@@ -112,7 +122,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google Cloud",
       "kind": "芯片与部署",
-      "publishedAt": "2026-07-01"
+      "publishedAt": "2026-07-01",
+      "verifiedAt": "2026-12-25"
     },
     {
       "title": "vLLM Ascend 撤回昇腾 960 的基础构建配置",
@@ -121,7 +132,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "软件回退",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "昇腾 950DT 支持逐层复用 HY4 Flash 的 KV 缓存",
@@ -130,7 +142,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "缓存复用",
-      "publishedAt": "2026-12-24"
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "13 张 Corsair 运行 GPT-OSS-20B，每个 token 只需两次跨节点传输",
@@ -139,7 +152,8 @@
       "sourceId": "dmatrix-newsroom",
       "publisher": "d-Matrix",
       "kind": "推理实测",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "英特尔在单张预量产 D270 上运行 Qwen4",
@@ -148,7 +162,8 @@
       "sourceId": "intel-ai",
       "publisher": "Intel",
       "kind": "工程测试",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "KAIST 与 HyperAccel 公开 Adelia 的 JSSC 论文作者稿",
@@ -157,7 +172,8 @@
       "sourceId": "hyperaccel",
       "publisher": "Sukbin Lim 等 · IEEE JSSC / arXiv",
       "kind": "芯片论文",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "HBFound 将可同时读取的闪存页编入同一条命令",
@@ -166,7 +182,8 @@
       "sourceId": "hkust-pku",
       "publisher": "香港科技大学、北京大学 · arXiv",
       "kind": "存储仿真",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "高丽大学用 HBM 暂存近期 KV，让 HBF 保存已分组的历史",
@@ -175,7 +192,8 @@
       "sourceId": "korea-university",
       "publisher": "高丽大学 · IEEE CAL / arXiv",
       "kind": "解码仿真",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "蚂蚁国际在八卡 H200 上优化 DeepSeek-V4.1-Flash",
@@ -184,7 +202,8 @@
       "sourceId": "lmsys",
       "publisher": "蚂蚁国际 · LMSYS",
       "kind": "推理实测",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "Nebius 在 Rubin 上用两路稀疏激活补偿四位舍入误差",
@@ -193,7 +212,8 @@
       "sourceId": "nebius",
       "publisher": "Nebius",
       "kind": "低精度计算",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "SambaRack SN50 开始支持 Kimi K3.1 Pro",
@@ -202,7 +222,8 @@
       "sourceId": "sambanova-rdu",
       "publisher": "SambaNova",
       "kind": "系统实测",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "DEEPX 披露 DX-M2 送样与供货计划",
@@ -211,7 +232,8 @@
       "sourceId": "deepx",
       "publisher": "DEEPX",
       "kind": "流片进展",
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "长鑫 G5 平台和两款 24 Gb LPDDR5X 实现量产",
@@ -220,7 +242,8 @@
       "sourceId": "cxmt",
       "publisher": "长鑫存储",
       "kind": "量产进展",
-      "publishedAt": "2026-09-20"
+      "publishedAt": "2026-09-20",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "长鑫 LPDDR6 在小米 18 Fold 上量产商用",
@@ -229,7 +252,8 @@
       "sourceId": "cxmt",
       "publisher": "长鑫存储",
       "kind": "量产进展",
-      "publishedAt": "2026-09-07"
+      "publishedAt": "2026-09-07",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "OCP HBF v0.7 列出三档用户带宽和通道分区方案",
@@ -238,7 +262,8 @@
       "sourceId": "open-compute-project",
       "publisher": "Open Compute Project",
       "kind": "架构规格",
-      "publishedAt": "2026-08-03"
+      "publishedAt": "2026-08-03",
+      "verifiedAt": "2026-12-24"
     },
     {
       "title": "昇腾 950DT 支持 HY4-Flash，批量更新索引并跳过空块",
@@ -247,7 +272,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "推理实测",
-      "publishedAt": "2026-12-23"
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "昇腾 950DT 以分块布局存放路由专家的下投影权重",
@@ -256,7 +282,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "算子实测",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "AMD 公布 64 张 Instinct MI325X 训练 Poro 3 的配置",
@@ -265,7 +292,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD ROCm",
       "kind": "训练实测",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "VG-HBM 按需读取 128 B 至 4 KB 数据",
@@ -274,7 +302,8 @@
       "sourceId": "seoul-national-university",
       "publisher": "首尔大学 · arXiv",
       "kind": "存储仿真",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "LLM-PTP 以地址转换替代 GPU 预先重排 KV 数据",
@@ -283,7 +312,8 @@
       "sourceId": "iccd",
       "publisher": "Gang Liu 等 · ICCD 2026 / arXiv",
       "kind": "存内计算",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "MI355X 八卡节点以四级流水线加速 MiniMax-M3.1 预填充",
@@ -292,7 +322,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD ROCm",
       "kind": "推理实测",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "VC-HBM 将本地通孔放在计算单元上方",
@@ -301,7 +332,8 @@
       "sourceId": "uc-riverside",
       "publisher": "加州大学河滨分校 · arXiv",
       "kind": "堆叠仿真",
-      "publishedAt": "2026-12-19"
+      "publishedAt": "2026-12-19",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "Dynamo 在 GB200 NVL72 上用独立 Rust 服务转发生成结果",
@@ -310,7 +342,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "推理实测",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "Cerebras 详解 Inkling 2 Small 如何节省晶圆上的 KV 空间",
@@ -319,7 +352,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "缓存设计",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "摩尔线程在 MTT E300 上优化 π0.5 推理",
@@ -328,7 +362,8 @@
       "sourceId": "moore-threads",
       "publisher": "摩尔线程",
       "kind": "模组实测",
-      "publishedAt": "2026-11-25"
+      "publishedAt": "2026-11-25",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "理想马赫 M100 论文披露 64 GB LPDDR5X 和片上分发路径",
@@ -337,7 +372,8 @@
       "sourceId": "li-auto-ir",
       "publisher": "理想汽车 · ISCA 2026 Industry Track",
       "kind": "架构论文",
-      "publishedAt": "2026-04-20"
+      "publishedAt": "2026-04-20",
+      "verifiedAt": "2026-12-23"
     },
     {
       "title": "三星详解 LPDDR5X SOCAMM2 的时钟校准与刷新设计",
@@ -346,7 +382,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "三星电子",
       "kind": "电路设计",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "昇腾 950PR 和 950DT 新增单芯片专家卸载指南",
@@ -355,7 +392,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "部署指南",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "vLLM Ascend 开始适配昇腾 960DT 与 960PR",
@@ -364,7 +402,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "软件适配",
-      "publishedAt": "2026-12-22"
+      "publishedAt": "2026-12-22",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "950DT 双机 DeepInfer 示例增加三级 KV 池",
@@ -373,7 +412,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "部署指南",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "昇腾 950DT 在分派专家时同步量化激活值",
@@ -382,7 +422,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "算子优化",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "铠侠启动面向低轨卫星和在轨数据中心的 SSD 研发",
@@ -391,7 +432,8 @@
       "sourceId": "kioxia",
       "publisher": "铠侠",
       "kind": "研发项目",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "AMD 公布 MI355X 的 ViT-B/16 单卡推理结果",
@@ -400,7 +442,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD ROCm",
       "kind": "推理实测",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "摩尔线程与宇万智能用 NVMe 缩短长前缀等待时间",
@@ -409,7 +452,8 @@
       "sourceId": "moore-threads",
       "publisher": "摩尔线程",
       "kind": "推理实测",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "八颗 Loihi 2 运行 3.7 亿参数递归语言模型",
@@ -418,7 +462,8 @@
       "sourceId": "intel-ai",
       "publisher": "Nature Computational Science",
       "kind": "论文实测",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "谷歌优化 Ironwood 上的分块注意力计算",
@@ -427,7 +472,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google",
       "kind": "算子优化",
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-08",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "AMD 完成收购 Taalas",
@@ -436,7 +482,8 @@
       "sourceId": "amd-newsroom",
       "publisher": "AMD",
       "kind": "厂商路线",
-      "publishedAt": "2026-11-17"
+      "publishedAt": "2026-11-17",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "IBM 披露 Spyre 的片上存储和单槽功耗控制",
@@ -445,7 +492,8 @@
       "sourceId": "ibm-research-ai-hardware",
       "publisher": "IBM Research",
       "kind": "架构补录",
-      "publishedAt": "2026-02-18"
+      "publishedAt": "2026-02-18",
+      "verifiedAt": "2026-12-22"
     },
     {
       "title": "vLLM Ascend 修正 Kimi K3.1 Pro 的 16 节点 A3 预设",
@@ -454,7 +502,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "部署配置",
-      "publishedAt": "2026-12-21"
+      "publishedAt": "2026-12-21",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "高丽大学提出 PERRY，减少 KV 回迁时的排队",
@@ -463,7 +512,8 @@
       "sourceId": "korea-university",
       "publisher": "高丽大学",
       "kind": "预印本",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "SNIA 与 JEDEC 推进 LPDDR-PMEM 标准",
@@ -472,7 +522,8 @@
       "sourceId": "snia",
       "publisher": "SNIA",
       "kind": "标准进展",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "SambaNova 与 Arista 验证跨机房推理方案",
@@ -481,7 +532,8 @@
       "sourceId": "sambanova-rdu",
       "publisher": "SambaNova",
       "kind": "方案验证",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "昇腾 CANN 介绍 openPangu 的 KV 分组去重",
@@ -490,7 +542,8 @@
       "sourceId": "huawei-ascend",
       "publisher": "昇腾 CANN",
       "kind": "算子优化",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "英伟达公布 GB300 NVL72 上的 NIM 调优结果",
@@ -499,7 +552,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "推理实测",
-      "publishedAt": "2026-12-04"
+      "publishedAt": "2026-12-04",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "三星披露 512 GB DDR5 RDIMM 与 LPDDR5X SOCAMM2 规格",
@@ -508,7 +562,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "三星电子",
       "kind": "模组规格",
-      "publishedAt": "2026-11-15"
+      "publishedAt": "2026-11-15",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "FuriosaAI 为 RNGD 加入实验性三级前缀缓存",
@@ -517,7 +572,8 @@
       "sourceId": "furiosa-news",
       "publisher": "FuriosaAI",
       "kind": "软件与架构",
-      "publishedAt": "2026-10-16"
+      "publishedAt": "2026-10-16",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "Rebellions 详解 Rebel100 的四芯粒设计",
@@ -526,7 +582,8 @@
       "sourceId": "rebellions-news",
       "publisher": "Rebellions",
       "kind": "芯粒互联",
-      "publishedAt": "2026-10-05"
+      "publishedAt": "2026-10-05",
+      "verifiedAt": "2026-12-21"
     },
     {
       "title": "vLLM Ascend 更新 Qwen3.8-27B 部署说明",
@@ -535,7 +592,8 @@
       "sourceId": "vllm-ascend",
       "publisher": "vLLM Ascend",
       "kind": "部署指南",
-      "publishedAt": "2026-12-19"
+      "publishedAt": "2026-12-19",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "地平线星空 6P 已量产搭载全新风云 T9L",
@@ -544,7 +602,8 @@
       "sourceId": "horizon-robotics",
       "publisher": "地平线",
       "kind": "量产上车",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "AWS 将 EC2 G7 扩展到四个区域",
@@ -553,7 +612,8 @@
       "sourceId": "aws-ec2",
       "publisher": "AWS",
       "kind": "云端部署",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "沐曦在曦云 C500 上优化材料模拟模型",
@@ -562,7 +622,8 @@
       "sourceId": "metax",
       "publisher": "沐曦股份",
       "kind": "训练实测",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "imec 缩小 3D NAND 的高压开关",
@@ -571,7 +632,8 @@
       "sourceId": "imec",
       "publisher": "imec",
       "kind": "器件研究",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "IEDM 展示两种提高 DRAM 密度的方法",
@@ -580,7 +642,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "研究原型",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "三星、Solidigm 与 SK 海力士分别展示 QLC 和 PLC 研究",
@@ -589,7 +652,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "存储器件",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "旺宏等团队复用 NAND 检错电路做向量搜索",
@@ -598,7 +662,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "存内计算",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "Cloudflare 开源 Infire 推理引擎",
@@ -607,7 +672,8 @@
       "sourceId": "cloudflare-blog",
       "publisher": "Cloudflare",
       "kind": "推理部署",
-      "publishedAt": "2026-12-11"
+      "publishedAt": "2026-12-11",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "英伟达公布 Groq 3 LPX 单步决策延迟",
@@ -616,7 +682,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "推理实测",
-      "publishedAt": "2026-12-01"
+      "publishedAt": "2026-12-01",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "铠侠公布面向 GPU 直接访问的 GP2 SSD",
@@ -625,7 +692,8 @@
       "sourceId": "kioxia",
       "publisher": "Kioxia",
       "kind": "存储研发",
-      "publishedAt": "2026-11-25"
+      "publishedAt": "2026-11-25",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "Axelera AI 公布 Titania 存内计算架构",
@@ -634,7 +702,8 @@
       "sourceId": "axelera-ai",
       "publisher": "Axelera AI",
       "kind": "架构发布",
-      "publishedAt": "2026-11-12"
+      "publishedAt": "2026-11-12",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "核对 HGX B200 和 Rubin NVL8 的互联带宽",
@@ -642,7 +711,8 @@
       "url": "https://www.nvidia.com/en-us/data-center/hgx/",
       "sourceId": "nvidia-datacenter",
       "publisher": "NVIDIA",
-      "kind": "规格修订"
+      "kind": "规格修订",
+      "verifiedAt": "2026-12-20"
     },
     {
       "title": "地平线发布征程 7P，计划 2027 年推向市场",
@@ -651,7 +721,8 @@
       "sourceId": "horizon-robotics",
       "publisher": "地平线",
       "kind": "车载芯片",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "AMD 公布 MI350X 八卡训练结果",
@@ -660,7 +731,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD",
       "kind": "训练实测",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "Google Cloud 与 Ai2 公布 Olmo 在 Ironwood 上的推理结果",
@@ -669,7 +741,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google Cloud",
       "kind": "推理实测",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "亚马逊详解 CommunityKV 如何减少长文本解码时的读取量",
@@ -678,7 +751,8 @@
       "sourceId": "amazon-science",
       "publisher": "Amazon Science",
       "kind": "稀疏注意力",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "OpenAI 在 Etched 硬件上优化 Kimi-K3",
@@ -687,7 +761,8 @@
       "sourceId": "openai-etched",
       "publisher": "OpenAI",
       "kind": "算子优化",
-      "publishedAt": "2026-12-18"
+      "publishedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "DeepSeek 确认用昇腾 950DT 和英伟达 GPU 联合训练",
@@ -696,7 +771,8 @@
       "sourceId": "deepseek",
       "publisher": "DeepSeek",
       "kind": "训练部署",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "TraCT 原型让四台服务器共享 CXL 上的 KV 缓存",
@@ -705,7 +781,8 @@
       "sourceId": "skhynix-research",
       "publisher": "SK hynix America / Virginia Tech",
       "kind": "研究预印本",
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-08",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "三星详解 zHBM 的垂直互联",
@@ -714,7 +791,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "Samsung Semiconductor",
       "kind": "封装技术",
-      "publishedAt": "2026-10-28"
+      "publishedAt": "2026-10-28",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "Etched 向 Jane Street 交付首台推理机架",
@@ -723,7 +801,8 @@
       "sourceId": "etched",
       "publisher": "Etched",
       "kind": "首台交付",
-      "publishedAt": "2026-08-18"
+      "publishedAt": "2026-08-18",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "三星在 FMS 展示 zHBM 概念模型",
@@ -732,7 +811,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "Samsung",
       "kind": "存储研发",
-      "publishedAt": "2026-08-05"
+      "publishedAt": "2026-08-05",
+      "verifiedAt": "2026-12-19"
     },
     {
       "title": "美光向多家客户送样标准 HBM4E",
@@ -741,7 +821,8 @@
       "sourceId": "micron-hbm",
       "publisher": "Micron",
       "kind": "存储送样",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "美光规划纽约州先进封装基地",
@@ -750,7 +831,8 @@
       "sourceId": "micron-newsroom",
       "publisher": "Micron",
       "kind": "先进封装",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "d-Matrix 让 H100 补算未命中 SRAM 的专家",
@@ -759,7 +841,8 @@
       "sourceId": "dmatrix-news",
       "publisher": "d-Matrix",
       "kind": "异构推理",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "Marvell 逐层交接共享 KV Cache",
@@ -768,7 +851,8 @@
       "sourceId": "marvell-custom-asic",
       "publisher": "Marvell",
       "kind": "共享内存",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "IBM 测算智能体等待期间的缓存容量",
@@ -777,7 +861,8 @@
       "sourceId": "ibm-research-ai-hardware",
       "publisher": "IBM Research · arXiv",
       "kind": "容量模型",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "RTX PRO 6000 Blackwell 工作站版的 FP8 推理",
@@ -786,7 +871,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "芯片与实测",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "沐曦适配无问芯穹 EvoInf",
@@ -795,7 +881,8 @@
       "sourceId": "metax",
       "publisher": "沐曦股份",
       "kind": "软件适配",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "东京大学展示 48 片存储芯片的直立堆叠原型",
@@ -804,7 +891,8 @@
       "sourceId": "iedm",
       "publisher": "东京大学",
       "kind": "三维存储",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "imec 让多层 DRAM 共用一片外围逻辑",
@@ -813,7 +901,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "三维存储",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "Penguin 用八槽 CXL 扩展卡复用 DDR4",
@@ -822,7 +911,8 @@
       "sourceId": "penguin-solutions",
       "publisher": "Penguin Solutions",
       "kind": "内存扩展",
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-07",
+      "verifiedAt": "2026-12-18"
     },
     {
       "title": "SK 海力士比较两种 3D 存储器适合的推理负载",
@@ -831,7 +921,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "HBM 架构",
-      "publishedAt": "2026-12-17"
+      "publishedAt": "2026-12-17",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "Gimlet Cloud 启用 GPU 与晶圆级系统混合推理",
@@ -840,7 +931,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "生产部署",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "AMD 在 MI355X 上减少重复读取历史键值",
@@ -849,7 +941,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD",
       "kind": "算子优化",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "IBM 与康奈尔大学让循环模型共用历史缓存",
@@ -858,7 +951,8 @@
       "sourceId": "ibm-research-ai-hardware",
       "publisher": "IBM Research",
       "kind": "模型架构",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "在三维铁电阵列中写入 KV 并计算注意力",
@@ -867,7 +961,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "存内计算",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "英特尔用 CXL 扩充智能体服务的内存",
@@ -876,7 +971,8 @@
       "sourceId": "intel-ai",
       "publisher": "IEEE IEDM",
       "kind": "内存分层",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "Marvell 验证光链路，SK 海力士验证 HBM4 封装",
@@ -885,7 +981,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "互联与封装",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-17"
     },
     {
       "title": "天数智芯验证跨平台机器人训练",
@@ -894,7 +991,8 @@
       "sourceId": "iluvatar-corex",
       "publisher": "天数智芯",
       "kind": "厂商路线",
-      "publishedAt": "2026-12-16"
+      "publishedAt": "2026-12-16",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "IEDM：SK 海力士让两组存储芯片同时处理注意力",
@@ -903,7 +1001,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "IEEE IEDM",
       "kind": "新增存储专题",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "三层 KV Cache 与铁电存算阵列",
@@ -912,7 +1011,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "存算研究",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "混合专家模型如何少搬运权重和中间结果",
@@ -921,7 +1021,8 @@
       "sourceId": "iedm",
       "publisher": "IEEE IEDM",
       "kind": "存算研究",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "RLinf 合入 CoreX GPU 支持",
@@ -930,7 +1031,8 @@
       "sourceId": "iluvatar-corex",
       "publisher": "RLinf",
       "kind": "软件适配",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "d-Matrix 确认 Squadron 正式可用",
@@ -939,7 +1041,8 @@
       "sourceId": "dmatrix-newsroom",
       "publisher": "d-Matrix",
       "kind": "架构与系统",
-      "publishedAt": "2026-12-09"
+      "publishedAt": "2026-12-09",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "天数智芯用 ixfile 从 SSD 恢复 KV Cache",
@@ -948,7 +1051,8 @@
       "sourceId": "iluvatar-corex",
       "publisher": "天数智芯",
       "kind": "存储直通",
-      "publishedAt": "2026-12-08"
+      "publishedAt": "2026-12-08",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "Google Cloud A5X 的显存、主机内存与本地 SSD",
@@ -957,7 +1061,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google Cloud",
       "kind": "部署规格",
-      "publishedAt": "2026-11-06"
+      "publishedAt": "2026-11-06",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "Corsair 与 H100 如何分担专家计算",
@@ -966,7 +1071,8 @@
       "sourceId": "dmatrix-newsroom",
       "publisher": "d-Matrix",
       "kind": "异构推理",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "Raptor：补全托盘与机架边界",
@@ -975,7 +1081,8 @@
       "sourceId": "dmatrix-news",
       "publisher": "d-Matrix",
       "kind": "新架构资料",
-      "publishedAt": "2026-09-17"
+      "publishedAt": "2026-09-17",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "英伟达开放 cuFile 接口及相关存储软件栈",
@@ -984,7 +1091,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "存储直通",
-      "publishedAt": "2026-08-04"
+      "publishedAt": "2026-08-04",
+      "verifiedAt": "2026-12-16"
     },
     {
       "title": "海光深算四号已向部分客户交付工程样片",
@@ -993,7 +1101,8 @@
       "sourceId": "hygon-dcu",
       "publisher": "海光信息",
       "kind": "新增芯片",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "三星详解 UFS 5.0 如何加载端侧大模型",
@@ -1002,7 +1111,8 @@
       "sourceId": "samsung-ufs",
       "publisher": "Samsung Semiconductor",
       "kind": "新增存储专题",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "SK 海力士提出按负载定制存储外围电路",
@@ -1011,7 +1121,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "存储架构",
-      "publishedAt": "2026-12-15"
+      "publishedAt": "2026-12-15",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "英伟达披露 Vera Rubin 强化学习测试的缓存布局",
@@ -1020,7 +1131,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "部署实测",
-      "publishedAt": "2026-12-14"
+      "publishedAt": "2026-12-14",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "Cirrascale 向部分客户开放 Dragonfly AI200 评估",
@@ -1029,7 +1141,8 @@
       "sourceId": "qualcomm-datacenter",
       "publisher": "Qualcomm",
       "kind": "部署进展",
-      "publishedAt": "2026-11-17"
+      "publishedAt": "2026-11-17",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "高通验证第一代 HBC，公布 AI250 送样计划",
@@ -1038,7 +1151,8 @@
       "sourceId": "qualcomm-datacenter",
       "publisher": "Qualcomm",
       "kind": "新增芯片",
-      "publishedAt": "2026-11-02"
+      "publishedAt": "2026-11-02",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "Marvell 发布第二代 Structera X 内存扩展控制器",
@@ -1047,7 +1161,8 @@
       "sourceId": "marvell-custom-asic",
       "publisher": "Marvell",
       "kind": "存储架构",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-12-15"
     },
     {
       "title": "阿里云在中卫商用真武 M890 超节点",
@@ -1056,7 +1171,8 @@
       "sourceId": "thead-zhenwu",
       "publisher": "阿里云",
       "kind": "新增芯片",
-      "publishedAt": "2026-11-27"
+      "publishedAt": "2026-11-27",
+      "verifiedAt": "2026-12-14"
     },
     {
       "title": "平头哥公布下一代真武 V900",
@@ -1065,7 +1181,8 @@
       "sourceId": "thead-zhenwu",
       "publisher": "Alibaba Cloud",
       "kind": "厂商路线",
-      "publishedAt": "2026-09-22"
+      "publishedAt": "2026-09-22",
+      "verifiedAt": "2026-12-14"
     },
     {
       "title": "MiniMax 开源 MFlashKV，提前两层读取历史 KV",
@@ -1074,7 +1191,8 @@
       "sourceId": "huawei-ascend",
       "publisher": "MiniMax",
       "kind": "新增存储专题",
-      "publishedAt": "2026-12-07"
+      "publishedAt": "2026-12-07",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "昇腾 950DT 的两档内存和三种整机配置",
@@ -1082,7 +1200,8 @@
       "url": "https://www.hiascend.com/hardware/processor?tag=950dt",
       "sourceId": "huawei-ascend",
       "publisher": "昇腾社区",
-      "kind": "规格补全"
+      "kind": "规格补全",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "昇腾 950PR 与 Atlas 350 分开看",
@@ -1091,7 +1210,8 @@
       "sourceId": "huawei-ascend",
       "publisher": "昇腾社区",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-03-20"
+      "publishedAt": "2026-03-20",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "MTIA 300 用六堆 HBM3E 承载推荐训练",
@@ -1100,7 +1220,8 @@
       "sourceId": "meta-engineering",
       "publisher": "Meta · ISCA 2026",
       "kind": "论文补证",
-      "publishedAt": "2026-06-30"
+      "publishedAt": "2026-06-30",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "MTIA 300 的 12 个网络接口如何分配",
@@ -1109,7 +1230,8 @@
       "sourceId": "meta-engineering",
       "publisher": "Meta · HCCL",
       "kind": "网络架构",
-      "publishedAt": "2026-08-01"
+      "publishedAt": "2026-08-01",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "Galaxy 的整机存储与图像推理部署",
@@ -1118,7 +1240,8 @@
       "sourceId": "tenstorrent-news",
       "publisher": "Tenstorrent",
       "kind": "部署进展",
-      "publishedAt": "2026-12-09"
+      "publishedAt": "2026-12-09",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "SN50 利用 DDR5 保留对话前缀",
@@ -1127,7 +1250,8 @@
       "sourceId": "sambanova-rdu",
       "publisher": "SambaNova",
       "kind": "异构推理",
-      "publishedAt": "2026-11-15"
+      "publishedAt": "2026-11-15",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "MI455X 的独立规格与模块互联",
@@ -1136,7 +1260,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD",
       "kind": "规格更正",
-      "publishedAt": "2026-07-23"
+      "publishedAt": "2026-07-23",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "MI430X 四卡节点采用全互联",
@@ -1145,7 +1270,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD",
       "kind": "产品路线",
-      "publishedAt": "2026-11-12"
+      "publishedAt": "2026-11-12",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "Marvell 把内存控制器移到定制 HBM 基底",
@@ -1154,7 +1280,8 @@
       "sourceId": "marvell-custom-asic",
       "publisher": "Marvell",
       "kind": "存储架构",
-      "publishedAt": "2026-11-17"
+      "publishedAt": "2026-11-17",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "三星与 SK 海力士已向客户交付 12 层 HBM4E 样品",
@@ -1163,7 +1290,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "送样进展",
-      "publishedAt": "2026-06-18"
+      "publishedAt": "2026-06-18",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "LPDDR5X 的工业功能安全认证",
@@ -1172,7 +1300,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "产品验证",
-      "publishedAt": "2026-11-11"
+      "publishedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13"
     },
     {
       "title": "Trainium3SR 用片上 SRAM 加速解码",
@@ -1181,7 +1310,8 @@
       "sourceId": "aws-trainium",
       "publisher": "Amazon",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-12-01"
+      "publishedAt": "2026-12-01",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "WSE-3T 与三晶圆 CS-4",
@@ -1190,7 +1320,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-08-18"
+      "publishedAt": "2026-08-18",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "Intel 公布 D270 板卡规格",
@@ -1199,7 +1330,8 @@
       "sourceId": "intel-ai",
       "publisher": "Intel",
       "kind": "规格更新",
-      "publishedAt": "2026-11-16"
+      "publishedAt": "2026-11-16",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "Rubin 的两种 AWS 实例配置",
@@ -1207,7 +1339,8 @@
       "url": "https://aws.amazon.com/ec2/instance-types/p7/",
       "sourceId": "nvidia-blog",
       "publisher": "AWS",
-      "kind": "实例规格"
+      "kind": "实例规格",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "车规 LPDDR6 开始送样",
@@ -1216,7 +1349,8 @@
       "sourceId": "micron-newsroom",
       "publisher": "Micron",
       "kind": "样品进展",
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "DDR5 客户端 64 GB 模组送样",
@@ -1225,7 +1359,8 @@
       "sourceId": "micron-newsroom",
       "publisher": "Micron",
       "kind": "样品进展",
-      "publishedAt": "2026-12-01"
+      "publishedAt": "2026-12-01",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "GB300 和 CS-3 分担提示词处理与解码",
@@ -1234,7 +1369,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "部署进展",
-      "publishedAt": "2026-12-01"
+      "publishedAt": "2026-12-01",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "CS-3 整机最高功耗修订为 27 kW",
@@ -1242,7 +1378,8 @@
       "url": "https://cdn.sanity.io/files/e4qjo92p/production/864133620041e5af418074842e42a669c137fa23.pdf",
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
-      "kind": "规格更正"
+      "kind": "规格更正",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "Trainium2 和 Trainium3 的片上缓冲与互联",
@@ -1250,7 +1387,8 @@
       "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
       "sourceId": "aws-trainium",
       "publisher": "AWS Neuron",
-      "kind": "架构与规格"
+      "kind": "架构与规格",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "Trainium4 的目标按精度拆分",
@@ -1258,7 +1396,8 @@
       "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
       "sourceId": "aws-trainium",
       "publisher": "AWS",
-      "kind": "厂商路线"
+      "kind": "厂商路线",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "HPE 开始交付 AMD Helios",
@@ -1267,7 +1406,8 @@
       "sourceId": "amd-newsroom",
       "publisher": "AMD",
       "kind": "厂商路线",
-      "publishedAt": "2026-12-02"
+      "publishedAt": "2026-12-02",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "橡树岭 Lux 向科研用户开放",
@@ -1276,7 +1416,8 @@
       "sourceId": "amd-newsroom",
       "publisher": "AMD",
       "kind": "部署进展",
-      "publishedAt": "2026-11-16"
+      "publishedAt": "2026-11-16",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "三星完成 16 GB LPDDR6 平台验证",
@@ -1285,7 +1426,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "Samsung Semiconductor",
       "kind": "平台验证",
-      "publishedAt": "2026-09-23"
+      "publishedAt": "2026-09-23",
+      "verifiedAt": "2026-12-12"
     },
     {
       "title": "Rubin：更正现行带宽与稀疏口径",
@@ -1293,7 +1435,8 @@
       "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
       "sourceId": "nvidia-datacenter",
       "publisher": "NVIDIA",
-      "kind": "规格更正"
+      "kind": "规格更正",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "AMD MI450X：新增 288 GB HBM4 档案",
@@ -1302,7 +1445,8 @@
       "sourceId": "amd-instinct",
       "publisher": "AMD",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-11-12"
+      "publishedAt": "2026-11-12",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Groq 3 LPU：从厂商雷达补全独立档案",
@@ -1310,7 +1454,8 @@
       "url": "https://www.nvidia.com/en-us/data-center/lpx/",
       "sourceId": "nvidia-datacenter",
       "publisher": "NVIDIA",
-      "kind": "补全芯片档案"
+      "kind": "补全芯片档案",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "Corsair：单卡规格与系统 GA 分开记录",
@@ -1319,7 +1464,8 @@
       "sourceId": "dmatrix-news",
       "publisher": "d-Matrix",
       "kind": "补全芯片档案",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Blackhole p150a：以现行 120 Tensix 配置建档",
@@ -1327,7 +1473,8 @@
       "url": "https://docs.tenstorrent.com/aibs/blackhole/index.html",
       "sourceId": "tenstorrent-news",
       "publisher": "Tenstorrent",
-      "kind": "补全芯片档案"
+      "kind": "补全芯片档案",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "TPU 8tx / 8i Max：系统配置，不是新硅片代际",
@@ -1336,7 +1483,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google Cloud",
       "kind": "系统配置核验",
-      "publishedAt": "2026-11-09"
+      "publishedAt": "2026-11-09",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "TPU Sync：补充 KV 与权重跨层传输",
@@ -1345,7 +1493,8 @@
       "sourceId": "google-cloud-ai-infra",
       "publisher": "Google Cloud",
       "kind": "软件与内存层次",
-      "publishedAt": "2026-11-09"
+      "publishedAt": "2026-11-09",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Cerebras：prefill / decode 分离已生产部署",
@@ -1354,7 +1503,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "部署状态更新",
-      "publishedAt": "2026-11-17"
+      "publishedAt": "2026-11-17",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "新增 CXL 内存池与 KV 分层专题",
@@ -1363,7 +1513,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "新增 Memory 专题",
-      "publishedAt": "2026-10-16"
+      "publishedAt": "2026-10-16",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "SC26：分开记录 KV 池化、DRAM 内计算与 cHBM",
@@ -1372,7 +1523,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "架构与阶段核验",
-      "publishedAt": "2026-11-20"
+      "publishedAt": "2026-11-20",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Furiosa NXT：核验 8 加速器服务器边界",
@@ -1380,7 +1532,8 @@
       "url": "https://furiosa.ai/nxt-rngd-server",
       "sourceId": "furiosa-news",
       "publisher": "FuriosaAI",
-      "kind": "系统配置核验"
+      "kind": "系统配置核验",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "AMD / Meta：Helios 首批安装与测试",
@@ -1389,7 +1542,8 @@
       "sourceId": "amd-newsroom",
       "publisher": "AMD",
       "kind": "部署状态核验",
-      "publishedAt": "2026-10-27"
+      "publishedAt": "2026-10-27",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "IBM Spyre：更新 PyTorch 与 vLLM 接入进展",
@@ -1398,7 +1552,8 @@
       "sourceId": "ibm-research-ai-hardware",
       "publisher": "IBM Research",
       "kind": "软件生态核验",
-      "publishedAt": "2026-10-26"
+      "publishedAt": "2026-10-26",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "AMD Helion：Agent 执行与推理分工路线",
@@ -1407,7 +1562,8 @@
       "sourceId": "amd-newsroom",
       "publisher": "AMD",
       "kind": "厂商路线更新",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "3D FeNAND：保留研究与量产的边界",
@@ -1416,7 +1572,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "研究进展核验",
-      "publishedAt": "2026-10-14"
+      "publishedAt": "2026-10-14",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Rubin 基准：保留平台、模型与待验证条件",
@@ -1425,7 +1582,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "系统验证",
-      "publishedAt": "2026-11-16"
+      "publishedAt": "2026-11-16",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "Galaxy Blackhole：分开峰值、平均与 TTFT",
@@ -1434,7 +1592,8 @@
       "sourceId": "tenstorrent-news",
       "publisher": "Tenstorrent",
       "kind": "基准边界澄清",
-      "publishedAt": "2026-11-16"
+      "publishedAt": "2026-11-16",
+      "verifiedAt": "2026-11-24"
     },
     {
       "title": "微软 Maia 300：新增 HBM4、芯粒级 NUMA 与机架规格",
@@ -1443,7 +1602,8 @@
       "sourceId": "microsoft-silicon",
       "publisher": "Microsoft Azure",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-10-15"
     },
     {
       "title": "微软 Maia 200：确认生产部署与对照规格",
@@ -1452,7 +1612,8 @@
       "sourceId": "microsoft-silicon",
       "publisher": "Microsoft",
       "kind": "状态与规格核验",
-      "publishedAt": "2026-10-12"
+      "publishedAt": "2026-10-12",
+      "verifiedAt": "2026-10-15"
     },
     {
       "title": "OpenAI Jalapeño：B0 计算裸片 N3P、I/O 芯粒 N3E",
@@ -1461,7 +1622,8 @@
       "sourceId": "semianalysis-inferencex",
       "publisher": "SemiAnalysis / InferenceX",
       "kind": "工艺口径补充",
-      "publishedAt": "2026-08-25"
+      "publishedAt": "2026-08-25",
+      "verifiedAt": "2026-10-09"
     },
     {
       "title": "SambaNova SN50：补充 16 RDU 机架功耗",
@@ -1470,7 +1632,8 @@
       "sourceId": "hotchips",
       "publisher": "SambaNova / Hot Chips",
       "kind": "参数边界澄清",
-      "publishedAt": "2026-08"
+      "publishedAt": "2026-08",
+      "verifiedAt": "2026-10-09"
     },
     {
       "title": "OpenAI Jalapeño：补齐 HBM4、矩阵算力与功耗",
@@ -1479,7 +1642,8 @@
       "sourceId": "hotchips",
       "publisher": "OpenAI / Hot Chips",
       "kind": "规格补录",
-      "publishedAt": "2026-08-25"
+      "publishedAt": "2026-08-25",
+      "verifiedAt": "2026-10-09"
     },
     {
       "title": "SambaNova SN50：产品资料表列 DDR5 最高 2 TB",
@@ -1487,7 +1651,8 @@
       "url": "https://sambanova.ai/hubfs/SambaNova%20SN50%20RDU.pdf",
       "sourceId": "sambanova-rdu",
       "publisher": "SambaNova",
-      "kind": "参数更正"
+      "kind": "参数更正",
+      "verifiedAt": "2026-10-07"
     },
     {
       "title": "Taalas HC1：Mask ROM 固定权重与可编程 SRAM",
@@ -1496,7 +1661,8 @@
       "sourceId": "taalas-log",
       "publisher": "Taalas",
       "kind": "新增芯片档案",
-      "publishedAt": "2026-02-19"
+      "publishedAt": "2026-02-19",
+      "verifiedAt": "2026-10-02"
     },
     {
       "title": "SK hynix：9 月 28 日 HBM4E 展示进展",
@@ -1505,7 +1671,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "新公告",
-      "publishedAt": "2026-09-28"
+      "publishedAt": "2026-09-28",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "华为：新增 Atlas 960E 与 960 路线",
@@ -1514,7 +1681,8 @@
       "sourceId": "huawei-newsroom",
       "publisher": "Huawei",
       "kind": "新公告",
-      "publishedAt": "2026-09-17"
+      "publishedAt": "2026-09-17",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "DDR5：512 GB RDIMM 验证进展",
@@ -1523,7 +1691,8 @@
       "sourceId": "micron-newsroom",
       "publisher": "Micron",
       "kind": "新公告",
-      "publishedAt": "2026-09-15"
+      "publishedAt": "2026-09-15",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "HBF / PIM：补充展示与 KV 分层",
@@ -1532,7 +1701,8 @@
       "sourceId": "skhynix-newsroom",
       "publisher": "SK hynix",
       "kind": "新公告",
-      "publishedAt": "2026-09-17"
+      "publishedAt": "2026-09-17",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "Rubin：新增 MLPerf preview 证据",
@@ -1541,7 +1711,8 @@
       "sourceId": "nvidia-blog",
       "publisher": "NVIDIA",
       "kind": "系统验证",
-      "publishedAt": "2026-09-16"
+      "publishedAt": "2026-09-16",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "Cerebras：Gimlet 分离式推理部署计划",
@@ -1550,7 +1721,8 @@
       "sourceId": "cerebras-blog",
       "publisher": "Cerebras",
       "kind": "新公告",
-      "publishedAt": "2026-09-28"
+      "publishedAt": "2026-09-28",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "LPDDR6：补充平台验证线索",
@@ -1559,7 +1731,8 @@
       "sourceId": "samsung-tech-blog",
       "publisher": "Samsung Semiconductor",
       "kind": "有限核验",
-      "publishedAt": "2026-09-23"
+      "publishedAt": "2026-09-23",
+      "verifiedAt": "2026-09-29"
     },
     {
       "title": "Rebellions：日本部署合作",
@@ -1568,7 +1741,8 @@
       "sourceId": "rebellions-news",
       "publisher": "Rebellions",
       "kind": "合作进展",
-      "publishedAt": "2026-09-15"
+      "publishedAt": "2026-09-15",
+      "verifiedAt": "2026-09-29"
     }
   ],
   "reviewSummary": {

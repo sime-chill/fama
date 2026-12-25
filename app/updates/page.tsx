@@ -1,6 +1,8 @@
+/* oxlint-disable next/no-html-link-for-pages -- Static export uses native links. */
 import type { Metadata } from 'next';
 import {
   BadgeCheck,
+  ArrowRight,
   CircleDotDashed,
   Clock3,
   DatabaseZap,
@@ -9,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+import { famaPath } from '@/lib/paths';
 import candidatesData from '@/data/inbox/candidates.json';
 import researchUpdates from '@/data/research-updates.json';
 import sourceStateData from '@/data/source-state.json';
@@ -51,7 +54,7 @@ export default function UpdatesPage() {
           数据维护与更新监控
         </h1>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          每日扫描官方会议、厂商产品页与工程博客。新链接先进入候选队列，核对原文后才更新正式芯片资料；发布日期、核验日期和计划供货时间分别记录。
+          每天检查官方来源，核对原文后更新产品规格、架构和供货状态。模型发布、芯片动态与硬件架构论文每周汇编两次。
         </p>
       </section>
 
@@ -82,24 +85,20 @@ export default function UpdatesPage() {
       </section>
 
       <section className="pt-10">
-        <h2 className="text-2xl font-semibold">最近核验：{researchUpdates.verifiedAt}</h2>
-        <p className="mt-3 text-xs leading-6 text-muted-foreground">{researchUpdates.scope}</p>
-        <p className="mt-1 text-xs leading-6 text-muted-foreground">
-          扫描未成功的入口：{researchUpdates.failedSources.join('、')}。
-        </p>
-        <p className="mt-1 text-xs leading-6 text-muted-foreground">{researchUpdates.limitations}</p>
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
-          {researchUpdates.items.map((item) => (
-            <article key={item.url} className="rounded-[20px] border border-white/8 bg-white/[0.025] p-5">
-              <p className="text-[10px] text-primary">{item.kind}</p>
-              <h3 className="mt-2 text-sm font-medium">{item.title}</h3>
-              <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.summary}</p>
-              <a href={item.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs text-primary">
-                {item.publisher} 原文 <ExternalLink className="size-3" />
-              </a>
-            </article>
-          ))}
-        </div>
+        <h2 className="text-2xl font-semibold">最近核验 · {researchUpdates.verifiedAt}</h2>
+        {researchUpdates.failedSources.length > 0 && (
+          <p className="mt-3 text-xs leading-6 text-muted-foreground">
+            本轮扫描未成功的入口有 {researchUpdates.failedSources.join('、')}。
+          </p>
+        )}
+        {researchUpdates.zeroLinkSources.length > 0 && (
+          <p className="mt-1 text-xs leading-6 text-muted-foreground">
+            本轮未返回有效链接的入口有 {researchUpdates.zeroLinkSources.join('、')}。
+          </p>
+        )}
+        <a href={famaPath('/briefs/')} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">
+          阅读半周报与往期归档 <ArrowRight className="size-4" />
+        </a>
       </section>
 
       <section className="pt-10">

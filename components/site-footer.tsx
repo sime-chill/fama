@@ -4,7 +4,7 @@ import { famaPath } from '@/lib/paths';
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-7xl px-4 pb-28 pt-12 text-xs text-muted-foreground sm:px-8 sm:pb-10">
+    <footer className="mx-auto w-full max-w-7xl px-4 pb-28 pt-12 text-xs text-muted-foreground sm:px-8 lg:pb-10">
       <div className="flex flex-col gap-3 border-t border-white/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p>FAMA · Flagship AI Accelerator Memory Architectures</p>
         <div className="flex gap-4">

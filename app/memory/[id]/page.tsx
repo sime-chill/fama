@@ -125,7 +125,7 @@ export default async function MemoryDetailPage({ params }: PageProps) {
                   className="grid grid-cols-[auto_1fr] gap-3 text-sm leading-6 text-muted-foreground"
                 >
                   <span className="font-mono text-[10px] text-primary">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                   {item}
                 </li>

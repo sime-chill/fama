@@ -137,3 +137,10 @@ body {
     @apply font-sans;
   }
 }
+
+/* Keep the edition readable without client JavaScript on the static site. */
+.brief-reader:has(input[value="LLM 模型"]:checked) [data-topic]:not([data-topic="LLM 模型"]),
+.brief-reader:has(input[value="AI 芯片"]:checked) [data-topic]:not([data-topic="AI 芯片"]),
+.brief-reader:has(input[value="硬件架构论文"]:checked) [data-topic]:not([data-topic="硬件架构论文"]) {
+  display: none;
+}

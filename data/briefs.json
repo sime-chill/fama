@@ -1,0 +1,81 @@
+{
+  "archiveThrough": "2026-12-24",
+  "issues": [
+    {
+      "date": "2026-12-25",
+      "cutoff": "2026-12-25T18:18:00+08:00",
+      "title": "GLM-5.4 的循环架构、征程 7P 的内存带宽与 Adelia 推理芯片",
+      "entries": [
+        {
+          "date": "2026-07-01",
+          "topic": "AI 芯片",
+          "body": "[Google Cloud](https://cloud.google.com/blog/topics/developers-practitioners/scaling-llm-inference-multi-node-kv-cache-offloading-with-gke-managed-lustre?hl=en) 公布六台 A3 Mega 共享 KV 缓存的实验。48 颗 [H100 SXM](/chips/nvidia-h100/) 运行 Llama-3.3-70B 时，多台服务器从 Managed Lustre 读回已经算好的提示词前缀，所需的 GPU 小时数减少近 60%。",
+          "note": "实验使用 5 万 token 的提示词，前缀命中率为 95%。GPU 小时数衡量整个集群消耗的计算资源。"
+        },
+        {
+          "date": "2026-12-11",
+          "topic": "LLM 模型",
+          "body": "[AMD](https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html) 公布 ReWiND 推测解码实验。草稿模型只读最近 4,096 个 token，并把位置索引移回训练范围，Kimi-K3 仍用完整上下文验证候选。八颗 [MI355X](/chips/amd-mi355x/) 处理 400 万 token 时，解码速度达到主模型单独运行的 2.60 倍。",
+          "note": "数据来自 PG19 单请求贪心解码。读取全部前缀时，Inferact DSpark 草稿模型反而将解码速度拉低至基准的 0.40 倍。"
+        },
+        {
+          "date": "2026-12-22",
+          "topic": "LLM 模型",
+          "body": "[Red Hat](https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity) 公布 Amazon Ergo 的稀疏算子原型。如果分给同一专家的所有 token 都用不到某行权重，算子就跳过这次显存读取。在两台八卡 [B200](/chips/nvidia-b200/) 服务器上运行 AgentX，16 个会话并发时，单用户解码速度从每秒 295 个 token 提高到 325 个。",
+          "note": "两台服务器分别负责预填充和解码。4 至 32 个会话并发时，总吞吐量相近。实验路径默认关闭。"
+        },
+        {
+          "date": "2026-12-23",
+          "topic": "LLM 模型",
+          "body": "[Inferact 与 vLLM](https://vllm.ai/blog/2026-12-23-glm54-day0) 公布 [智谱 GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) 的推理实现。模型将中间 28 层执行两遍，复用同一套权重，实际计算深度从 78 层增加到 106 层。模型支持 100 万 token 上下文，两轮计算分别保存 KV 缓存。",
+          "note": "在 [GB300](/chips/nvidia-gb300-nvl72/) 的两个计算托盘上，8 颗 GPU 把跨卡归约、残差相加、归一化和量化合并执行。采用 MXFP8 权重、NVFP4 KV、32K 输入和 DFlash2 时，单会话每步解码耗时中位数从 12.80 毫秒降到 8.90 毫秒。"
+        },
+        {
+          "date": "2026-12-23",
+          "topic": "硬件架构论文",
+          "body": "[KAIST 与 HyperAccel](https://arxiv.org/abs/2612.38093) 公开 [Adelia](/chips/hyperaccel-adelia/) 的论文录用稿。这颗 4 nm 推理芯片让四个矩阵引擎共用一次权重读取。预填充时并行处理同一句话中的多个 token，解码时同时处理不同请求的下一个 token。",
+          "note": "论文已发表于 2026 年 4 月的 IEEE JSSC。原型芯片的 FP16 峰值为 8.19 TFLOPS，性能测试用片上电路模拟 1.64 TB/s 的外存带宽。",
+          "paper": "Adelia: A 4-nm LLM Processing Unit With Streamlined Dataflow and Dual-Mode Parallelism for Maximizing Hardware Efficiency"
+        },
+        {
+          "date": "2026-12-24",
+          "topic": "AI 芯片",
+          "body": "[地平线](https://www.horizon.auto/news/technology/495) 公布[征程 7P](/chips/horizon-journey-7p/) 的内存规格。12 月 18 日亮相的这颗 SoC 支持 [LPDDR6](/memory/lpddr/)，接口峰值带宽为 768 GB/s，计划于 2027 年推向市场。",
+          "note": "地平线称 BPU 可用带宽较上代提升 4 倍，其中也包括图像处理器等模块减少访存后节省的带宽。"
+        },
+        {
+          "date": "2026-12-24",
+          "topic": "AI 芯片",
+          "body": "[沐曦](https://www.metax-tech.com/ndetail/12725.html) 与 FlagOS 公开 GLM-5.4 的 W8A8 量化版本。[部署示例](https://huggingface.co/FlagRelease/GLM-5.4-INT8-metax-FlagOS) 采用四台八卡 [曦云 C550](/chips/metax-c550/) 服务器，每个模组配备 64 GB HBM2e，最大功耗 450 W。",
+          "note": "厂商给出的 896 GB/s 是 MetaXLink 八卡全互连带宽。单模组显存带宽和这套配置的吞吐量尚未披露。"
+        },
+        {
+          "date": "2026-12-24",
+          "topic": "硬件架构论文",
+          "body": "清华大学、无问芯穹等团队提交 [Rivus 预印本](https://arxiv.org/pdf/2612.40458)。源端 CPU 把分散的 KV 按层拼成连续块，网卡通过 GPUDirect RDMA 直接写进目标 [H200](/chips/nvidia-h200/)，让计算和传输同时进行。",
+          "note": "实验平台有 4 台服务器，每台配备 8 颗 H200 和 8 张 400 Gb/s 网卡。在 GLM-5.3 上，命中 16K 至 128K 前缀并新增 2,048 至 8,192 个 token 时，远端主机内存命中比本地显存命中多花 0.3% 至 4.8% 的预填充时间。测量排除了 9.4 至 23.2 毫秒的一次性元数据查找。",
+          "paper": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed"
+        },
+        {
+          "date": "2026-12-24",
+          "topic": "硬件架构论文",
+          "body": "Lucian Bicsi 提交 [KVBits 预印本](https://arxiv.org/pdf/2612.40502)，将 Qwen3-4B 跨层的 [KV 缓存](/memory/kv-cache/) 合成一份 INT4 编码。最初 4 个和最近 128 个 token 保持原精度，中间每个 token 的缓存从 144 KiB 降到 2 KiB。",
+          "note": "单张 24 GB NVIDIA L4 处理每条 32,000 个 token 的序列时，BF16 缓存在批量 4 时显存不足，KVBits 在批量 64 时占用 19.02 GB。LongBench 八项子集均分从 57.31 变为 56.92。",
+          "paper": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache"
+        },
+        {
+          "date": "2026-12-25",
+          "topic": "AI 芯片",
+          "body": "[vLLM Ascend](https://github.com/vllm-project/vllm-ascend/pull/27054) 合入 [SSD 预取调度优化](/memory/kv-cache/)。数据从 SSD 回填至主机内存期间，先执行已经就绪的请求。在昇腾 A3 上运行 GLM-5.3-Flash，输入 128K、输出 1 个 token、并发 32 时，平均首 token 等待从 17.562 秒缩短到 11.994 秒。",
+          "note": "同日合入的[缓存布局优化](https://github.com/vllm-project/vllm-ascend/pull/27686)去掉分片间的对齐填充。8 层 GLM-5.3 和 12 层 Kimi-K3 的缓存申请量分别减少 55.27% 和 20.68%。两项均使用裁剪模型，未测量物理内存占用。"
+        },
+        {
+          "date": "2026-12-25",
+          "topic": "AI 芯片",
+          "body": "[vLLM Ascend](https://github.com/vllm-project/vllm-ascend/pull/26131) 为 [昇腾 950DT](/chips/huawei-ascend950dt/) 的 HiSparse 加入自动预取。每组四层共用一次缓存缺失判断，后三层的读取和前面各层的计算可以同时进行。",
+          "note": "八颗 950DT 运行 GLM-5.2，全局批量为 32 时，四组负载的稳态解码吞吐量提高 1.54% 至 3.03%。批量增至 64 时，LongBenchV2 吞吐量下降 4.46%。"
+        }
+      ]
+    }
+  ]
+}

@@ -17,13 +17,16 @@ fama/
 ├── .github/workflows/       # Pages 部署、每日官方源扫描
 ├── .openai/hosting.json     # OpenAI Sites/Vite 托管配置
 ├── app/                     # 页面、布局、全局样式
+│   ├── briefs/              # 最新半周报、固定期次与历史归档
 │   ├── chips/               # 芯片详情与索引
 │   ├── memory/              # Memory 专题
 │   ├── sources/             # 来源说明
-│   ├── updates/             # 更新记录页面
+│   ├── updates/             # 监控状态与审核队列
 │   └── vendors/             # 厂商路线页面
 ├── components/              # 实际使用的 React 组件
 ├── data/
+│   ├── briefs.json          # 半周报期次、截止时间和正文
+│   ├── research-updates.json # 核验记录与编稿资料
 │   ├── inbox/               # 自动发现、待人工审核的候选
 │   ├── latest-chips.ts       # 新增/重点更新芯片
 │   ├── source-state.json     # 扫描增量状态

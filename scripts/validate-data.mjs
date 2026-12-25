@@ -68,6 +68,89 @@ for (const item of inbox.items) {
   );
 }
 
+const research = await readJson('data/research-updates.json');
+const briefs = await readJson('data/briefs.json');
+const topics = new Set(['LLM 模型', 'AI 芯片', '硬件架构论文']);
+const validDay = (value) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value)) &&
+  new Date(value).toISOString().slice(0, 10) === value;
+
+assert(validDay(briefs.archiveThrough), '缺少历史归档截止日');
+assert(briefs.issues.length, '至少需要一期半周报');
+for (const row of research.items) {
+  assert(validDay(row.verifiedAt), '资料缺少核验日期 ' + row.title);
+  assertHttps(row.url, row.title);
+}
+
+const catalog = await Promise.all(
+  ['lib/catalog.ts', 'data/latest-chips.ts'].map((file) =>
+    readFile(resolve(root, file), 'utf8'),
+  ),
+);
+const targets = new Set(['/vendors/']);
+for (const content of catalog) {
+  const [chips, memory = ''] = content.split('export const memoryTopics:');
+  for (const [section, data] of [
+    ['chips', chips],
+    ['memory', memory],
+  ]) {
+    for (const [, id] of data.matchAll(/^    id: '([^']+)',/gm)) {
+      targets.add('/' + section + '/' + id + '/');
+    }
+  }
+}
+for (const [i, issue] of briefs.issues.entries()) {
+  const day = issue.date;
+  assert(
+    validDay(day) && day > briefs.archiveThrough && issue.title.trim(),
+    '半周报日期或标题无效 ' + day,
+  );
+  assert(
+    issue.cutoff.startsWith(day + 'T') &&
+      issue.cutoff.endsWith('+08:00') &&
+      Number.isFinite(Date.parse(issue.cutoff)),
+    '半周报需要北京时间截止时刻 ' + day,
+  );
+  assert(
+    i === 0 || day < briefs.issues[i - 1].date,
+    '半周报日期须唯一且按新到旧排列 ' + day,
+  );
+  const seen = new Set();
+  let previous = '';
+  for (const entry of issue.entries) {
+    assert(
+      topics.has(entry.topic) && entry.body.trim(),
+      '半周报分类或正文无效 ' + day,
+    );
+    if (entry.topic === '硬件架构论文') {
+      assert(entry.paper?.trim(), '请填写论文原题 ' + day);
+    }
+    if (entry.date) {
+      assert(
+        validDay(entry.date) && entry.date >= previous && entry.date <= day,
+        '事件时间无效或未按时间排序 ' + entry.date,
+      );
+      previous = entry.date;
+    }
+    const links = [
+      ...(entry.body + '\n' + entry.note).matchAll(/\[[^\]]+\]\(([^)]+)\)/g),
+    ];
+    const sources = links.filter(([, url]) => url.startsWith('https://'));
+    assert(sources.length > 0, '半周报缺少一手链接 ' + entry.body);
+    assert(
+      !seen.has(sources[0][1]),
+      '同一期内请合并相同来源的新闻 ' + sources[0][1],
+    );
+    seen.add(sources[0][1]);
+    for (const [, url] of links) {
+      if (url.startsWith('/'))
+        assert(targets.has(url), '半周报站内链接无对应资料 ' + url);
+      else assertHttps(url, day);
+    }
+  }
+}
+
 console.log(
-  `数据检查通过：${watch.sources.length} 个官方监控源，${inbox.items.length} 个候选项。`,
+  `数据检查通过：${watch.sources.length} 个官方监控源，${inbox.items.length} 个候选项，${briefs.issues.length} 期半周报。`,
 );

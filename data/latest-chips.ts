@@ -29,9 +29,8 @@ export const latestChips: ChipRecord[] = [
     workload: '模型训练与推理 / 通用计算 / 科学计算',
     oneLiner: '曦云 C550 每个模组配备 64 GB HBM2e。同一台服务器里的 8 颗 GPU 通过 MetaXLink 两两直连。',
     overview: [
-      '沐曦在 2024 年交付过一套包含 128 台曦云 C550 服务器的集群。C550 与 C500 同属 XCORE 1.0，前者采用 OAM 模组，支持机内八卡全互连，最大功耗为每模组 450 W。',
-      '2026 年 12 月 24 日，沐曦公布曦云 C 系列对 GLM-5.4 的适配，涉及循环注意力和 KV 缓存。沐曦与众智 FlagOS 社区提供了权重和激活均采用 8 位量化的模型版本。',
-      'FlagOS 部署示例使用 4 台各配 8 颗 C550 的服务器。它把模型分成 4 个流水线阶段，每个阶段使用 8 路张量并行，同时开启专家并行。最大序列长度设为 65,536 个 token，文档未给出这套配置的吞吐量。',
+      '曦云 C550 与 C500 同属 XCORE 1.0。C550 采用 OAM 模组，支持机内八卡全互连，单模组最大功耗为 450 W。沐曦已于 2024 年交付一套包含 128 台 C550 服务器的集群。',
+      'FlagOS 提供了 GLM-5.4 的 W8A8 部署示例。四台八卡服务器分担四个流水线阶段，每个阶段使用八路张量并行，同时开启专家并行。示例的最大序列长度设为 65,536 个 token。',
     ],
     memoryType: '每模组 HBM2e + 机内 MetaXLink + 可选 3D Mesh',
     memoryLayers: [
@@ -115,8 +114,7 @@ export const latestChips: ChipRecord[] = [
     overview: [
       '英伟达于 2022 年 9 月宣布 H100 量产。SXM 版启用 132 个流式多处理器（SM），每个 SM 有 4 个第四代 Tensor Core，共 528 个。Transformer Engine 可在 FP8 和 16 位精度之间切换。',
       '同为 80 GB 的早期 H100 PCIe 版采用 HBM2e，启用 114 个 SM。另一款 H100 NVL 每颗配备 94 GB HBM3，带宽为 3.9 TB/s。两颗 NVL 配对后才有 188 GB 显存。',
-      'Google Cloud 在 6 台 A3 Mega 上运行 Llama-3.3-70B，共使用 48 颗 H100 SXM。节点把已经算好的提示词前缀存入 Managed Lustre，其他节点命中相同前缀后可以跳过这部分预填充。',
-      '在提示词长 5 万 token、提问长 256 个 token、输出 512 个 token、前缀命中率 95% 的测试中，Google Cloud 报告所需的 GPU 小时数减少近 60%。这个数字衡量集群消耗的计算资源。单次请求能快多少，还取决于读回缓存和重新计算各要花多久。',
+      'Google Cloud 的 A3 Mega 实例配备 8 颗 H100 SXM，合计 640 GB 显存。多个实例可通过 Managed Lustre 共享提示词前缀的 KV 缓存，减少重复计算。',
     ],
     memoryType: 'HBM3 + 片上 L2 + SM 共享内存',
     memoryLayers: [
@@ -741,11 +739,8 @@ export const latestChips: ChipRecord[] = [
     workload: '大模型训练 / 长上下文推理',
     oneLiner: '一个液冷机架连接 72 颗 Blackwell Ultra GPU 和 36 颗 Grace CPU。模型和活跃的 KV 缓存主要占用 GPU 侧的 20 TB 显存。',
     overview: [
-      'GLM-5.4 的中间 28 层会执行两轮。两轮共用权重，但各自保存 KV。Inferact 与 vLLM 将跨卡归约、残差相加、归一化和量化合成一次算子调用，同时为小批量调整矩阵乘法、专家和稀疏注意力算子。',
-      '测试从 GB300 系统中取两个计算托盘，共用 8 颗 GPU 做张量并行。使用 MXFP8 权重、NVFP4 KV 缓存、32K 输入和 DFlash2 每步 5 个草稿 token 时，专用解码路径将单会话每步耗时中位数从 12.80 毫秒缩短至 8.90 毫秒。16 个并发会话下则从 28.64 毫秒降至 24.69 毫秒。',
       '每颗 GPU 由两块裸片组成，通过 10 TB/s 的 NV-HBI 通信。CUDA 将两块裸片视作一颗 GPU。Blackwell Ultra 还提高了特殊函数单元执行 Softmax 相关指令的吞吐，减少注意力计算中等待指数运算的时间。',
-      'AWS 在 2025 年 12 月开放了采用 GB300 NVL72 的 EC2 P6e-GB300。英伟达在 2026 年 12 月公布了同一平台上调整推理软件配置的结果。',
-      '运行 Llama 3.1 8B Instruct 时，英伟达采用 NVFP4 精度、张量并行度 1 和 32 路并发。基础 vLLM 配置每颗 GPU 每秒输出 1,027 个 token，NIM 调优后达到基线的 1.96 倍，首个 token 的平均等待时间为 334 毫秒，后续 token 平均间隔 15.4 毫秒。',
+      'AWS 于 2025 年 12 月开放了采用 GB300 NVL72 的 EC2 P6e-GB300 实例。模型可以只占用其中几个计算托盘，跨卡通信量取决于模型的切分方式。',
     ],
     memoryType: 'GPU 侧 HBM3E + Grace 侧 LPDDR5X',
     memoryLayers: [
@@ -758,13 +753,6 @@ export const latestChips: ChipRecord[] = [
     architecture: ['双裸片 GPU', 'NV-HBI', 'NVLink 5', 'NVLink-C2C'],
     watchItems: ['机架与单颗 GPU 的功耗', '本地读写与跨卡通信', '固定并发和延迟条件下的吞吐'],
     officialSources: [
-      {
-        title: 'GLM-5.4 on vLLM: Day-0 Support for Large Looped Model',
-        publisher: 'Inferact · vLLM',
-        url: 'https://vllm.ai/blog/2026-12-23-glm54-day0',
-        date: '2026-12-23',
-        note: '取专用解码与常规解码的逐步计时对照。两个计算托盘共 8 颗 GPU，不采用模拟草稿接受长度的 AgentX 数据。',
-      },
       {
         title: 'NVIDIA GB300 NVL72',
         publisher: 'NVIDIA',
@@ -797,6 +785,13 @@ export const latestChips: ChipRecord[] = [
         url: 'https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models',
         date: '2026-12-04',
         note: '图 1 附文列出 Llama 3.1 8B Instruct 的并发数、精度、基线和每颗 GPU 的吞吐变化。',
+      },
+      {
+        title: 'GLM-5.4 on vLLM: Day-0 Support for Large Looped Model',
+        publisher: 'Inferact · vLLM',
+        url: 'https://vllm.ai/blog/2026-12-23-glm54-day0',
+        date: '2026-12-23',
+        note: '取专用解码与常规解码的逐步计时对照。两个计算托盘共 8 颗 GPU，不采用模拟草稿接受长度的 AgentX 数据。',
       },
     ],
     thirdPartySources: [],
@@ -1204,10 +1199,6 @@ export const latestChips: ChipRecord[] = [
     workload: '模型训练 / 长上下文推理 / 科学计算',
     oneLiner: 'H200 SXM 将单颗显存从 H100 SXM 的 80 GB 增至 141 GB，带宽从 3.35 TB/s 提高到 4.8 TB/s。两者的 NVLink 双向带宽均为每颗 900 GB/s。',
     overview: [
-      '清华大学、无问芯穹等团队在 4 个节点上验证了 Rivus。每节点配备 8 颗 H200、1.8 TiB 可用主机内存和 8 张 400 Gb/s InfiniBand 网卡。源端 CPU 将分散的 KV 按层拼成连续块，网卡通过 GPUDirect RDMA 直接写入目标 GPU。',
-      'GLM-5.3 使用八路张量并行和 FP8 KV。当前缀长 16K 至 128K、另有 2,048 至 8,192 个新 token 时，命中远端主机内存比命中本地显存多花 0.3% 至 4.8% 的预填充时间。这项测试排除了 9.4 至 23.2 毫秒的一次性元数据查找。',
-      '蚂蚁国际在一台八卡 H200 服务器上用 SGLang 运行 DeepSeek-V4.1-Flash-1017，四张卡预填充，四张卡解码。预填充末段重放 CUDA 图，减少 CPU 反复发起算子的次数。DSpark 验证候选 token 时，同一请求的多条查询共用从 FP4 缓存解包的一块键，再用 FP8 打分。',
-      '结合专家分发、计算和结果合并等优化，32 并发下平均端到端延迟从 3,882.58 降到 2,976.02 毫秒，缩短 23.35%。每个请求共享 61,440 个前缀 token，另有 4,096 个独立输入，目标输出 512 个 token，目标前缀命中率 93%。报告只标明 H200，未区分板卡版本。',
       '英伟达在 2023 年 11 月发布 H200。八卡 HGX H200 节点合计配备 1,128 GB HBM3e，各卡本地显存的理论带宽相加为 38.4 TB/s。卡间交换数据另走 NVLink 和第三代 NVSwitch。',
       'H200 还有采用双槽 PCIe 设计的 NVL 版本，最高可配置 TDP 为 600 W。它也配备 141 GB HBM3e，FP8 稀疏峰值为 3,341 TFLOPS。本页主规格采用 SXM 版本。',
       'Cloudflare 在两台各装 8 张 H200 的服务器上运行 Kimi K2.7 Code，一台处理输入，另一台逐个生成 token。两台机器之间要传输输入对应的 KV 缓存，提示词越长，需要搬运的数据越多。',
@@ -1223,20 +1214,6 @@ export const latestChips: ChipRecord[] = [
     architecture: ['Hopper', '第四代 Tensor Core', 'HBM3e', '第四代 NVLink'],
     watchItems: ['SXM 与 NVL 功耗上限', '稠密与稀疏口径', '预填充与解码之间的传输时间'],
     officialSources: [
-      {
-        title: 'Rivus：从远端主机逐层读取 KV 缓存',
-        publisher: '清华大学、无问芯穹等 · arXiv',
-        url: 'https://arxiv.org/pdf/2612.40458',
-        date: '2026-12-24',
-        note: '预印本第 5.1、5.3 节及图 12b。远端 DRAM 与本地显存对照单独计量预填充，排除 9.4 至 23.2 毫秒的一次性元数据查找。',
-      },
-      {
-        title: 'Optimizing DeepSeek-V4.1-Flash on H200 with SGLang PD Disaggregation — Part II',
-        publisher: '蚂蚁国际 · LMSYS',
-        url: 'https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d',
-        date: '2026-12-23',
-        note: '第 1 至 6 节在单台八卡主机上逐步叠加优化。以目标前缀命中率 93%、32 并发的平均端到端延迟为准。',
-      },
       {
         title: 'NVIDIA H200 GPU',
         publisher: 'NVIDIA',
@@ -1268,6 +1245,20 @@ export const latestChips: ChipRecord[] = [
         url: 'https://blog.cloudflare.com/open-sourcing-infire/',
         date: '2026-12-11',
         note: '核对 Kimi K2.7 Code 的两台八卡服务器、Mooncake 传输路径及 BF16 对照缓存量。',
+      },
+      {
+        title: 'Rivus：从远端主机逐层读取 KV 缓存',
+        publisher: '清华大学、无问芯穹等 · arXiv',
+        url: 'https://arxiv.org/pdf/2612.40458',
+        date: '2026-12-24',
+        note: '预印本第 5.1、5.3 节及图 12b。远端 DRAM 与本地显存对照单独计量预填充，排除 9.4 至 23.2 毫秒的一次性元数据查找。',
+      },
+      {
+        title: 'Optimizing DeepSeek-V4.1-Flash on H200 with SGLang PD Disaggregation — Part II',
+        publisher: '蚂蚁国际 · LMSYS',
+        url: 'https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d',
+        date: '2026-12-23',
+        note: '第 1 至 6 节在单台八卡主机上逐步叠加优化。以目标前缀命中率 93%、32 并发的平均端到端延迟为准。',
       },
     ],
     thirdPartySources: [],
@@ -1351,7 +1342,7 @@ export const latestChips: ChipRecord[] = [
     workload: '多摄像头感知 / 面向 L4 自动驾驶',
     oneLiner: '征程 7P 把图像处理和感知模型放在一起训练，让 12 路摄像头的画面保留更多供模型判断的细节。',
     overview: [
-      '2026 年 12 月 18 日，地平线发布面向 L4 自动驾驶的征程 7P，计划在 2027 年推向市场。这颗 SoC 首次集成第四代 BPU 黎曼和 CV ISP，支持 LPDDR6，内存接口峰值带宽为 768 GB/s。',
+      '征程 7P 面向 L4 自动驾驶，集成第四代 BPU 黎曼和 CV ISP。地平线于 2026 年 12 月 18 日发布这款 SoC，计划在 2027 年推向市场。',
       '传统图像信号处理器（ISP）通常按人眼观感调校颜色和明暗。地平线让机器视觉图像处理器（CV ISP）与智驾算法一起训练，使图像处理过程也能根据感知任务的结果调整。',
       'CV ISP 支持 12 路摄像头同时在线，整个图像处理流水线支持 12 位数据。地平线公布的最低延时为 400 微秒，覆盖 CV ISP 这个环节。从感知到车辆执行指令还要经过模型推理和控制等步骤。',
     ],
