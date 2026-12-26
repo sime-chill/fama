@@ -1,9 +1,10 @@
 {
-  "verifiedAt": "2026-12-25",
-  "scope": "补录曦云 C550、H100 SXM 和征程 7P 的 LPDDR6 规格。更新昇腾、MI355X、B200、GB300 与 H200 的推理案例，补充跨层压缩、远程读取和 SSD 回填实验。",
+  "verifiedAt": "2026-12-26",
+  "scope": "补录曦云 C588、C600 和 Arc Pro B60。核对 MI300X 八卡直连、Gaudi 3 两种板卡的功耗与 SRAM 读写带宽、马赫 M100 搭载车型和两代 MRDIMM 接口。",
   "failedSources": [
     "Tenstorrent",
     "Marvell Custom Silicon",
+    "Xiaomi Investor Relations",
     "Li Auto Investor Relations",
     "Micron Newsroom",
     "AMD Instinct"
@@ -13,8 +14,68 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "部分监控入口未返回可用链接，已补查厂商资料和项目原文。征程 7P 尚未上市。C550 的 GLM-5.4 配置为部署示例。昇腾软件更新按主线合入时间记录，SSD 对照未采用不同分支记载不一致的 DRAM 容量。",
+  "limitations": "部分自动监控入口未返回可用链接，已补查产品页、公司公告和工程资料。曦云的在研方案与量产规格分列。MRDIMM 接口芯片送样不代表服务器已按最高速率运行。",
   "items": [
+    {
+      "title": "SGLang 让 24 GB 显存的 Arc Pro B60 按需加载专家",
+      "summary": "SGLang 将 Intel XPU 专家分页支持合入主线。单卡运行完整的 BF16 版 Qwen3-30B-A3B 时，主机用约 55 GiB 存放专家权重，每层 128 个专家共用 24 个显存槽位。开发者测得批量为 1 时解码速度为每秒 11 至 20.5 个 token。",
+      "url": "https://github.com/sgl-project/sglang/pull/55740",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-26",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "title": "昇腾 950 配备 28 个 Cube 核心时可选用 DeepSeek-V4.1-Flash 预览镜像",
+      "summary": "针对配备 28 个 Cube 核心的昇腾 950，部署文档新增 openEuler 预览镜像。提交时开发者核验了 ARM64 镜像清单，AMD64 版本仍在构建。此次只更新文档，未提供推理实测。",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28600",
+      "sourceId": "vllm-ascend",
+      "publisher": "vLLM Ascend",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-26",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "title": "SGLang 公布 Ling-3.3-flash 在四颗 GB300 上的推测解码实测",
+      "summary": "Ling-3.3-flash 有约 5,600 亿参数，每个 token 激活约 250 亿。72 层中有 63 层 KDA 和 9 层压缩稀疏注意力。四卡张量并行、输入无缓存、每次生成 512 个 token 时，启用 DSpark 让小模型拟稿、主模型核验。输入 1,024 个 token 的单请求输出从每秒 124.9 个 token 升到 201.7 个，32K 输入、四路并发时总吞吐提高 18%。",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash",
+      "sourceId": "sglang",
+      "publisher": "inclusionAI · SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "title": "A 28nm Tactile-to-Control Processor Enabling 4.6-ms, 1.4-mJ/Loop Agile Reaction for Scalable Dexterous-Hand Sensing",
+      "summary": "预印本。28 nm 原型芯片用同一组乘加单元做流式滤波和稀疏推理，峰值缓冲需求降至稠密方案的约三成。0.9 V、520 MHz 下每次触觉控制闭环耗时 4.6 毫秒，消耗 1.4 毫焦。抓放任务采用 MuJoCo 硬件在环仿真，力重建环节注入芯片实测的误差与延迟。",
+      "url": "https://arxiv.org/pdf/2612.40755",
+      "sourceId": "tactile-to-control",
+      "publisher": "清华大学、Tachin Technology · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "title": "REFORGE: Rethinking KV Management for Efficient Generative Recommendation Serving",
+      "summary": "作者标注为 ASPLOS 2027 录用稿。系统复用重复行为的 KV，按活跃度将物品 KV 分放在内存和 SSD，读取太慢时直接重算。用扩展至 10 万用户的 KuaiRand-1K 模拟 Ascend NPU1，在 27 组 HSTU 负载上，依次加入行为复用、物品分层与重算、矩阵与向量单元重配后，吞吐量的几何均值分别达到全量 KV 缓存基线的 1.929、2.659 和 3.035 倍。",
+      "url": "https://arxiv.org/pdf/2612.40988",
+      "sourceId": "reforge",
+      "publisher": "上海交通大学、华为 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "summary": "预印本。按矩阵乘法的硬件分块安排多条候选分支。单张昇腾 950DT 运行 BF16 版 Muse Glimmer 1.5 30B 和 DFlash2，启用解码图执行，在 GSM8K 贪心解码、16 路并发下，总吞吐从线性草稿的每秒 1,137.19 个 token 升至 1,306.60 个。关闭图执行后，单请求 MT-Bench 测试的吞吐量下降 42%。",
+      "url": "https://arxiv.org/pdf/2612.40521",
+      "sourceId": "plateautree",
+      "publisher": "华为 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-26"
+    },
     {
       "title": "昇腾 950DT 可提前读取后续三层的 KV",
       "summary": "HiSparse 每四层判断一次哪些 KV 行需要从主机补回。单机八颗 950DT 运行 GLM-5.2，全局批量为 32 时，四组负载的稳态解码吞吐量提高 1.54% 至 3.03%。批量 64 时，LongBenchV2 下降 4.46%。",
@@ -1746,7 +1807,7 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-25",
+    "reviewedAt": "2026-12-26",
     "accepted": 0,
     "rejected": 0,
     "pending": 0,
