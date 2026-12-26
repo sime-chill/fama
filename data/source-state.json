@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-24T07:29:52.477Z",
+  "lastScanAt": "2026-12-26T07:22:00.271Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -391,19 +391,19 @@
       ]
     },
     "dmatrix-newsroom": {
-      "fingerprint": "ebf0cb82df50777dc605d36842c0e79c0a8e4fe543edf4b369055c5d55a74f84",
-      "updatedAt": "2026-12-24T07:29:52.477Z",
+      "fingerprint": "d3ff5ed6e1426d5c7f26ae26b2a2c926d8eec673eb5ea967f3a2f959869119be",
+      "updatedAt": "2026-12-26T07:22:00.271Z",
       "seenUrls": [
         "https://www.d-matrix.ai/product/",
         "https://www.d-matrix.ai/corsair-at-rack-scale/",
         "https://www.d-matrix.ai/scaling-ai-inference-with-3dimc/",
         "https://www.d-matrix.ai/solutions/inference-optimization/",
         "https://www.d-matrix.ai/announcements/squadron-compute-clusters/",
-        "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
         "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
-        "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
-        "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
-        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/"
+        "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
+        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
+        "https://www.d-matrix.ai/corsair-speculative-decoding/",
+        "https://www.d-matrix.ai/demo-cloud-low-latency-inference/"
       ]
     },
     "micron-hbm": {
