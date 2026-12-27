@@ -1,11 +1,10 @@
 {
-  "verifiedAt": "2026-12-26",
-  "scope": "补录曦云 C588、C600 和 Arc Pro B60。核对 MI300X 八卡直连、Gaudi 3 两种板卡的功耗与 SRAM 读写带宽、马赫 M100 搭载车型和两代 MRDIMM 接口。",
+  "verifiedAt": "2026-12-27",
+  "scope": "核对 SK 海力士 HBM4E 量产规格与昇腾 950DT 部署，补录 Trillium、海思端侧 NPU 和 DF1000 单卡带宽，复核 Dojo D1、Trainium2、Ironwood 的存储层次。",
   "failedSources": [
     "Tenstorrent",
-    "Marvell Custom Silicon",
-    "Xiaomi Investor Relations",
     "Li Auto Investor Relations",
+    "Xiaomi Investor Relations",
     "Micron Newsroom",
     "AMD Instinct"
   ],
@@ -14,8 +13,88 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "部分自动监控入口未返回可用链接，已补查产品页、公司公告和工程资料。曦云的在研方案与量产规格分列。MRDIMM 接口芯片送样不代表服务器已按最高速率运行。",
+  "limitations": "部分监控入口抓取失败或未返回可用链接，已补查厂商资料及公告。HBM4E 首批量产供客户验证，未确认规模出货。DF1000 未公开单卡容量及功耗，Dojo 的 15 kW 为训练模块供电能力。",
   "items": [
+    {
+      "title": "SK 海力士开始量产 8 层 32 GB HBM4E",
+      "summary": "8 片 32 Gb 的 1c DRAM 堆叠在 12 nm 逻辑基底上，采用 Advanced MR-MUF 封装。厂商称每引脚速率超过 16 Gb/s，能效比 HBM4 提高超过 20%。首批产品供客户验证，后续按需求扩大供应。6 月送样的 12 层 48 GB 版本未公布量产时间。",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "sourceId": "skhynix-newsroom",
+      "publisher": "SK hynix",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "SGLang 支持多卡分担 DeepSeek-V4.1-Flash 的图像编码",
+      "summary": "开启 --mm-enable-dp-encoder 后，各卡按图像分块数量分工，编码完成后一次汇总，避免重复计算。4 张 B300 运行 FP8 版 DeepSeek-V4.1-Flash-1214，采用 TP4、EP4 和 FA4 视觉注意力。4 路并发、每次请求含 8 张 512 × 512 图像时，开发者测得流式首个 token 的等待时间中位数从 641.7 毫秒降至 372.1 毫秒，缩短 42%。单图请求沿用原路径。",
+      "url": "https://github.com/sgl-project/sglang/pull/60534",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "SGLang 优化 Qwen3.8-Flash-Next 在 MI355X 上的长文本预填充",
+      "summary": "开发者按负载调整 Gated DeltaNet 的计算分块，并合并部分预处理操作。8 张 MI355X 以 BF16、TP8 运行时，单层的两个内核分别节省 29.7% 和 37.2% 的时间。输入 7 万、输出 300 个 token，单路请求的端到端首个 token 等待时间从 1,546.3 毫秒降至 1,517.0 毫秒，降幅 1.89%。结果取三轮测试各轮中位数的平均值。",
+      "url": "https://github.com/sgl-project/sglang/pull/38806",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "vLLM 将混合批次里的预填充与单步解码分开计算",
+      "summary": "FlashAttention 2 在同一批次中按最长查询分配计算块，单步解码会启动大量空闲线程块。vLLM 在未启用解码上下文并行时将两类任务拆成两次调用。开发者用一张 A800 PCIe 80 GB 运行 Llama-3.1-8B-Instruct，输入 1,024、输出 256 个 token。三轮离线测试的平均输入输出总吞吐量从每秒 9,005 个 token 升至 9,922 个，提高 10.2%。",
+      "url": "https://github.com/vllm-project/vllm/pull/58013",
+      "sourceId": "vllm",
+      "publisher": "vLLM",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-26",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "深圳龙岗区公共算力平台上线昇腾 950DT 千卡集群",
+      "summary": "龙岗区城投集团旗下湾东智算公司建设的集群采用昇腾超节点，支持跨物理节点统一内存编址。华为未公布确切卡数、单卡内存容量和超节点型号，无法据此确认部署规模是否达到 Atlas 950 SuperPoD 的配置上限。",
+      "url": "https://e.huawei.com/cn/news/2026/solutions/computing/longgang-district-urban-investment-group",
+      "sourceId": "huawei-newsroom",
+      "publisher": "华为企业业务",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+      "summary": "预印本。作者在高通 SA8797 车载 NPU 上实测，让 4 张静态计算图共享权重与 8 位 KV 缓存，按历史长度选用 512 至 4,096 范围内够用的最小图。W4A16 版 Qwen3-1.7B 输入 240、输出 2,048 个 token，每个进程批量为 1，四个副本各占一核。开启原生 KV 优化的 Genie 合计每秒解码 150.13 个 token，使用自定义线性算子等优化的 eTorch-QNN 为 186.47 个。",
+      "url": "https://arxiv.org/pdf/2612.40642",
+      "sourceId": "etorch-qnn",
+      "publisher": "西安交通大学、极氪 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-24",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "summary": "预印本。作者在 4 张 MI300X 上实测，3 张做预填充，1 张做解码。改由预填充端主动推送 KV 缓存，并调整端口映射、隔离传输队列、合并完成事件。vLLM 运行 Qwen3-30B-A3B-FP8，24 路并发、输入 8K、输出 64 个 token 时，输入输出总吞吐量从每秒 58,961 个 token 升到 87,894 个，每个输出 token 的延迟第 95 百分位从 35.05 毫秒降至 9.19 毫秒。",
+      "url": "https://arxiv.org/pdf/2612.39729",
+      "sourceId": "chiplet-gpu-serving",
+      "publisher": "威斯康星大学麦迪逊分校、加州大学戴维斯分校 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "title": "LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs",
+      "summary": "预印本。循环层重复使用相同权重，作者让高 4 位仅重算激活变化的列，低 4 位复用上轮结果并定期刷新。Huginn-3.5B 循环 32 轮，批量为 1，输入 512、输出 128 个 token。CIMFlow 仿真相对同平台稠密 W8 的解码权重读取量减少 44.52%，解码耗时减少 40.11%。16 篇文档的平均相对困惑度上升 0.195%。硬件评估采用 Nangate45、200 MHz 布局布线和系统仿真，未报告实硅测试。",
+      "url": "https://arxiv.org/pdf/2612.38614",
+      "sourceId": "loopslice-cim",
+      "publisher": "IEIT SYSTEMS · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-23",
+      "verifiedAt": "2026-12-27"
+    },
     {
       "title": "SGLang 让 24 GB 显存的 Arc Pro B60 按需加载专家",
       "summary": "SGLang 将 Intel XPU 专家分页支持合入主线。单卡运行完整的 BF16 版 Qwen3-30B-A3B 时，主机用约 55 GiB 存放专家权重，每层 128 个专家共用 24 个显存槽位。开发者测得批量为 1 时解码速度为每秒 11 至 20.5 个 token。",
@@ -1807,9 +1886,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-26",
-    "accepted": 0,
-    "rejected": 0,
+    "reviewedAt": "2026-12-27",
+    "accepted": 1,
+    "rejected": 2,
     "pending": 0,
     "pendingTotal": 0
   }

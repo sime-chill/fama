@@ -9,11 +9,12 @@
       "title": "HBM4E",
       "url": "https://news.skhynix.com/en/tag/hbm4e/",
       "discoveredAt": "2026-12-27T07:22:11.009Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "HBM"
       ],
-      "reviewNote": ""
+      "reviewNote": "HBM4E 标签页汇总了 12 月量产和 6 月送样两次公告，按各篇原文记录，不重复收录。",
+      "reviewedAt": "2026-12-27"
     },
     {
       "id": "0fdb0140eed1",
@@ -22,11 +23,12 @@
       "title": "AI",
       "url": "https://news.skhynix.com/en/tag/ai",
       "discoveredAt": "2026-12-27T07:22:11.009Z",
-      "status": "pending",
+      "status": "rejected",
       "matchedKeywords": [
         "AI"
       ],
-      "reviewNote": ""
+      "reviewNote": "AI 标签索引已包含同一篇 HBM4E 公告，未提供独立规格。",
+      "reviewedAt": "2026-12-27"
     },
     {
       "id": "7bb9cfc5f4ba",
@@ -35,11 +37,12 @@
       "title": "SK hynix Completes Development and Begins Mass Production of ‘HBM4E’ Dec 27, 2026",
       "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
       "discoveredAt": "2026-12-27T07:22:11.009Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "HBM"
       ],
-      "reviewNote": ""
+      "reviewNote": "已与 6 月送样公告对照。12 月 27 日启动量产的是 8 层 32 GB HBM4E，首批供客户验证。12 层 48 GB 版保留送样状态。已更新 HBM 专题和厂商雷达。",
+      "reviewedAt": "2026-12-27"
     },
     {
       "id": "640a6c7f5dd2",
