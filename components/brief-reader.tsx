@@ -59,7 +59,7 @@ export function BriefReader({ issue }: { issue: Issue }) {
           <span className="h-3.5 w-1 bg-primary" /> FAMA 半周报
         </a>
         <span className="text-xs text-muted-foreground">
-          每周一、周四 · 北京时间 20 点
+          每周一、周四 · 北京时间 18 点
         </span>
       </div>
       <div className="grid gap-10 pt-7 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
