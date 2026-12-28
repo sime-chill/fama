@@ -2,6 +2,87 @@
   "archiveThrough": "2026-12-24",
   "issues": [
     {
+      "date": "2026-12-28",
+      "cutoff": "2026-12-28T18:08:23+08:00",
+      "title": "SK 海力士量产 8 层 HBM4E、Qwen4 十合一模型与昇腾上的算子融合",
+      "entries": [
+        {
+          "date": "2026-12-25",
+          "topic": "LLM 模型",
+          "body": "[vLLM 0.36.0](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) 支持按注意力类型选择 [KV 缓存](/memory/kv-cache/)精度。全注意力层用 NVFP4，滑动窗口层用 FP8。单张 [B200](/chips/nvidia-b200/) 运行 North-Mini-Code-1.0-fp8 时，与全用 BF16 缓存相比，每秒输出从 3,421 个 token 增至 5,417 个。",
+          "note": "[开发者测试](https://github.com/vllm-project/vllm/pull/69031)关闭了前缀缓存，一次提交 800 个请求，每个输入 24K、输出 4K 个 token。"
+        },
+        {
+          "date": "2026-12-25",
+          "topic": "LLM 模型",
+          "body": "[SGLang](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash) 公布 [Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash) 的推测解码实测。DSpark 小模型先拟出多个 token，再由主模型一次核验。4 颗 GB300 处理一个含 1,024 个输入 token 的请求时，输出速度从每秒 124.9 个 token 提高到 201.7 个。",
+          "note": "每个请求生成 512 个 token，输入均未命中缓存。输入增至 32K、并发增至 4 路时，总输出吞吐量提高 18%。"
+        },
+        {
+          "date": "2026-12-26",
+          "topic": "AI 芯片",
+          "body": "[SGLang](https://github.com/sgl-project/sglang/pull/55740) 让一张 24 GB 的英特尔 [Arc Pro B60](/chips/intel-arc-pro-b60/) 能运行完整的 BF16 版 Qwen3-30B-A3B。约 55 GiB 的专家权重放在主机内存，每层 128 个专家共用 24 个显存槽位，按需调入。批量为 1 时，实测每秒生成 11 至 20.5 个 token。",
+          "note": ""
+        },
+        {
+          "date": "2026-12-26",
+          "topic": "LLM 模型",
+          "body": "[vLLM](https://github.com/vllm-project/vllm/pull/58013) 将 FlashAttention 2 混合批次中的预填充和单步解码拆开执行，避免短请求按最长输入分配大量空闲线程块。单张 A800 PCIe 80 GB 运行 Llama-3.1-8B-Instruct，输入 1,024、输出 256 个 token 时，三轮离线测试的输入输出总吞吐量平均提高 10.2%。",
+          "note": ""
+        },
+        {
+          "date": "2026-12-27",
+          "topic": "AI 芯片",
+          "body": "[SK 海力士](https://news.skhynix.com/en/mass-production-hbm4e/) 启动 8 层 32 GB [HBM4E](/memory/hbm/) 量产，首批产品供客户验证。8 片 32 Gb 的 1c DRAM 堆叠在 12 nm 逻辑基底上，每引脚速率超过 16 Gb/s。",
+          "note": "厂商称能效比 HBM4 提高超过 20%。6 月[送样的 12 层 48 GB 版本](https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/)尚未公布量产时间。"
+        },
+        {
+          "date": "2026-12-27",
+          "topic": "LLM 模型",
+          "body": "[SGLang](https://github.com/sgl-project/sglang/pull/60534) 让多张 GPU 分担 DeepSeek-V4.1-Flash-1214 的图像编码。各卡按图像分块数量分工，算完再一次汇总。4 张 B300 同时处理 4 个请求，每个请求含 8 张 512 × 512 图片，首个 token 的等待时间中位数从 641.7 毫秒降至 372.1 毫秒，缩短 42%。",
+          "note": "测试使用 FP8 权重，张量并行和专家并行均为 4 路。单图请求沿用原来的处理方式。"
+        },
+        {
+          "date": "2026-12-27",
+          "topic": "LLM 模型",
+          "body": "[SGLang](https://github.com/sgl-project/sglang/pull/38806) 优化 Qwen3.8-Flash-Next 的长文本预填充，按负载调整 Gated DeltaNet 的计算分块。8 张 [MI355X](/chips/amd-mi355x/) 上，单层两个计算内核耗时分别减少 29.7% 和 37.2%，整模型首个 token 的等待时间缩短 1.89%。",
+          "note": "BF16、8 路张量并行，单个请求输入 7 万、输出 300 个 token。首个 token 的等待时间从 1,546.3 毫秒降至 1,517.0 毫秒，取三轮测试各轮中位数的平均值。"
+        },
+        {
+          "date": "2026-12-27",
+          "topic": "LLM 模型",
+          "body": "蚂蚁 [inclusionAI](https://github.com/inclusionAI/Uni-merge) 开放 [Qwen4-35B-A3B 十合一模型](https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1)的 BF16 和 GGUF 权重。团队用 CalibFlow 将 3 套完整权重和 7 个适配器合并，无需重新训练。在 8 张 A100 上使用 BF16 评测，19 项基准的平均分从基础模型的 75.13 升至 77.64。",
+          "note": ""
+        },
+        {
+          "date": "2026-12-27",
+          "topic": "学术论文",
+          "body": "德国于利希研究中心与韩国科学技术院（KAIST）在《Advanced Materials》在线发表[脉冲 Hopfield 网络研究](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76258)。团队用同一个氧化铌器件保存突触权重并产生脉冲，通过统计脉冲个数把模拟电阻值转换成多位数字，减少[存内计算](/memory/pim/)阵列外围的信号转换。",
+          "note": "同一阵列有两种读法。对脉冲总数取余，可以生成硬件指纹。提取符号信息，可以用模拟退火求解组合优化问题。",
+          "paper": "Selector-Only Mott Memory-Based Spiking Hopfield Network for Spike-Domain Computing"
+        },
+        {
+          "date": "2026-12-28",
+          "topic": "AI 芯片",
+          "body": "[llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13739) 在英特尔显卡上把 Gated DeltaNet 的输入按 32 或 64 个 token 分组，交给 XMX 矩阵单元并行处理。单张 [Arc Pro B60](/chips/intel-arc-pro-b60/) 运行 Qwen4-35B-A3B 时，输入 1,024 个 token 的预填充速度提高 8.45%，解码速度基本不变。",
+          "note": "[开发者](https://github.com/ggml-org/llama.cpp/pull/35005)使用 UD-Q4_K_XL 量化版，每秒处理的输入从 1,629 个 token 增至 1,767 个。"
+        },
+        {
+          "date": "2026-12-28",
+          "topic": "LLM 模型",
+          "body": "[Fermion Research](https://www.fermionresearch.com/changelog/) 更新 [Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2) 推理服务，随对话变长每次为 2K 个 token 分配显存，会话结束即释放。单张英伟达 L4 配置 8 个会话时，空闲状态下的显存占用从 19.9 GB 降至 10.6 GB。保留一段 4 万 token 的对话时，显存占用从 21.5 GB 降至 12.6 GB。",
+          "note": "12 月 26 日发布的 0.3.38 版还可以把部分层的专家权重留在主机内存，让 6 GB 显存的英伟达图灵及更新架构显卡支持 16K 上下文。"
+        },
+        {
+          "date": "2026-12-28",
+          "topic": "学术论文",
+          "body": "华为云、伦敦大学学院和中科院计算机网络信息中心等在《CAAI Artificial Intelligence Research》正式发表 [GenTile](https://www.sciopen.com/article/10.26599/AIR.2026.9150015)。一个智能体根据芯片实测数据定位瓶颈，另一个根据编译器反馈改写计算图。将读取同一份输入的门控和上投影合并后，Qwen2.5-7B 的这组运算加速到原来的 1.16 倍，能耗降低 13.2%。",
+          "note": "[论文表 1](https://www.sciopen.com/local/article_pdf/10.26599/AIR.2026.9150015.pdf)列出昇腾 910B3 实测结果，使用 BF16 权重，序列长度为 4,096。该组投影的输出误差为零，加速比仅涵盖这组运算。",
+          "paper": "GenTile: Closing the loop between LLM reasoning and physical telemetry for autonomous NPU graph tuning"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "cutoff": "2026-12-25T18:18:00+08:00",
       "title": "GLM-5.4 的循环架构、征程 7P 的内存带宽与 Adelia 推理芯片",
