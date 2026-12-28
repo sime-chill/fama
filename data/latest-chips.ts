@@ -1,7 +1,5 @@
 import type { ChipRecord } from '@/lib/catalog';
 
-const verified = '2026-09-04';
-
 /**
  * 2026 年 9 月起新增与重点核验条目。
  *
@@ -9,6 +7,130 @@ const verified = '2026-09-04';
  * 对尚未公开的参数一律写“未披露”，不使用供应链传闻补空白。
  */
 export const latestChips: ChipRecord[] = [
+  {
+    id: 'cambricon-mlu370-x8',
+    vendor: '寒武纪',
+    name: '思元 370 · MLU370-X8',
+    generation: 'MLUarch03',
+    category: 'ASIC',
+    year: '2022',
+    status: '2022 年发布 · 已有多卡训练实测',
+    confidence: '高',
+    accent: '#ee835b',
+    process: '7 nm · 双芯片四芯粒',
+    memory: '48 GB LPDDR5 / 卡',
+    bandwidth: '614.4 GB/s / 卡',
+    compute: '单卡 FP32 24 TFLOPS · FP16 / BF16 96 TFLOPS · INT8 256 TOPS',
+    power: '单卡最大热功耗 250 W · 被动散热',
+    interconnect: 'PCIe 4.0 ×16 · MLU-Link 双向合计 200 GB/s / 卡',
+    software: '寒武纪 SDK · CNCL 通信库',
+    workload: '多卡训练 / 分布式推理 / 视频分析',
+    oneLiner: '一张双槽卡集成两颗思元 370，四张卡通过桥接板将八颗芯片全互联。',
+    overview: [
+      '寒武纪在一张全高全长加速卡上集成两颗思元 370，共四个芯粒。单卡的 INT16 峰值为 128 TOPS，INT8 为 256 TOPS。厂商规格表未标明稀疏条件。',
+      '同代单槽版 MLU370-X4 配备 24 GB LPDDR5，带宽 307.2 GB/s，最大热功耗 150 W。X8 的容量和带宽均为 X4 的两倍，功耗上限为 250 W。',
+    ],
+    memoryType: '板载 LPDDR5 + MLU-Link',
+    memoryLayers: [
+      { name: 'LPDDR5', role: '权重、激活与训练状态', detail: '48 GB 和 614.4 GB/s 都按整张双芯卡计。单个芯粒可直接访问的容量与带宽未披露。' },
+      { name: 'MLU-Link', role: '卡内与卡间传输', detail: '每卡提供 4 个端口，双向聚合带宽为 200 GB/s。四卡桥接组内的八颗芯片可以直接交换数据。' },
+      { name: 'PCIe 4.0 ×16', role: '主机数据通道', detail: '连接主机与加速卡，和专门负责多芯互联的 MLU-Link 分开计量。' },
+    ],
+    memoryBottleneck: '本地权重读取依赖 LPDDR5，跨卡同步还受到桥接拓扑、消息大小和链路争用的影响。',
+    memoryVerdict: '单机支持八卡部署。寒武纪公开的全互联范围是四卡一组，评估八卡训练时还要看两组之间如何通信。',
+    architecture: ['MLUarch03', '双芯片四芯粒', '四卡桥接', '全高全长双槽'],
+    watchItems: ['芯粒局部存储与地址映射', '跨桥接组的拓扑和实测带宽'],
+    officialSources: [
+      { title: 'MLU370-X8 智能加速卡', publisher: '寒武纪', url: 'https://cambricon.com/index.php?a=lists&c=index&catid=406&m=content', note: '单卡规格及不同精度的峰值，区分 LPDDR5 与 MLU-Link 带宽。' },
+      { title: '寒武纪发布新款 AI 训练卡 MLU370-X8', publisher: '寒武纪', url: 'https://cambricon.com/index.php?a=show&c=index&catid=127&id=48&m=content', date: '2022-03-21', note: '核对双芯片四芯粒、四卡桥接拓扑与 CNCL 通信。' },
+      { title: 'MLU370-X4 智能加速卡', publisher: '寒武纪', url: 'https://www.cambricon.com/index.php?a=lists&c=index&catid=371&m=content', note: '核对同代 X4 单槽卡的容量、带宽与功耗。' },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-28',
+  },
+  {
+    id: 'nvidia-l4',
+    vendor: 'NVIDIA',
+    name: 'L4 Tensor Core GPU',
+    generation: 'Ada Lovelace · AD104',
+    category: 'GPU',
+    year: '2023',
+    status: '已发布 · 数据中心单槽卡',
+    confidence: '高',
+    accent: '#8fda55',
+    process: 'TSMC 4N',
+    memory: '24 GB GDDR6 ECC · 49,152 KB L2',
+    bandwidth: '300 GB/s · 192 位',
+    compute: 'FP32 30.3 TFLOPS · FP8 稠密 242 / 结构化稀疏 485 TFLOPS',
+    power: '单卡 TBP 默认及最高 72 W · 最低可设 40 W',
+    interconnect: 'PCIe 4.0 ×16',
+    software: 'CUDA · TensorRT · CV-CUDA',
+    workload: '模型推理 / 视频转码与分析 / 图像生成',
+    oneLiner: 'L4 将 24 GB 显存、第四代 Tensor Core 和 AV1 编解码器装进一张半高半长的单槽卡。',
+    overview: [
+      'AD104 上启用 58 个流式多处理器（SM），共有 7,424 个 CUDA 核心和 232 个 Tensor Core。单卡采用被动散热，默认功率上限为 72 W。',
+      'FP16 和 BF16 的稠密峰值均为 121 TFLOPS，满足结构化稀疏条件时为 242 TFLOPS。INT8 的两档峰值分别为 242 和 485 TOPS。此处采用白皮书附录 D 的分列数值。',
+      '两个 NVENC 编码器和四个 NVDEC 解码器支持在 GPU 上处理 AV1 视频。解码后的帧可以留在显存中完成预处理和推理，减少通过 PCIe 回传原始帧。',
+    ],
+    memoryType: 'L2 + GDDR6 ECC',
+    memoryLayers: [
+      { name: 'L2', role: '跨 SM 复用', detail: '49,152 KB 二级缓存可以保留多个计算块重复读取的数据，减少对板载显存的访问。' },
+      { name: 'GDDR6', role: '模型、KV 缓存和视频帧', detail: '24 GB ECC 显存通过 192 位总线连接，峰值带宽为 300 GB/s。' },
+    ],
+    memoryBottleneck: '权重和 KV 缓存难以在片上复用时，生成速度会受显存带宽限制。增加并发会让更多会话同时占用显存。',
+    memoryVerdict: '与 T4 相比，L4 的显存从 16 GB 增至 24 GB，L2 容量增至 12 倍，显存带宽从 320 GB/s 降至 300 GB/s。实际收益取决于数据复用和精度。',
+    architecture: ['58 SM', '第四代 Tensor Core', 'FP8', 'AV1 硬件编解码'],
+    watchItems: ['不同精度的有效显存占用', '推理与编解码并行时的资源竞争'],
+    officialSources: [
+      { title: 'NVIDIA L4 Tensor Core GPU', publisher: 'NVIDIA', url: 'https://www.nvidia.com/en-us/data-center/l4/', note: '核对 FP8、INT8、结构化稀疏和视频处理能力。' },
+      { title: 'NVIDIA L4 Tensor Core GPU Product Brief', publisher: 'NVIDIA', url: 'https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/l4/PB-11316-001_v01.pdf', note: '板卡规格、功率调节范围、散热和视频引擎。' },
+      { title: 'NVIDIA Ada GPU Architecture · Appendix D', publisher: 'NVIDIA', url: 'https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf', note: '白皮书第 39 至 40 页对照 T4 与 L4 的物理配置、缓存、显存与算力口径。' },
+      { title: 'Supercharging AI Video and AI Inference Performance with NVIDIA L4 GPUs', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/supercharging-ai-video-and-ai-inference-performance-with-nvidia-l4-gpus/', date: '2023-03-21', note: '发布时的定位及视频推理数据路径。' },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-28',
+  },
+  {
+    id: 'nvidia-t4',
+    vendor: 'NVIDIA',
+    name: 'Tesla T4',
+    generation: 'Turing · TU104',
+    category: 'GPU',
+    year: '2018',
+    status: '已发布 · 历史推理卡',
+    confidence: '高',
+    accent: '#8fda55',
+    process: 'TSMC 12 nm FFN',
+    memory: '16 GB GDDR6 ECC · 4,096 KB L2',
+    bandwidth: '320 GB/s · 256 位',
+    compute: 'FP32 8.1 TFLOPS · FP16 65 TFLOPS · INT8 130 TOPS · INT4 260 TOPS',
+    power: '单卡默认板级功耗 70 W',
+    interconnect: 'PCIe 3.0 ×16 · 支持 ×8',
+    software: 'CUDA · TensorRT',
+    workload: '低精度推理 / 视频分析 / 边缘服务器',
+    oneLiner: 'T4 在单槽卡上提供 INT8 和 INT4 矩阵运算，配有一个视频编码器和两个解码器。',
+    overview: [
+      'T4 采用 TU104，启用 40 个 SM，共有 2,560 个 CUDA 核心和 320 个第二代 Tensor Core。FP16、INT8 和 INT4 各有独立的峰值，模型需要相应的算子和数据格式才能利用这些路径。',
+      '2018 年 9 月发布稿按 75 W 介绍卡的外形与功耗等级。12 月产品手册将默认板级功耗列为 70 W，后续架构白皮书也列出 70 W 的热设计功耗。被动散热依靠服务器提供气流。',
+    ],
+    memoryType: 'L2 + GDDR6 ECC',
+    memoryLayers: [
+      { name: 'L2', role: '片上复用', detail: '多个 SM 共享 4,096 KB L2，重复使用的数据可在片上命中。' },
+      { name: 'GDDR6', role: '权重与中间结果', detail: '单卡 16 GB 带 ECC 的 GDDR6，256 位总线提供 320 GB/s 峰值带宽。' },
+    ],
+    memoryBottleneck: '推理时权重、激活和 KV 缓存共享 16 GB 空间。超出容量后，主机和显卡之间的数据传输还要占用 PCIe 链路。',
+    memoryVerdict: '量化能减少每次载入权重的数据量。评估低位宽推理时，还需确认运行时能否直接执行对应的整数算子。',
+    architecture: ['40 SM', '第二代 Tensor Core', 'TU104-895', '半高单槽被动散热'],
+    watchItems: ['推理引擎对 Turing 的版本支持', '不同量化格式的算子兼容性'],
+    officialSources: [
+      { title: 'NVIDIA T4 Tensor Core Product Brief', publisher: 'NVIDIA', url: 'https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/T4%20Product%20Brief.pdf', note: '板卡接口、总线宽度、散热与功率边界。' },
+      { title: 'NVIDIA Ada GPU Architecture · Appendix D', publisher: 'NVIDIA', url: 'https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf', note: '白皮书第 39 至 40 页对照 T4 与 L4 的物理配置、缓存、显存与算力口径。' },
+      { title: 'NVIDIA Turing GPU Architecture · TU104', publisher: 'NVIDIA', url: 'https://images.nvidia.com/aem-dam/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf', note: '核对 TU104 的工艺和架构。' },
+      { title: 'New NVIDIA Data Center Inference Platform to Fuel Next Wave of AI-Powered Services', publisher: 'NVIDIA', url: 'https://nvidianews.nvidia.com/news/new-nvidia-data-center-inference-platform-to-fuel-next-wave-of-ai-powered-services', date: '2018-09-12', note: '核对发布日期与低精度推理支持。功耗采用后续板卡手册。' },
+    ],
+    thirdPartySources: [],
+    lastVerified: '2026-12-28',
+  },
   {
     id: 'google-tpu-v6e',
     vendor: 'Google',
@@ -1871,7 +1993,7 @@ export const latestChips: ChipRecord[] = [
     compute: '支持 FP32、FP16、FP8、MXFP4 · 峰值未披露',
     power: '未披露',
     interconnect: 'ICN 800 GB/s / 卡 · 64 卡合计 51.2 TB/s',
-    software: 'T-Head SAIL',
+    software: 'T-Head SAIL · Megatron · vLLM · SGLang · Holmes-LLM',
     workload: '大模型训练、MoE 专家并行、长上下文推理',
     oneLiner: '灵骏把 8 个八卡节点连成一个超节点，M890P 和 M890L 两种配置分别提供 9,216 GB 和 6,144 GB 总显存。',
     overview: [
@@ -1881,17 +2003,20 @@ export const latestChips: ChipRecord[] = [
     memoryType: '显存（代际未披露）',
     memoryLayers: [
       { name: '单卡显存', role: '存放权重和推理状态', detail: 'M890P 每卡 144 GB，M890L 每卡 96 GB。八卡节点分别合计 1,152 GB 和 768 GB。' },
-      { name: '主机内存', role: 'CPU 侧数据缓冲', detail: '64 卡实例配有 18.4 TB DDR5-6400，与卡上显存分开计算。' },
-      { name: '本地 NVMe', role: '持久存储', detail: '64 卡实例包含 32 块 3.84 TB PCIe 5.0 SSD，合计约 122.9 TB。' },
+      { name: '主机内存', role: 'CPU 侧数据缓冲', detail: '八卡裸金属实例配 128 个 CPU 核心和 2.3 TB 主存。64 卡实例有 18.4 TB DDR5-6400，均与显存分开计量。' },
+      { name: '本地 NVMe', role: '持久存储', detail: '八卡实例有 4 块 3.84 TB PCIe 5.0 SSD，合计 15.36 TB。64 卡实例有 32 块，约 122.9 TB。' },
     ],
     memoryBottleneck: '专家分布在多张卡上时，路由到远端专家的 token 需要跨卡传输。热点专家会让部分链路更忙，整机带宽之和无法代表单次通信的速度。',
     memoryVerdict: '先看每张卡能否放下本地分片，再看跨卡交换量。800 GB/s 是每卡的片间互联带宽，不能用来计算本地显存读取时间。',
     architecture: [
-      '节点内八卡通过 ICN 全互联。扩展到 64 卡时，阿里云按每卡 800 GB/s 加总得到 51.2 TB/s，跨实例网络另计为 12.8 Tb/s。',
+      'ICN 连接同一超节点内的加速卡，每卡带宽 800 GB/s。跨实例网络按比特计量，八卡实例为 1.6 Tb/s，64 卡实例为 12.8 Tb/s。',
+      '阿里云 ACK 的 Binpack 策略优先把相互通信的进程放在同一超节点，资源不够时再使用第二个超节点。Spread 策略把副本分散到多个超节点，减少零散空闲资源。',
       '同为 64 卡，GP9A 使用 M890P，GP9AS 使用 M890L。前者多出 3,072 GB 总显存，但两者的标称卡间互联带宽相同。',
     ],
     watchItems: ['两款卡的显存代际、读写带宽与板卡功耗。', '不同专家分布下的跨节点通信实测。'],
     officialSources: [
+      { title: '通过网络拓扑感知调度使用超节点真武 PPU M890', publisher: '阿里云 ACK', url: 'https://help.aliyun.com/zh/ack/ack-managed-and-ack-dedicated/user-guide/using-super-node-zhenwu-ppu-m890-through-network-topology-aware-scheduling', note: '说明超节点内部连接、集中部署与分散调度的取舍。' },
+      { title: '真武 PPU 模型与框架兼容列表', publisher: '阿里云', url: 'https://help.aliyun.com/zh/document_detail/3175800.html', note: '核对 T-Head SAIL 与训练、推理框架的适配。' },
       {
         title: '真武 PPU 芯片型号与规格',
         publisher: '阿里云',
@@ -1919,7 +2044,7 @@ export const latestChips: ChipRecord[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-14',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'huawei-ascend950pr',
@@ -2094,14 +2219,14 @@ export const latestChips: ChipRecord[] = [
     memory: '288 GB HBM4（8 堆栈）+ 192 MB L2 / GPU',
     bandwidth: '23.3 TB/s HBM / GPU',
     compute: '40.3 PFLOPS OCP MXFP4；BF16 Matrix 5 PFLOPS，结构稀疏 10.1',
-    power: '模块 TDP 未在本轮规格页披露 · 直接液冷',
+    power: '未披露模块 TDP · 直接液冷',
     interconnect: '3.6 TB/s UALoE scale-up；600 GB/s UALink（官网双向口径）',
     software: 'ROCm · HIP · PyTorch · JAX · SGLang · Triton',
     workload: 'Helios 机架级训练 / 推理 / 微调',
     oneLiner: '以 288 GB HBM4 与 192 MB L2 提供 MI400 系列的另一种容量配置，保留与 MI455X 的型号边界。',
     overview: [
       'AMD 规格页列出 2026-11-12 发布的 MI450X：256 WGP、288 GB HBM4、192 MB L2 和 23.3 TB/s HBM 带宽，均为单 GPU 口径。',
-      '它与 MI455X 同属 CDNA 5 / Helios 路线，但不能把 MI455X 的 432 GB、12 堆栈容量套到 MI450X。两者保留独立档案。',
+      '液冷 EAM 模块包含 8 个计算裸片和 2 个 I/O 裸片，峰值频率 2.4 GHz。AMD 列出 4 个内存分区，支持 SR-IOV 虚拟化、全芯片 ECC 和故障页退役。',
       '官网分别列出普通与结构稀疏 BF16 峰值；OCP MXFP4 的 40.3 PFLOPS 按厂商原字段记录，不与 NVIDIA 的稀疏推理峰值直接作等条件比较。',
     ],
     memoryType: '8-stack HBM4 + 192 MB L2 + 机架级互联',
@@ -2109,7 +2234,7 @@ export const latestChips: ChipRecord[] = [
       {
         name: 'L2',
         role: 'GPU 全局缓存层',
-        detail: '官网列出 192 MB；不从其他 MI400 型号推断缓存容量。',
+        detail: '全 GPU 合计 192 MB，缓存多次使用的数据块。',
       },
       {
         name: 'HBM4',
@@ -2123,7 +2248,7 @@ export const latestChips: ChipRecord[] = [
       },
     ],
     memoryBottleneck: '容量较 MI455X 小而公开 HBM 峰值带宽相同，实际部署仍要核对模型驻留、KV 规模与计算/通信重叠。',
-    memoryVerdict: '比较 MI400 型号时应分别观察容量、带宽、缓存和互联，而不是把系列名称视为统一规格。',
+    memoryVerdict: '内存分区可以隔离并发作业。部署时需按每个分区可用的显存评估模型分片和 KV 缓存的大小。',
     architecture: [
       'CDNA 5 · 256 WGP',
       'TSMC 2 nm / 3 nm',
@@ -2133,6 +2258,7 @@ export const latestChips: ChipRecord[] = [
     ],
     watchItems: ['规格页未列模块 TDP', '裸片工艺分配未在本页拆分', '整机配置和供货时间以 OEM 为准', '稠密与结构稀疏峰值分开比较'],
     officialSources: [
+      { title: 'AMD Instinct MI450X GPU Datasheet', publisher: 'AMD', url: 'https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi450x-brochure.pdf', note: '按正文型号与 288 GB 容量核对裸片、峰值频率、内存分区和容错。' },
       {
         title: 'AMD Instinct MI450X GPU specifications',
         publisher: 'AMD',
@@ -2142,7 +2268,7 @@ export const latestChips: ChipRecord[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-11-24',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'nvidia-groq3-lpu',
@@ -2480,7 +2606,7 @@ export const latestChips: ChipRecord[] = [
       'Maia 300 是微软 2026 年 10 月公布的第三代 Azure Maia 推理加速器，计划从 2027 年开始生产部署。官方规格图列出单加速器 288 GB HBM4、18 TB/s 峰值带宽、13.8 POPS FP4 / 6.9 POPS FP8 峰值计算，以及 950 W SoC TDP；这些数字不是端到端 token 吞吐。',
       '计算、内存控制器和 I/O 分置于不同裸片，计算裸片采用台积电 N2P。延续 Maia 200 的软件定义局部访问数据流（SDLA），Maia 300 将原先较统一的访存组织改为跨芯粒 NUMA：软件显式安排 SRAM、DMA、HBM 和片上网络的数据位置与搬移，尽量让数据靠近使用它的计算区域。片上 SRAM 容量及非计算裸片的制程尚未披露。',
       '面向长上下文和 decode-heavy 负载，Maia 300 加入增强 MXFP4、低于 3 bit 的存储格式、硬件数据类型转换，以及针对 softmax 等推理 kernel 的向量指令优化。更窄的表示可减少权重与 KV Cache 的容量、带宽压力，但实际模型质量与有效吞吐需按具体负载验证。',
-      '机架配置为 96 颗加速器、167 kW 功率边界，合计约 27.6 TB HBM 和 1.7 PB/s HBM 带宽；最多 128 个机架可组成 12,288 加速器 superpod。微软宣称满配机架 token 吞吐最高为 Maia 200 的 7 倍，并预计每兆瓦 token 数较领先 GPU 系统高 40%；这两项都是厂商的系统级、负载相关比较，并非单芯片通用性能或第三方实测。',
+      '每柜 96 颗加速器，功率预算 167 kW，合计约 27.6 TB HBM，汇总带宽 1.7 PB/s。最多 128 柜组成 12,288 颗加速器的 superpod。时延敏感的张量并行可以留在柜内，专家并行和流水线并行可扩展到多柜。',
     ],
     memoryType: '软件管理片上 SRAM + 8 堆栈 HBM4 + 芯粒级 NUMA',
     memoryLayers: [
@@ -2502,7 +2628,7 @@ export const latestChips: ChipRecord[] = [
       {
         name: 'Ethernet Scale-up',
         role: '跨加速器扩展域',
-        detail: '单加速器双向 scale-up 峰值 3.2 TB/s；机架内电连接、跨机架光互联，共用定制 AI transport。特定带宽分配条件下可向 superpod 内其他节点发送最高 750 GB/s，不代表同时对每个节点保证该带宽。',
+        detail: '托盘内两颗加速器直连，访问柜内其他托盘经过一级交换，跨柜经过三级。片上控制器直接发起通信，无需主机或独立网卡转发。每颗双向合计 3.2 TB/s。仅部分加速器跨柜时，单颗向一个对端最高可发送 750 GB/s。',
       },
     ],
     memoryBottleneck: '18 TB/s 是 HBM 理论峰值；长上下文 decode、KV Cache 交换和跨芯粒访问仍受数据局部性、有效带宽、网络拓扑与 950 W 功率边界约束。',
@@ -2536,7 +2662,7 @@ export const latestChips: ChipRecord[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-10-15',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'taalas-hc1',
@@ -2839,37 +2965,36 @@ export const latestChips: ChipRecord[] = [
     generation: 'MI400 · CDNA 5',
     category: 'GPU',
     year: '2026',
-    status: '已发布 · Helios 机架按机型核对',
+    status: '已发布 · HPE 已开始交付 Helios 机架',
     confidence: '高',
     accent: '#ff665b',
     process: '台积电 2 nm / 3 nm · 3D 混合键合',
     memory: '432 GB HBM4（12 堆）+ 192 MB L2',
     bandwidth: '23.3 TB/s',
     compute: '40.3 PFLOPS OCP MXFP4 · 20.1 PFLOPS OCP FP8',
-    power: '模块 TDP 未披露 · 直接液冷',
+    power: 'HPE Helios 单 GPU 板级功耗（TBP）最高 2,500 W',
     interconnect: 'UALoE 双向 3.6 TB/s · UALink 双向 600 GB/s',
     software: 'ROCm · AMD AI Suite',
     workload: 'LLM 训练 / 推理 / Helios 机架',
     oneLiner:
-      '12 栈 HBM4 与 3D 混合键合计算裸片把 MI400 推向 72-GPU Helios 机架级系统。',
+      '每颗 GPU 配有 12 堆 HBM4，HPE 将 72 颗 GPU 通过单跳交换网络连接在一个机架内。',
     overview: [
-      'AMD 将 MI455X 的发布日期列为 2026 年 7 月 23 日。单颗 GPU 有 256 个工作组处理器，BF16 矩阵峰值为 5 PFLOPS，启用结构化稀疏后为 10.1 PFLOPS。',
-      'Helios 可配置 72 颗 MI455X 或 MI450X，搭配第六代 EPYC 主机与 Pensando Vulcano 网卡。AMD 在 11 月公布了基于 Helios 的 Azure ND MI455X v7 方案，具体区域供给以 Azure 为准。',
-      'AMD 在 2026 年 11 月 12 日公布了 Helios 运行 DeepSeek-R1 的测试。AMD Performance Labs 采用 MLPerf Inference Offline 配置，按 GPU 折算的吞吐为每秒 21,333 个 token。该厂商测试衡量离线批处理吞吐，无法据此推算单个用户的生成速度。',
-      '2026-10-27 AMD 确认首批 Helios 系统已在 Meta 安装并测试，后续广泛部署仍需区分阶段；Meta 定制 MI450 架构 GPU 不能直接当作本型号的相同配置。',
-      'MI455X 的 12 堆 HBM4 合计 432 GB，MI450X 的 8 堆合计 288 GB。两款产品的独立规格表均列出 192 MB L2 和最高 23.3 TB/s 显存带宽。Helios 页面另有 19.6 TB/s 的托盘说明，未注明对应型号与条件，此处沿用独立产品表。',
+      'AMD 于 2026 年 7 月 23 日发布 MI455X。8 个计算裸片（XCD）分布在两个 I/O 裸片上，HPE 规格表列出 272 个工作组处理器，其中启用 256 个。BF16 矩阵稠密峰值为 5 PFLOPS，结构化稀疏峰值为 10.1 PFLOPS。',
+      'HPE 的 Helios 液冷计算托盘配一颗 96 核 EPYC Venice 和四个 MI455X 模块。单 GPU 板级功耗上限为 2,500 W。供电设计还允许短时冲高，其中 5,000 W 这一档仅持续 20 微秒。',
+      '每个计算托盘典型功耗为 11.4 kW，最大输入为 13 kW。整柜含 18 个计算托盘和 6 个交换托盘，合计 72 颗 GPU、约 31 TB HBM4。典型直流负载为 232.6 kW，50 V 直流母排和交流输入的功率预算分别为 245 和 256 kW。',
+      'HPE 已开始交付 Helios。AMD 还提供搭载 MI450X 的方案，供电数据仅适用于 HPE 这款 MI455X 配置。',
     ],
     memoryType: '12 堆 HBM4 + 192 MB L2 + UALoE / UALink',
     memoryLayers: [
       {
         name: 'LDS / Cache',
-        role: 'CU 局部复用',
-        detail: '片上 L2 合计 192 MB，复用已读取的数据块，减少对 HBM 的重复访问。',
+        role: '工作组内复用与跨裸片共享',
+        detail: '每个 WGP 有 6 个 64 KB 分区。LDS 最多占 5 个（320 KB），L0 至少保留 1 个。两个 I/O 裸片各有 96 MB L2，彼此保持一致。',
       },
       {
         name: 'HBM4',
         role: '模型与训练状态主存',
-        detail: '432 GB、23.3 TB/s，以 12 栈封装提高容量和带宽密度。',
+        detail: '12 堆合计 432 GB。AMD 单 GPU 规格表列出 23.3 TB/s，HPE 规格表写为 23 TB/s。AMD Helios 托盘页面另列 19.6 TB/s，未注明对应配置，主表采用单独型号的规格。',
       },
       {
         name: 'UALoE / UALink',
@@ -2879,13 +3004,12 @@ export const latestChips: ChipRecord[] = [
       {
         name: 'Host / Fabric',
         role: '数据与容量扩展',
-        detail: '与 EPYC、以太网和存储共同组成机架级训练/推理路径。',
+        detail: 'AMD 标注每颗 GPU 经 Infinity Fabric 与主机双向合计 256 GB/s。HPE 柜内用 6 个双芯片交换托盘实现单跳互联，柜外每 GPU 最多接 3 个 800 Gb/s RoCE 网卡。',
       },
     ],
     memoryBottleneck:
-      '12 栈 HBM4 缓解容量与带宽，但 72-GPU 系统的 collective、功耗和软件调度成为主要约束。',
-    memoryVerdict:
-      'MI455X 的竞争力必须按 Helios 系统评估：HBM4 数字很强，实际收益取决于 scale-up 网络和 ROCm 全栈。',
+      '每个 I/O 裸片访问本地的 96 MB L2 更快。将频繁共享数据的工作组放在同侧，可减少跨裸片传输。',
+    memoryVerdict: 'MI455X 比 MI450X 多 144 GB 显存，两款 GPU 的标称显存带宽相同。多出的空间可容纳更大的模型分片或更多会话的 KV 缓存。',
     architecture: [
       'CDNA 5',
       '256 Workgroup Processors',
@@ -2894,10 +3018,14 @@ export const latestChips: ChipRecord[] = [
     ],
     watchItems: [
       '不同云平台与整机配置的实际供货',
-      'Helios 整柜功耗与网络配置',
+      '不同负载下的整柜实测功耗与网络利用率',
       'ROCm 在大规模 MoE 上的稳定性',
     ],
     officialSources: [
+      { title: 'AMD Helios AI Rack by HPE QuickSpecs', publisher: 'HPE', url: 'https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html', date: '2026-12-07', note: '区分单 GPU 的持续与瞬时板级功耗、计算托盘功耗和整柜供电预算。' },
+      { title: 'AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers', publisher: 'AMD', url: 'https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers', date: '2026-12-02', note: '确认 HPE 已开始交付 Helios。' },
+      { title: 'AMD Instinct MI455X GPU Datasheet', publisher: 'AMD', url: 'https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf', note: '核对计算裸片、I/O 裸片、显存与互联。' },
+      { title: 'An Educational GEMM Ladder for Helios GPUs', publisher: 'AMD ROCm', url: 'https://rocm.blogs.amd.com/software-tools-optimization/hipkittens-gemm-ladder/README.html', date: '2026-09-14', note: '表格列出 XCD 分组、每个 WGP 的 LDS / L0 分配和两侧 L2 容量。' },
       { title: 'MI400 series for AI and scientific computing', publisher: 'AMD', url: 'https://newsroom.amd.com/news/amd-advances-instinct-mi400-series-ai-scientific-computing/', date: '2026-11-12', note: 'AMD Performance Labs 的 DeepSeek-R1 离线测试，保留工作负载和测试方式。' },
       { title: 'AMD Instinct MI455X GPU specifications', publisher: 'AMD', url: 'https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html', note: '单 GPU 制程、缓存、HBM4、各精度峰值和 EAM 模块互联方向。' },
       { title: 'AMD Instinct MI450X GPU specifications', publisher: 'AMD', url: 'https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html', note: '核对 8 堆配置的容量、L2 和内存带宽。' },
@@ -2933,7 +3061,7 @@ export const latestChips: ChipRecord[] = [
         note: '从会议材料解读 MI400 封装与系统。',
       },
     ],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'amd-mi430x',
@@ -2958,7 +3086,7 @@ export const latestChips: ChipRecord[] = [
     overview: [
       'MI430X 与 MI455X 同属 MI400/CDNA 5，但更强调 FP64 科学计算和 sovereign AI。它保留 432 GB HBM4，使超大网格、科学模型和 AI 工作负载能够共享同一加速平台。',
       '科学模拟和 AI 推理使用不同精度。AMD 列出的原生 FP64 理论峰值为 288 TFLOPS，FP4 / MXFP4 理论峰值为 9.2 PFLOPS。二者同属一颗 GPU，不能拿低精度算力估算双精度仿真速度。',
-      'AMD 公布的计算节点由一颗第六代 EPYC SP7 主机处理器和四颗 MI430X 组成。模拟程序将网格切分给不同 GPU 后，可沿直连链路交换边界数据，减少中间转发。',
+      '法国超算 Alice Recoque 的统一计算分区计划为每个节点配置一颗 256 核 EPYC Venice 和四颗 MI430X。节点内的四颗 GPU 直接互联。跨节点通信使用 9 条 400 Gb/s BULL BXI v3 链路，CPU 占 1 条，每颗 GPU 各占 2 条。',
       '产品页与 AMD 更新后的 MI400 公告均列出最高 432 GB HBM4、23.3 TB/s。预计供货时间为 2027 年，应用持续带宽仍需按整机核实。',
     ],
     memoryType: 'HBM4 + HPC 导向缓存层级',
@@ -2992,9 +3120,10 @@ export const latestChips: ChipRecord[] = [
     watchItems: [
       '最终产品规格书',
       '实际持续 HBM4 带宽',
-      '首发主权 AI / 超算系统',
+      'Alice Recoque 的交付与实测',
     ],
     officialSources: [
+      { title: 'Our supercomputers · Alice Recoque', publisher: 'EuroHPC JU', url: 'https://www.eurohpc-ju.europa.eu/supercomputers/our-supercomputers_en', note: '法国规划中统一计算分区的 CPU、GPU、HBM4 和 BXI v3 链路。' },
       { title: 'Exascale Was the Beginning — AMD Instinct MI430X GPUs', publisher: 'AMD', url: 'https://www.amd.com/en/blogs/2026/exascale-was-the-beginning-amd-instinct--mi430x-gpus.html', date: '2026-11-12', note: '四卡全互联、每 GPU 单向带宽和第六代 EPYC 主机配置。' },
       { title: 'AMD MI400 series for scientific computing', publisher: 'AMD', url: 'https://newsroom.amd.com/news/amd-advances-instinct-mi400-series-ai-scientific-computing/', note: 'MI430X 数据由厂商后补至系列公告，确认原生双精度和内存指标。' },
       {
@@ -3020,7 +3149,7 @@ export const latestChips: ChipRecord[] = [
         note: 'MI400 家族与封装路线的会议解读。',
       },
     ],
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'xiaomi-xring-o100',
@@ -3029,22 +3158,22 @@ export const latestChips: ChipRecord[] = [
     generation: 'XRING · AI Accelerator',
     category: '近存计算',
     year: '2026',
-    status: '已发布 · 计划 2027 商用',
+    status: '已完成回片验证 · 计划 2027 年商用',
     confidence: '中',
     accent: '#ff7d3b',
     process: '6 nm · 晶圆级垂直堆叠',
     memory: '3.5 GB AI 专用内存',
     bandwidth: '1.22 TB/s',
     compute: '14-core NPU · 未披露 TOPS',
-    power: '原型机约 10 W 散热配置',
+    power: '单芯片功耗未披露',
     interconnect: '与 XRING SoC 协同',
     software: 'MiMo · Xiaomi HyperOS',
     workload: '端侧 LLM / 手机 / 机器人 / 汽车',
-    oneLiner:
-      '把 AI 专用内存垂直堆叠在计算层附近，以 1.22 TB/s 带宽突破端侧 DRAM 墙。',
+    oneLiner: '将内存和计算单元垂直堆叠，用百万条高速垂直通道为端侧模型提供 1.22 TB/s 带宽。',
     overview: [
-      '玄戒 O100 是小米面向端侧大模型的独立 AI 加速器，公开重点不是峰值 TOPS，而是 6 nm 晶圆级垂直堆叠与 1.22 TB/s 内存带宽。',
-      '现阶段展示以技术验证机和 AI Cube 为主，计算精度、峰值算力、内存协议和量产封装仍未给出完整官方规格，因此置信度标记为“中”。',
+      '小米用高带宽矩阵总线组织计算层和内存层之间的垂直通道。根据 IT 之家的发布会报道，玄戒 O100 将两层 DRAM 晶圆与一层 NPU 晶圆混合键合，14 个 NPU 核心借助 XRING HB-Matrix 协作。',
+      '采用玄戒 O3 与 O100 的双芯演示终端配备主动风冷。雷军介绍的 10 W 是这台原型机的最高散热能力，O100 本身的功耗尚未公布。',
+      '小米另行展示的 AI Cube 集成 O3、O100 和 D100，能在本地切换 120B 与 3B 两个模型。这是三芯系统的演示结果。',
     ],
     memoryType: '晶圆级 3D 堆叠 AI 专用内存',
     memoryLayers: [
@@ -3066,8 +3195,7 @@ export const latestChips: ChipRecord[] = [
     ],
     memoryBottleneck:
       '3.5 GB 容量仍限制可驻留模型规模；系统性能还取决于主 SoC 与 O100 之间的数据路径。',
-    memoryVerdict:
-      'O100 是值得重点追踪的 memory-first 端侧架构，但现阶段应把发布会数字与最终量产 SKU 严格区分。',
+    memoryVerdict: '靠近 NPU 的 3.5 GB 内存提供高速访问。模型超出这部分容量时，实际速度还取决于主芯片与加速器如何分配数据。',
     architecture: [
       '14-core NPU',
       '6 nm wafer-level 3D stacking',
@@ -3080,15 +3208,12 @@ export const latestChips: ChipRecord[] = [
       '计算精度、TOPS 与编程接口',
     ],
     officialSources: [
-      {
-        title: '玄戒三芯发布（官方账号入口）',
-        publisher: '雷军官方微博',
-        url: 'https://weibo.com/leijun',
-        date: '2026-08-24',
-        note: '小米发布会一手账号；完整独立规格页尚未公开，条目持续跟踪。',
-      },
+      { title: '小米集团 2026 年第三季度业绩公告', publisher: '小米集团 · 港交所', url: 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf', date: '2026-11-24', note: '第 3 页确认三款芯片完成回片验证，并单列 AI Cube 原型机的模型配置。' },
+      { title: '玄戒 O100 的近存架构与高带宽矩阵总线', publisher: '小米公司', url: 'https://weibo.com/2/detail/5335447803005492', date: '2026-08-24', note: '说明计算和存储之间的垂直通道。' },
     ],
     thirdPartySources: [
+      { title: '雷军详解新一代玄戒芯片原型机', publisher: 'IT之家', url: 'https://www.ithome.com/0/994/002.htm', date: '2026-08-25', note: '引述雷军对双芯演示终端主动散热能力的说明。' },
+      { title: '小米玄戒发布三款自研芯片', publisher: 'IT之家', url: 'https://www.ithome.com/0/993/813.htm', date: '2026-08-25', note: '发布会报道补充晶圆层数和 XRING HB-Matrix 细节。' },
       {
         title: '小米玄戒三芯齐发',
         publisher: '新华网',
@@ -3104,7 +3229,7 @@ export const latestChips: ChipRecord[] = [
         note: '原型机形态与现场演示补充。',
       },
     ],
-    lastVerified: verified,
+    lastVerified: '2026-12-28',
   },
   {
     id: 'xiaomi-xring-d100',
@@ -3113,7 +3238,7 @@ export const latestChips: ChipRecord[] = [
     generation: 'XRING · Intelligent Driving',
     category: 'ASIC',
     year: '2026',
-    status: '预发布 · 计划 2027 上车',
+    status: '已完成回片验证 · 计划 2027 年商用',
     confidence: '中',
     accent: '#ffa057',
     process: '3 nm',
@@ -3124,11 +3249,10 @@ export const latestChips: ChipRecord[] = [
     interconnect: '车载域控 / 与 O100、O3 协同',
     software: 'Xiaomi HAD · MiMo',
     workload: '智能驾驶 / 车端大模型',
-    oneLiner:
-      '以大容量统一内存承载 200B+ 车端模型，把智驾计算从固定算子推向大模型域控。',
+    oneLiner: '20 核 CPU 与 16 核 NPU 共用最高 160 GB 内存，面向车端感知、规划和大模型推理。',
     overview: [
-      '玄戒 D100 是小米面向智能驾驶的 3 nm 芯片，公开配置为 20 核 CPU、16 核 NPU，最高支持 160 GB 统一内存和 200B+ 参数本地模型。',
-      'D100 目前仍属于预发布阶段，带宽、算力、功耗、安全等级与量产车型未完整披露；图谱不会用媒体估算补齐这些字段。',
+      '小米称 3 nm 玄戒 D100 可在本地部署 200B 参数模型。厂商尚未给出相应的量化精度、内存带宽和推理速度。',
+      '小米在第三季度业绩公告中确认 D100 已完成回片验证。AI Cube 原型机的 120B 和 3B 双模型运行在 O3、O100、D100 三芯系统上，车载量产配置仍待公布。',
     ],
     memoryType: 'CPU/NPU 统一大容量内存',
     memoryLayers: [
@@ -3160,13 +3284,8 @@ export const latestChips: ChipRecord[] = [
     ],
     watchItems: ['首发车型', '统一内存类型与带宽', 'TOPS、功耗与功能安全等级'],
     officialSources: [
-      {
-        title: '玄戒三芯发布（官方账号入口）',
-        publisher: '雷军官方微博',
-        url: 'https://weibo.com/leijun',
-        date: '2026-08-24',
-        note: '小米发布会一手账号；D100 仍待正式产品文档。',
-      },
+      { title: '小米集团 2026 年第三季度业绩公告', publisher: '小米集团 · 港交所', url: 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf', date: '2026-11-24', note: '第 3 页确认三款芯片完成回片验证，并单列 AI Cube 原型机的模型配置。' },
+      { title: '玄戒 D100 的规格及商用计划', publisher: '小米公司', url: 'https://weibo.com/2/detail/5335448140386098', date: '2026-08-24', note: '核对制程、CPU 和 NPU 核数、统一内存上限及本地模型规模。' },
     ],
     thirdPartySources: [
       {
@@ -3184,7 +3303,7 @@ export const latestChips: ChipRecord[] = [
         note: '发布会规格与商用窗口整理。',
       },
     ],
-    lastVerified: verified,
+    lastVerified: '2026-12-28',
   },
   {
     id: 'li-auto-mahe-m100',
@@ -3529,7 +3648,7 @@ export const latestChips: ChipRecord[] = [
     accent: '#ffae58',
     process: '3 nm · 8 NeuronCore-v4',
     memory: '144 GiB HBM3E + 256 MiB SBUF',
-    bandwidth: '4.9 TB/s HBM',
+    bandwidth: '4.9 TB/s HBM（Neuron 单芯片规格表）',
     compute: '2,517 TFLOPS MXFP8 / MXFP4 · 671 TFLOPS BF16',
     power: '未披露',
     interconnect: 'NeuronLink-v4 · 双向合计 2.56 TB/s / 芯片',
@@ -3538,28 +3657,30 @@ export const latestChips: ChipRecord[] = [
     oneLiner: '每颗芯片有 256 MiB 片上缓冲区，NeuronSwitch 把 64 或 144 颗芯片连接为一个 UltraServer。',
     overview: [
       'AWS 于 2025 年 12 月 2 日宣布 Trn3 UltraServer 正式可用。单芯片含 8 个 NeuronCore-v4 和 16 个负责集合通信的 CC-Core。下文容量采用 Neuron 架构表的 GiB 单位，EC2 产品摘要以 GB 标注。',
+      'Neuron 单芯片规格表列出 4.9 TB/s HBM 带宽、16 个 CC-Core，NKI 编程指南的架构图说明则写为 4.7 TB/s 和 20 个。AWS 未解释差异，主表沿用前者。',
       'NeuronCore-v4 将 MXFP4 输入转换为 MXFP8 后送入张量引擎。低位宽可以少搬数据，但两者的峰值同为 2,517 TFLOPS。BF16 的稠密峰值为 671 TFLOPS，稀疏峰值为 2,517 TFLOPS。',
       'Gen1 的 64 颗芯片合计 9,216 GiB HBM、313.6 TB/s。Gen2 的 144 颗芯片合计 20,736 GiB、705.6 TB/s。这些是所有芯片同时访问各自 HBM 时的汇总值。',
     ],
     memoryType: '片上 SBUF + HBM3E + NeuronLink-v4',
     memoryLayers: [
-      { name: 'SBUF', role: '算子局部复用', detail: '全芯片合计 256 MiB，供各核心暂存和复用分块数据。' },
-      { name: 'HBM3E / DMA', role: '模型与训练状态', detail: '144 GiB HBM3E 的带宽为 4.9 TB/s。DMA 搬运通路也标为 4.9 TB/s，支持传输中计算，两者不可相加。' },
+      { name: 'SBUF', role: '算子局部复用', detail: '每个物理核心有 32 MiB SBUF 用于复用分块数据，8 个核心合计 256 MiB。另有独立的 PSUM 存放部分和，每个核心 2 MiB。' },
+      { name: 'HBM3E / DMA', role: '模型与训练状态', detail: '4 堆 HBM3E 合计 144 GiB。128 个 DMA 引擎搬运芯片内外的数据，DMA 与 HBM 的带宽不能相加。' },
       { name: 'NeuronSwitch-v1', role: '跨芯片通信', detail: 'Gen2 每颗芯片的双向带宽中，1,024 GB/s 接本地交换机，1,280 GB/s 用于服务器间交换，256 GB/s 直连另一机架。' },
     ],
     memoryBottleneck: '远端数据要经过 NeuronLink。将频繁交换的分片放在相邻节点，可减少跨服务器和跨机架的通信。',
     memoryVerdict: '评估模型能否装下可参考整机 HBM 容量，判断分片后能否喂满计算核心则要分别查看本地 HBM、DMA 和跨芯片链路。',
     architecture: ['8 × NeuronCore-v4', '16 × CC-Core', 'NeuronLink-v4', '64 / 144 芯片 UltraServer'],
-    watchItems: ['机型与区域供给', '跨机架集合通信效率', 'Neuron 编译器对模型算子的覆盖'],
+    watchItems: ['AWS 两份文档的 HBM 带宽和 CC-Core 数量差异', '机型与区域供给', '跨机架集合通信效率', 'Neuron 编译器对模型算子的覆盖'],
     officialSources: [
-      { title: 'Trainium3 architecture', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html', note: '单芯片 SBUF、HBM、DMA、精度和 NeuronLink 规格。' },
-      { title: 'Trn3 UltraServer architecture', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trn3-arch.html', note: '核对两代 UltraServer 的芯片数、容量、带宽与互联方向。' },
-      { title: 'NeuronCore-v4', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/neuron-core-v4.html', note: 'MXFP4 输入与张量引擎的计算格式。' },
+      { title: 'Trainium3 Architecture Guide for NKI', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/guides/architecture/trainium3_arch.html', note: '每个物理核心的 SBUF 和 PSUM 容量。带宽和通信核心数与单芯片规格页有出入。' },
+      { title: 'Trainium3 architecture', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/platforms/arch/neuron-hardware/trainium3.html', note: '单芯片 SBUF、HBM、DMA、精度和 NeuronLink 规格。' },
+      { title: 'Trn3 UltraServer architecture', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/platforms/arch/neuron-hardware/trn3-arch.html', note: '核对两代 UltraServer 的芯片数、容量、带宽与互联方向。' },
+      { title: 'NeuronCore-v4', publisher: 'AWS Neuron', url: 'https://awsdocs-neuron.readthedocs-hosted.com/en/latest/platforms/arch/neuron-hardware/neuron-core-v4.html', note: 'MXFP4 输入与张量引擎的计算格式。' },
       { title: 'Amazon EC2 Trn3 UltraServers', publisher: 'AWS', url: 'https://aws.amazon.com/ec2/instance-types/trn3/', note: '3 nm 工艺、HBM3E 类型与实例产品配置。' },
       { title: 'Amazon EC2 Trn3 UltraServers generally available', publisher: 'AWS', url: 'https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/', date: '2025-12-02', note: '核对正式可用日期。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-12',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'intel-crescent-island',

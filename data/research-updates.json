@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-27",
-  "scope": "核对 SK 海力士 HBM4E 量产规格与昇腾 950DT 部署，补录 Trillium、海思端侧 NPU 和 DF1000 单卡带宽，复核 Dojo D1、Trainium2、Ironwood 的存储层次。",
+  "verifiedAt": "2026-12-28",
+  "scope": "核对 Helios 供电和 MI400 系列配置，补录寒武纪 MLU370-X8、NVIDIA T4 和 L4，复核 Maia、MTIA、Jalapeño、Trainium3、真武、玄戒和 CXL 存储。同步登记 12 月 28 日半周报已引用的材料，按事件去重。",
   "failedSources": [
     "Tenstorrent",
     "Li Auto Investor Relations",
@@ -13,8 +13,88 @@
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "部分监控入口抓取失败或未返回可用链接，已补查厂商资料及公告。HBM4E 首批量产供客户验证，未确认规模出货。DF1000 未公开单卡容量及功耗，Dojo 的 15 kW 为训练模块供电能力。",
+  "limitations": "扫描中 5 个入口抓取失败，3 个入口未提取链接，已补查厂商资料和公告。AWS 两份文档对 Trainium3 的 HBM 带宽和通信核心数仍有分歧。玄戒 O100 原型机的 10 W 仅指散热能力。",
   "items": [
+    {
+      "title": "SGLang 提议优化 MI355X 上 FP8 稀疏注意力的尾块处理",
+      "summary": "12 月 28 日提交的 #62450 仍在评审。预填充分数按四行一组计算，尾块不足四行且所有有效行的起点均不小于 32,768 时，提案用最后一行补齐并丢弃多余结果，避免从第一个键开始扫描。作者在单张 MI355X 上核对算子输出，未测试完整模型。",
+      "url": "https://github.com/sgl-project/sglang/pull/62450",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "GenTile: Closing the loop between LLM reasoning and physical telemetry for autonomous NPU graph tuning",
+      "summary": "正式发表。GenTile 用芯片实测数据与编译器反馈指导计算图改写。表 1 在昇腾 910B3 上测试 BF16 的 Qwen2.5-7B，序列长 4,096。1.16 倍加速仅指门控与上投影融合。",
+      "url": "https://www.sciopen.com/article/10.26599/AIR.2026.9150015",
+      "sourceId": "gentile-npu",
+      "publisher": "CAAI Artificial Intelligence Research",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "Neutrino-2 按会话长度分配显存",
+      "summary": "服务按 2K token 递增分配显存，会话结束即释放。厂商测试使用一张 L4、八个会话槽位，空闲显存占用由 19.9 GB 降至 10.6 GB。",
+      "url": "https://www.fermionresearch.com/changelog/",
+      "sourceId": "fermion-research",
+      "publisher": "Fermion Research",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "llama.cpp b13739 在英特尔 GPU 上用 XMX 处理分块预填充",
+      "summary": "Gated DeltaNet 将输入分为 32 或 64 个 token 一组。单张 Arc Pro B60 上运行 Qwen4-35B-A3B 的 UD-Q4_K_XL 版本，1,024 个 token 的预填充提速 8.45%，解码变化很小。",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13739",
+      "sourceId": "llama-cpp",
+      "publisher": "llama.cpp",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "Selector-Only Mott Memory-Based Spiking Hopfield Network for Spike-Domain Computing",
+      "summary": "期刊在线发表。研究者以氧化铌器件实测权重存储和脉冲产生，用脉冲计数读取多位信息。实验针对器件及阵列，未给出整机推理吞吐。",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76258",
+      "sourceId": "mott-spiking-hopfield",
+      "publisher": "Advanced Materials",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "Uni-Merge 开放 Qwen4-35B-A3B 十合一模型权重",
+      "summary": "团队将三套完整权重和七个适配器合并，公开 BF16 和 GGUF 版本。模型卡中 19 项基准的平均分来自八张 A100 上的 BF16 测试。",
+      "url": "https://github.com/inclusionAI/Uni-merge",
+      "sourceId": "inclusionai-uni-merge",
+      "publisher": "inclusionAI",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "vLLM 0.36.0 支持按注意力类型配置 KV 缓存精度",
+      "summary": "混合注意力模型可在全注意力层使用 NVFP4，在滑动窗口层使用 FP8。开发者在单张 B200 上关闭前缀缓存测试，输入 24K、输出 4K。",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "sourceId": "vllm",
+      "publisher": "vLLM",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "title": "HPE 列出 Helios 机架的 GPU、托盘与整柜功率边界",
+      "summary": "HPE 的 MI455X 配置每 GPU 板级功耗最高 2,500 W，5,000 W 的瞬时上限仅适用 20 微秒。四卡托盘典型功耗 11.4 kW，整柜典型直流负载 232.6 kW，交流输入预算 256 kW。",
+      "url": "https://www.hpe.com/us/en/collaterals/collateral.a50014674enw.html",
+      "sourceId": "hpe-helios",
+      "publisher": "HPE",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-07",
+      "verifiedAt": "2026-12-28"
+    },
     {
       "title": "SK 海力士开始量产 8 层 32 GB HBM4E",
       "summary": "8 片 32 Gb 的 1c DRAM 堆叠在 12 nm 逻辑基底上，采用 Advanced MR-MUF 封装。厂商称每引脚速率超过 16 Gb/s，能效比 HBM4 提高超过 20%。首批产品供客户验证，后续按需求扩大供应。6 月送样的 12 层 48 GB 版本未公布量产时间。",
@@ -1886,9 +1966,9 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-27",
-    "accepted": 1,
-    "rejected": 2,
+    "reviewedAt": "2026-12-28",
+    "accepted": 0,
+    "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
   }

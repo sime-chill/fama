@@ -12,6 +12,25 @@ export type VendorRadarEntry = {
 /** 厂商雷达包含已建完整档案和等待扩展的路线，链接只使用公司一手入口。 */
 export const vendorRadar: VendorRadarEntry[] = [
   {
+    vendor: '寒武纪',
+    region: '中国',
+    platform: '思元 370 · MLU370-X8',
+    focus: '双槽卡集成两颗思元 370。通过 MLU-Link 桥接板，每四张卡上的八颗芯片组成一个全互联组。',
+    memoryPath: '单卡 48 GB LPDDR5，带宽 614.4 GB/s。MLU-Link 每卡双向聚合带宽为 200 GB/s。',
+    status: '2022 年发布 · 支持单机八卡',
+    officialUrl: 'https://cambricon.com/index.php?a=lists&c=index&catid=406&m=content',
+    chipId: 'cambricon-mlu370-x8',
+  },
+  {
+    vendor: '天数智芯',
+    region: '中国',
+    platform: '智铠 50 / 100',
+    focus: '两款推理卡均采用 PCIe 4.0 ×16 接口和单槽被动散热。智铠 50 是半高半长卡，智铠 100 是全高全长卡。',
+    memoryPath: 'MR-V50 配 16 GB HBM2E，板级功耗 75 W。MR-V100 配 32 GB HBM2E，板级功耗 150 W。',
+    status: '已公布板卡规格',
+    officialUrl: 'https://www.iluvatar.com/productDetails?fullCode=cpjs-yj-tlxltt-zk100',
+  },
+  {
     vendor: 'SK 海力士',
     region: '韩国',
     platform: 'HBM4E',
@@ -616,5 +635,6 @@ export const vendorRadar: VendorRadarEntry[] = [
     memoryPath: 'Helios 机架可用 72 颗 MI455X 或 MI450X，单颗显存分别为 432 GB 或 288 GB。',
     status: 'HPE 已开始交付 Helios · Helion 仍在合作开发',
     officialUrl: 'https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers',
+    chipId: 'amd-mi455x',
   },
 ];
