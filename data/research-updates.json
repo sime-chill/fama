@@ -1,20 +1,101 @@
 {
-  "verifiedAt": "2026-12-28",
-  "scope": "核对 Helios 供电和 MI400 系列配置，补录寒武纪 MLU370-X8、NVIDIA T4 和 L4，复核 Maia、MTIA、Jalapeño、Trainium3、真武、玄戒和 CXL 存储。同步登记 12 月 28 日半周报已引用的材料，按事件去重。",
+  "verifiedAt": "2026-12-29",
+  "scope": "核对摩尔线程新产品与 C256 的交付阶段，补录 BR100、Wormhole n300、高通 AI 100 Ultra 和 AI300。复查 TPU 8、Blackhole、Spyre、UFS 5.0 与分层缓存，登记新模型权重、推理框架进展和 3 篇预印本。",
   "failedSources": [
     "Tenstorrent",
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
     "Micron Newsroom",
-    "AMD Instinct"
+    "AMD Instinct",
+    "IBM Research"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "扫描中 5 个入口抓取失败，3 个入口未提取链接，已补查厂商资料和公告。AWS 两份文档对 Trainium3 的 HBM 带宽和通信核心数仍有分歧。玄戒 O100 原型机的 10 W 仅指散热能力。",
+  "limitations": "自动扫描有 6 个入口访问失败，另有 3 个未提取到链接，已补查官方资料。摩尔线程公告未列新卡显存和功耗，十万卡方案待商业化验证。高通 AI300 的带宽为设计目标，AI200、AI250 的机架容量在两份官方资料中仍有差异。",
   "items": [
+    {
+      "title": "摩尔线程披露 MTT S6000、T1000 与超节点方案",
+      "summary": "S6000 面向训练和推理，T1000 面向数据中心推理、视频生成和数据合成。公司同时披露面向个人和专业场景的 S180 和 X500。公告称新产品仍在客户技术对接与订单沟通阶段，十万卡级方案以超节点为扩展单元，尚待商业化验证。",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF",
+      "sourceId": "moore-threads",
+      "publisher": "摩尔线程",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "FastFlowLM 开放 AMD XDNA2 版 Bonsai 2.5 27B 权重",
+      "summary": "主线已合入支持。NPU 直接解包 2 位三值权重，预填充和解码共用一份权重缓冲。团队在 Ryzen AI Max+ PRO 395 的 Ubuntu 24.04 环境下使用性能模式测试两轮，32K 上下文的预填充和解码速度分别为每秒 74.2 和 4.39 个 token。",
+      "url": "https://github.com/ROCm/FastFlowLM/pull/1747",
+      "sourceId": "fastflowlm",
+      "publisher": "ROCm · FastFlowLM",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "SGLang 在 H200 上直接使用 Gemma 4 的 FP8 KV 缓存",
+      "summary": "主线合入针对全注意力的 FlashAttention 4 路径，减少将 FP8 展开为 FP16 的开销。单张 H200、单层、BF16 查询、头维 512、批量 1、每页 64 个 token 时，12 组预填充的耗时比原主线减少 23.5% 至 30.9%。测试只覆盖注意力层。",
+      "url": "https://github.com/sgl-project/sglang/pull/50570",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "SGLang 合入 MI355X 上的 DeepSeek-V4-Pro 专家路由融合",
+      "summary": "将专家选择、映射、计数和填充等操作合并，默认关闭。开发者在 8 张 MI355X 上采用 EP8、开启 HiCache，回放 AgentX 请求。256 并发下，两轮测试的单卡总吞吐平均提高 3.21%，单用户解码速度中位数平均提高 1.91%。",
+      "url": "https://github.com/sgl-project/sglang/pull/60068",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "英伟达开放 Dory2.0 4B 的 NVFP4 GGUF 权重",
+      "summary": "这是已有模型的量化权重。Dory2.0 可重复运行同一个 24 层模块。英伟达的技术报告显示，循环四次时默认注意力 KV 占用为单次的 2.5 倍，只保留最后一次循环的 KV 则可降至单次水平。该选项属于模型设计，GGUF 示例需指定的 llama.cpp 分支。",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+      "sourceId": "nvidia-nemotron",
+      "publisher": "NVIDIA",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "From VLA to WAM: Rethinking Hardware Architecture Design for Embodied AI",
+      "summary": "预印本。研究者在 Jetson AGX Orin 与 Thor 上测试 6 个视觉语言动作模型和 9 个世界动作模型，动作主干的平均张量流水线活跃率分别为 26.1% 和 12.8%。Dream-Zero 在 Orin 上内存不足。论文提出的三维 DRAM 方案仍属架构建议。",
+      "url": "https://arxiv.org/abs/2612.43411",
+      "sourceId": "arxiv-2612-43411",
+      "publisher": "上海交通大学、上海期智研究院、中科院计算所 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "Cross-Channel Resource Sharing for Diffusion LLM Inference on GPU-PNM Systems",
+      "summary": "预印本。ROAD 保持权重与 KV 缓存的位置不变，用两张片上网络分别转发计算任务与 GPU 访存流量。事件驱动仿真采用 A100 级 GPU 和 6 个混合键合近存堆栈。36 组配置的吞吐与每焦耳生成量几何平均分别为同平台仅使用 GPU 的 1.86 倍和 1.45 倍。",
+      "url": "https://arxiv.org/abs/2612.41744",
+      "sourceId": "arxiv-2612-41744",
+      "publisher": "北京大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "title": "HuffEdge: A Resource-Efficient FPGA Accelerator for Memory-Bound LLM Inference via Entropy-Aware Quantization and Huffman Coding",
+      "summary": "预印本。HuffEdge 将 Llama-3.2-1B 的 4 位权重压缩到平均 3.08 位，计算前还原为 4 位，WikiText-2 困惑度为 12.38。作者在 XCVU065、250 MHz 约束下综合一个 Transformer 块，占用 24.97% 的 LUT 和 32.33% 的 DSP，未报告整机上板吞吐。",
+      "url": "https://arxiv.org/abs/2612.42346",
+      "sourceId": "arxiv-2612-42346",
+      "publisher": "谢里夫理工大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-25",
+      "verifiedAt": "2026-12-29"
+    },
     {
       "title": "SGLang 提议优化 MI355X 上 FP8 稀疏注意力的尾块处理",
       "summary": "12 月 28 日提交的 #62450 仍在评审。预填充分数按四行一组计算，尾块不足四行且所有有效行的起点均不小于 32,768 时，提案用最后一行补齐并丢弃多余结果，避免从第一个键开始扫描。作者在单张 MI355X 上核对算子输出，未测试完整模型。",
@@ -1966,7 +2047,7 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-28",
+    "reviewedAt": "2026-12-29",
     "accepted": 0,
     "rejected": 0,
     "pending": 0,

@@ -1795,17 +1795,20 @@ export const memoryTopics: MemoryTopic[] = [
     id: 'ufs',
     name: 'UFS 5.0 与端侧 AI',
     fullName: 'Universal Flash Storage',
-    maturity: '三星已公布产品 · 原计划 2026 年第四季度量产，进度待确认',
+    maturity: '铠侠已提供商业样品 · 铠侠与三星的量产进度待确认',
     accent: '#8cccf0',
     headline: '手机加载大模型，既要读得快，也要找得到分散的权重',
     summary: 'UFS 是手机里断电后仍能保存文件的闪存。模型启动时，系统从这里把权重读入运行内存。连续读取大文件和频繁查找分散的小块数据，考验的是两种不同的能力。',
     keyMetrics: [
       { label: '三星 UFS 5.0', value: '最高 1 TB' },
-      { label: '顺序读 / 写', value: '最高 10.8 / 9.5 GB/s' },
-      { label: '每通道信号速率', value: '最高 48 Gb/s' },
+      { label: '三星顺序读 / 写', value: '最高 10.8 / 9.5 GB/s' },
+      { label: '铠侠 UFS 5.0 样品', value: '512 GB、1 TB · 顺序读取最高 10 GB/s' },
+      { label: '铠侠 1 TB 型号', value: '顺序写入最高 9 GB/s' },
+      { label: '三星每通道信号速率', value: '最高 48 Gb/s' },
       { label: '大范围随机读', value: '最高为三星 UFS 4.1 的 3.4 倍' },
     ],
     howItWorks: [
+      '铠侠将自研 UFS 5.0 控制器和第八代 BiCS FLASH 3D 闪存封装在一起。两款样品都能以最高 10 GB/s 顺序读取，厂商仅对 1 TB 版给出最高 9 GB/s 的顺序写入速度。',
       'M-PHY 6.0 使用 PAM4。原先只有高低两种信号，每个符号传 1 比特；现在分成四个电平，每个符号传 2 比特，无需增加物理通道。',
       '电平间距缩小，信号更容易被误读。发送端通过均衡训练（EQTR）调整信号，UniPro 3.0 负责检查并纠正传输错误。',
       '定位分散的权重时，控制器要把逻辑地址映射到闪存位置。三星根据访问模式动态分配有限的片上缓冲空间，改善跨大范围地址的随机读取。',
@@ -1815,11 +1818,14 @@ export const memoryTopics: MemoryTopic[] = [
       '运行内存紧张时，系统可能频繁换入换出数据。三星采用每个单元只存一位的 SLC 高速存储技术，缓解反复搬移造成的性能下降。',
     ],
     tradeoffs: [
-      '48 Gb/s 是单通道的比特率，10.8 GB/s 是产品的顺序读取速度。两者单位和测试层次都不同。',
+      '铠侠计划在 2026 年底前启动量产，三星原定在 2026 年第四季度启动。两家公司公布的时间表尚不足以确认实际出货。',
+      '铠侠在 HS-Gear6 下列出每通道 46.6 Gb/s，双通道约 10.8 GB/s 是按接口速率计算的理论值。三星所列的 10.8 GB/s 则是其产品的顺序读取指标。',
       '在顺序读取性能相同的条件下，三星给出的能效较自家 UFS 4.1 提高约 40%。整机续航还受处理器和屏幕等部件影响。',
       '模型常驻 LPDDR 后，每生成一个 token 通常不必重读模型文件。闪存提速不能直接换算成生成速度。',
     ],
     officialSources: [
+      { title: 'New UFS 5.0 Embedded Flash Memory Devices from Kioxia', publisher: 'Kioxia', url: 'https://www.kioxia.com/en-jp/business/news/2026/20260729-2.html', date: '2026-07-29', note: '核对样品、量产计划和主控。脚注 3、4 分别限定顺序读取与写入适用的容量版本。' },
+      { title: 'KIOXIA UFS 5.0 Product Brief', publisher: 'Kioxia', url: 'https://americas.kioxia.com/content/dam/kioxia/shared/business/memory/ufs/asset/productbrief/KIOXIA_UFS5_Product_Brief.pdf', note: '第 2 页列出 512 GB 和 1 TB 两个料号，脚注 1 说明接口理论速率的计算条件。' },
       {
         title: 'UFS 5.0: Storage optimized for on-device AI',
         publisher: 'Samsung Semiconductor',
@@ -1842,7 +1848,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-29',
   },
   {
     id: 'kv-cache',
@@ -1853,12 +1859,16 @@ export const memoryTopics: MemoryTopic[] = [
     headline: '把历史对话留在 SSD，提前把下一步需要的片段送回 HBM',
     summary: '大模型会保存已处理词元的键和值，后续生成时可直接复用。对话越长、并发会话越多，这些 KV Cache 占用的显存就越大。分层存储把近期常用的数据留在加速器，把较少访问的部分放到主机内存或 SSD。',
     keyMetrics: [
+      { label: '百度 PreCache', value: '单个缓存池实例 100 TB 至 100 PB' },
       { label: 'MiniMax M4', value: 'MSA2 提前两层选取 KV 块' },
       { label: 'MFlashKV 读取粒度', value: '每个未命中块读 4 KiB' },
       { label: '论文测试存储池', value: '4 个节点 · 32 块 NVMe SSD' },
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      '百度百舸把 NVMe SSD 集中在独立的存储节点，多台推理服务器通过 RDMA 和 NVMe-oF 共享这个远端缓存池。处理多头潜在注意力（MLA）时，一个进程取回前缀并放入共享主机内存，其他进程直接复用，避免重复读取。',
+      '把每层的 KV 单独搬回来，需要频繁提交 DMA 请求。百舸把相邻若干层的数据合成一块，既减少请求次数，也能在计算前一块时预取下一块。',
+      'Google 的 TPU Sync 将最近较少使用的前缀块从 HBM 移到主机 DRAM。再次命中时，通过异步 DMA 调回。服务容器重启后，只要主机共享内存仍在，就能重新接入原有缓存。',
       '先找已经算过的内容。多个请求可能带有相同的系统提示或代码库。llm-d 的路由器同时考虑哪个实例已缓存更多相同前缀，以及哪个实例还有处理余量。',
       '再决定缓存放在哪里。常用 KV 块留在加速器，暂时不用的块可移到主机 DRAM 或本地 NVMe SSD。再次访问时，读取缓存和重算提示词之间的时间差决定了收益。',
       'MiniMax M4 使用稀疏注意力 MSA2。模型在计算当前层时，就能确定两层之后需要哪些 KV 块。MFlashKV 将索引和热点块留在 HBM，批量读取缺失块，让读盘和中间层计算并行。',
@@ -1882,6 +1892,7 @@ export const memoryTopics: MemoryTopic[] = [
       '缓存预算要分清主机容量和芯片显存。Kimi K3.1 Pro 的 Atlas 800I A3 部署示例每台解码机使用 16 个进程，各预留 4 GiB 主机内存卸载 KV。950DT 的 DeepInfer 示例则为每台机器预留约 160 GiB 主机缓存和 40 GiB 磁盘读写缓冲区。',
     ],
     tradeoffs: [
+      '百度用天池 32 卡超节点测试 GLM5 时，存储节点有 16 块 PCIe 5.0 ×4 NVMe SSD，合计约 256 TB。两张 400 Gb/s 网卡对外提供约 80 GB/s 聚合读取带宽。这个配置只对应测试节点，PreCache 的容量范围按整池计算。',
       '稀疏注意力每一步只选部分历史块。若模型必须读取全部历史，SSD 的延迟和带宽限制更难隐藏。',
       '热点块和索引仍然占用 HBM。批量请求只要有一个关键块过晚返回，就可能延迟整批生成。',
       'KV 分片如果都按固定边界对齐，分片之间会留下空隙。按实际字节数连续存放能减少申请量，物理内存占用还取决于分配器。MemCache 的 DCP 分片偏移改变后，升级时要暂停读写并重建受影响的缓存池。',
@@ -1892,6 +1903,9 @@ export const memoryTopics: MemoryTopic[] = [
       'Marvell 在 IEDM 2026 报告的实测对象是 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。论文中的整机吞吐与节能结果来自仿真，光链路速率也不能直接当作整个共享内存池的带宽。',
     ],
     officialSources: [
+      { title: '百度智能云 KV Cache 容量扩展之路：G3.5 技术实践与 PreCache 产品化落地', publisher: '百度智能云', url: 'https://cloud.baidu.com/article/12088078', date: '2026-12-04', note: '第 3 节说明共享读取和分块传输，第 4、5 节区分测试节点和商业缓存池。' },
+      { title: '弹性池化推理缓存 PreCache', publisher: '百度智能云', url: 'https://cloud.baidu.com/product/precache.html', note: '核对远端共享、试用入口及 Mooncake、SGLang、vLLM 支持。' },
+      { title: 'TPU Sync · Host KV-Offloading', publisher: 'Google', url: 'https://github.com/google/tpu-sync', note: '主机 DRAM 作为二级前缀缓存，按最近使用时间淘汰，通过异步 DMA 调回。' },
       {
         title: 'HiSparse 在昇腾 950 上预取后续层 KV（#26131）',
         publisher: 'vLLM Ascend',
@@ -2117,7 +2131,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-25',
+    lastVerified: '2026-12-29',
   },
   {
     id: 'pim',
