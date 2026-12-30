@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-28T08:18:24.698Z",
+  "lastScanAt": "2026-12-30T08:00:05.195Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -87,8 +87,8 @@
       ]
     },
     "huawei-ascend": {
-      "fingerprint": "0dac2a813beb3c3b8a64f267d92beea99b437c6228a2137e995a566c4c1bf9a2",
-      "updatedAt": "2026-12-09T12:54:07.725Z",
+      "fingerprint": "d5ac06888dfb7a5f1879fde7214316a700365ec0b43aa3d7877a4a49fc3d880a",
+      "updatedAt": "2026-12-30T08:00:05.195Z",
       "seenUrls": [
         "https://www.hiascend.com/",
         "https://www.hiascend.com/hardware/cluster?tag=950",
@@ -121,6 +121,7 @@
         "https://www.hiascend.com/eng/developer/software/mindsdk",
         "https://www.hiascend.com/eng/developer/software/mindstudio",
         "https://www.hiascend.com/developer/download",
+        "https://www.hiascend.com/hardware/firmware-drivers",
         "https://www.hiascend.com/developer/ascendhub",
         "https://www.hiascend.com/developer/opensource-ecosystem",
         "https://www.hiascend.com/developer/models",
@@ -391,19 +392,18 @@
       ]
     },
     "dmatrix-newsroom": {
-      "fingerprint": "d3ff5ed6e1426d5c7f26ae26b2a2c926d8eec673eb5ea967f3a2f959869119be",
-      "updatedAt": "2026-12-28T08:18:24.698Z",
+      "fingerprint": "53adc07dba8768c05011ab0d60c14f7e2d715652a79c6d6b0b00a7c865ebe4a7",
+      "updatedAt": "2026-12-30T08:00:05.195Z",
       "seenUrls": [
         "https://www.d-matrix.ai/product/",
         "https://www.d-matrix.ai/corsair-at-rack-scale/",
         "https://www.d-matrix.ai/scaling-ai-inference-with-3dimc/",
         "https://www.d-matrix.ai/solutions/inference-optimization/",
         "https://www.d-matrix.ai/announcements/squadron-compute-clusters/",
-        "https://siliconangle.com/2026/11/19/raptor-chip-stacks-3d-dram-tackle-inference-memory-limits-sc26/",
         "https://www.eetimes.com/your-ai-inference-architecture-is-probably-built-for-the-wrong-workload/",
-        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/",
-        "https://www.d-matrix.ai/corsair-speculative-decoding/",
-        "https://www.d-matrix.ai/demo-cloud-low-latency-inference/"
+        "https://www.d-matrix.ai/gpt-oss-20b-on-corsair-delivering-ultra-low-latency-experiences-with-homogeneous-infrastructure/",
+        "https://www.d-matrix.ai/from-20b-to-120b-heterogeneous-attention-ffn-disaggregation-for-gpt-oss-120b-with-d-matrix-corsair-and-nvidia-h100/",
+        "https://www.d-matrix.ai/scaling-corsairs-sram-enabled-architecture-to-enable-frontier-level-model-deployments-at-ultra-low-latency/"
       ]
     },
     "micron-hbm": {

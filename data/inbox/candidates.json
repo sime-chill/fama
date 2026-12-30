@@ -1,7 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T08:18:24.698Z",
+  "generatedAt": "2026-12-30T08:00:05.195Z",
   "items": [
+    {
+      "id": "5eaef5628808",
+      "sourceId": "huawei-ascend",
+      "publisher": "Huawei Ascend",
+      "title": "Firmware and Drivers",
+      "url": "https://www.hiascend.com/hardware/firmware-drivers",
+      "discoveredAt": "2026-12-30T08:00:05.195Z",
+      "status": "pending",
+      "matchedKeywords": [
+        "Ascend"
+      ],
+      "reviewNote": ""
+    },
     {
       "id": "c7eab131582b",
       "sourceId": "skhynix-newsroom",
