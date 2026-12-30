@@ -879,13 +879,13 @@ const legacyChips: ChipRecord[] = [
     compute: '最高 2,007 TFLOPS MXFP4 · 1,034 TFLOPS FP8（Cube + Vector）',
     power: '单颗未披露 · Atlas 650E 整机最大输入 14.5 kW',
     interconnect: '灵衢 2.0 · 18 端口双向合计 2,016 GB/s',
-    software: 'CANN · MindIE · PyTorch · vLLM Ascend',
+    software: 'CANN · MindIE · PyTorch · vLLM Ascend · 固件与驱动需从商用版入口获取',
     workload: '大模型解码 / 全量训练',
     oneLiner: '每颗 950DT 可配 96 或 144 GB HBM。Atlas 650E、850E 和 950 超节点的公开配置均采用 96 GB 版本。',
     overview: [
       '昇腾 950PR 和 950DT 共用第三代达芬奇架构。950DT 在封装内放入 4 个高速内存模块，带宽达到每颗 4 TB/s，适合逐个生成 token 时反复读取权重和 KV Cache。',
       '950DT 提供 36、32 或 28 个 Cube 核心，对应 72、64 或 56 个 Vector 核心。最高配置只计 Cube 时为 1,946 TFLOPS MXFP4 和 973 TFLOPS FP8。华为另列两类核心的合计峰值，未将每档核心数与内存容量一一绑定。',
-      '风冷 Atlas 650E 和 850E 的单个计算节点均配备 8 颗 950DT，合计 768 GB HBM。650E 的 MXFP4 理论峰值为 12.48 PFLOPS，双机可组成 16 颗 NPU 全互联。850E 的高配节点为 14.27 PFLOPS，最大输入功耗 15.6 kW。两项功耗上限都包含整台设备。',
+      '风冷 Atlas 650E 和 850E 的单个计算节点均配备 8 颗 950DT，合计 768 GB HBM。650E 的 MXFP4 理论峰值为 12.48 PFLOPS，双机可组成 16 颗 NPU 全互联。850E 有 12.48 和 14.27 PFLOPS 两档，最大输入功耗为 15.6 kW。',
       '2026 年 7 月 17 日，华为在世界人工智能大会展示 Atlas 950 SuperPoD。液冷系统最多连接 1,024 颗 NPU，总互联带宽可达 1.72 PB/s，FP8 算力最高 1 EFLOPS。256 TB 是全局统一编址空间，不能当作 HBM 实装容量。深圳龙岗区的 950DT 千卡集群也支持跨物理节点统一内存编址，华为未列出该项目的确切卡数、单卡容量或超节点型号。',
       '在 Atlas 软件栈中，MindIE 的 AutoPD 根据负载调整预填充与解码的实例比例，调度时也考虑 KV Cache 的分布。训练侧的 Cube 单元可在 MXFP8 计算时即时反量化，MC2 算子让计算与通信重叠。',
       'DeepSeek 确认 V4.1-Flash-1214 采用英伟达 GPU 与昇腾 950DT 联合训练，未披露两者的数量及分工。推理时，vLLM Ascend 可以加载该模型的原始 MXFP 权重，既能在单节点上运行，也能将预填充与解码分配到两个节点。',
@@ -898,7 +898,7 @@ const legacyChips: ChipRecord[] = [
       { name: 'Cube / Vector', role: '复用中间结果', detail: '每个 AI Core 配备 512 KB L1 和 512 KB Unified Buffer。矩阵与向量单元通过 CV 通道直接交接数据，减少写回 L2 的次数。' },
       { name: 'L2 Cache', role: '跨裸片共享', detail: '硬件维护两颗计算裸片间的缓存一致性。128 MB L2 的每条 512 B 缓存行分为 4 个 128 B 扇区，小块读取时可少取无关数据。' },
       { name: 'HBM', role: '权重、上下文和训练状态', detail: '华为路线图将 144 GB 版本的内存称为 HiZQ 2.0。现行处理器表同时列出 96 GB 和 144 GB，带宽为 4 TB/s。' },
-      { name: 'UnifiedBus 2.0', role: '跨设备搬移与访问', detail: '支持 URMA 异步复制和 UB Memory 全局读写。出框带宽受光模块限制，UBoE 与 PCIe 复用部分端口。此处的总线与核内 Unified Buffer 功能不同。' },
+      { name: 'UnifiedBus 2.0', role: '跨设备搬移与访问', detail: '支持 URMA 异步复制和 UB Memory 全局读写。650E 单机的互联规格为 8 × 784 GB/s，双机 16 颗 NPU 全互联时为 2 × 8 × 1.68 TB/s，均为双向值。出框带宽受光模块限制，UBoE 与 PCIe 复用部分端口。' },
     ],
     memoryBottleneck: '单颗 4 TB/s 的带宽服务本地内存。跨 NPU 访问还要经过灵衢链路，统一地址空间不能消除远端访问的延迟。',
     memoryVerdict: '评估上述 Atlas 机型时，应先按每颗 96 GB 判断模型和上下文能否驻留，再评估跨卡通信与历史 KV 的调入成本。',
@@ -914,7 +914,8 @@ const legacyChips: ChipRecord[] = [
       },
       { title: 'Ascend 950DT 处理器技术规格', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/processor?tag=950dt', note: '处理器表列出两档容量、各精度的单元与合计峰值，以及端口复用限制。' },
       { title: '昇腾 950 NPU 架构白皮书', publisher: '华为', url: 'https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf', date: '2026', note: '第 3 章及第 4 章列出多裸片组织、核内缓冲、L2 分区与跨芯片访问。' },
-      { title: 'Atlas 650E 服务器', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/ai-server?tag=650e', note: '8 颗 NPU 的 HBM 配置、双机全互联与整机最大输入功耗。' },
+      { title: 'Atlas 650E 服务器', publisher: '昇腾社区', url: 'https://www.hiascend.com/cn/hardware/ai-server/650e', note: '核对八颗 NPU 的 HBM、单机和双机互联带宽以及整机最大输入功耗。' },
+      { title: '昇腾设备环境部署 · 固件与驱动', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/firmware-drivers', note: '950PR 和 950DT 配套固件及驱动受限获取，页面指向商用版渠道。' },
       { title: 'Atlas 850E 风冷超节点', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/cluster?tag=850e', note: '核对单个 14U 计算节点的两档算力与输入功耗。' },
       { title: 'Atlas 950 SuperPoD 液冷超节点', publisher: '昇腾社区', url: 'https://www.hiascend.com/hardware/cluster?tag=950', note: '区分每颗 NPU、单柜和 1,024 颗 NPU 的系统指标。' },
       { title: '昇腾 950 超节点亮相世界人工智能大会', publisher: '华为', url: 'https://www.huawei.com/cn/news/2026/7/atlas-950-superpod', date: '2026-07-17', note: '真机展示日期、系统算力和 256 TB 全局编址空间。' },
@@ -1017,7 +1018,7 @@ const legacyChips: ChipRecord[] = [
     thirdPartySources: [
       { title: 'Huawei Ascend Production Ramp', publisher: 'SemiAnalysis', url: 'https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp', date: '2025', note: '提供昇腾供应链、HBM 约束与系统路线背景。' },
     ],
-    lastVerified: '2026-12-27',
+    lastVerified: '2026-12-30',
   },
   {
     id: 'df1000',
@@ -1372,8 +1373,11 @@ export const memoryTopics: MemoryTopic[] = [
     tradeoffs: [
       '原型上的信号速率只描述测试链路。要验证整堆带宽，还需同时驱动足够多的通道，并让存储阵列和控制器持续提供数据。',
       '把存储器放到处理器上方，还要给热量留出传导路径。东京大学报告的四个立方体配置来自热分析，实际温度仍取决于封装和散热条件。',
+      '同一封装内，计算裸片和 HBM 的局部散热需求也不同。Frore 为博通一款 3.5D XDSiP 加速器设计液冷板时，计算裸片热点的热流密度超过 400 W/cm²，HBM 超过 100 W/cm²。冷板按各区域的发热分布布置短流路。',
     ],
     officialSources: [
+      { title: 'LiquidJet Coldplates for 3.5D AI XPUs', publisher: 'Frore Systems', url: 'https://www.froresystems.com/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus', date: '2026-12-28', note: '对照特定加速器的计算裸片与 HBM 热流密度，冷板设计条件仅适用于此示例。' },
+      { title: '3.5D XDSiP Platform Technology', publisher: 'Broadcom', url: 'https://www.broadcom.com/info/ai/3point5d', note: '面对面堆叠与平面封装结合，HBM 堆栈数量取决于具体设计。' },
       {
         title: '异构推理机柜中的 DF1000 与 C600',
         publisher: '东方算芯',
@@ -1439,7 +1443,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-27',
+    lastVerified: '2026-12-30',
   },
   {
     id: 'lpddr',
@@ -1473,6 +1477,7 @@ export const memoryTopics: MemoryTopic[] = [
       '在车载 SoC 上，图像处理器与推理单元共享内存带宽。以地平线征程 7P 为例，12 路摄像头可以同时输入。ISP 减少访存后，负责感知推理的 BPU 就能分到更多带宽。',
       '2026 年 9 月 7 日，长鑫宣布 LPDDR6 已量产商用，首发用于小米 18 Fold。产品支持每引脚最高 12.8 Gb/s，搭配这款手机的 SoC 时为 10.667 Gb/s。美光在 12 月披露的车规 LPDDR6 则处于客户送样阶段。',
       '理想汽车在 M100 架构论文中给出一个车端实例。8 个 LPDDR5X 子系统合计 64 GB、峰值 273 GB/s。如果多个张量处理块需要同一批权重，DMA 引擎可以读一次后经片上环形总线广播，减少重复访问外部内存。',
+      'HyperAccel 的 Bertha 500 推理卡用八通道 LPDDR5X 提供 546 GB/s 带宽。多个请求复用同一批权重，减少外部读取。产品表给出 128 GB 至最高 256 GB，SC26 展示的是每卡 192 GB 的配置。',
       '三星的服务器用 LPDDR5X SOCAMM2 采用可拆卸的卧式模组，单条带宽最高 153.6 GB/s。服务器可以直接更换内存条或升级容量，无需更换主板。',
       '地平线星空 6P 通过 256 位接口连接最高 128 GB LPDDR5X，峰值带宽为 273 GB/s。座舱与辅助驾驶共用内存，算力可以动态分配。地平线公布的 30% DDR 用量降幅属于舱驾一体方案，未披露对照配置。',
       'Axelera AI 为 Titania 推理加速器设计了每封装 128 GB 的 LPDDR6，带宽目标为 2,458 GB/s。AX8 参考服务器使用 8 个封装，整机合计 1 TB、19.6 TB/s。该产品计划 2027 年第三季度投产。',
@@ -1483,6 +1488,8 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      { title: 'Bertha 500 · LPDDR5X', publisher: 'HyperAccel', url: 'https://hyperaccel.ai/ha_product/bertha-500/', note: '产品表给出通道数、可配置容量、带宽和片上 SRAM。' },
+      { title: 'SC26 Field Report', publisher: 'HyperAccel', url: 'https://hyperaccel.ai/techblog/en/posts/sc26-review/', date: '2026-12-21', note: '现场介绍的单卡 LPDDR5X 容量为 192 GB。' },
       { title: 'MLU370-X8 智能加速卡', publisher: '寒武纪', url: 'https://cambricon.com/index.php?a=lists&c=index&catid=406&m=content', note: '单卡规格及不同精度的峰值，区分 LPDDR5 与 MLU-Link 带宽。' },
       {
         title: '地平线技术生态大会公布征程 7P 设计细节',
@@ -1577,7 +1584,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-28',
+    lastVerified: '2026-12-30',
   },
   {
     id: 'ddr',

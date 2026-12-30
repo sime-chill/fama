@@ -9,11 +9,12 @@
       "title": "Firmware and Drivers",
       "url": "https://www.hiascend.com/hardware/firmware-drivers",
       "discoveredAt": "2026-12-30T08:00:05.195Z",
-      "status": "pending",
+      "status": "accepted",
       "matchedKeywords": [
         "Ascend"
       ],
-      "reviewNote": ""
+      "reviewNote": "固件与驱动页面明确列出 950PR/DT 系列，配套文件受限获取，需使用商用版入口。已在两款处理器的部署说明中补充获取渠道。该页不提供板卡规格。",
+      "reviewedAt": "2026-12-30"
     },
     {
       "id": "c7eab131582b",

@@ -1,21 +1,129 @@
 {
-  "verifiedAt": "2026-12-29",
-  "scope": "核对摩尔线程新产品与 C256 的交付阶段，补录 BR100、Wormhole n300、高通 AI 100 Ultra 和 AI300。复查 TPU 8、Blackhole、Spyre、UFS 5.0 与分层缓存，登记新模型权重、推理框架进展和 3 篇预印本。",
+  "verifiedAt": "2026-12-30",
+  "scope": "补全摩尔线程 T1000、S6000 及 C32、C256 的展示规格，区分 Atlas 150 与 350，复核昇腾 950、WSE-3T 与 Raptor。补录 Bertha 500、GroqChip、MI250X 和 A100，更新 LPDDR5X 与三维封装散热资料。",
   "failedSources": [
     "Tenstorrent",
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
     "Micron Newsroom",
-    "AMD Instinct",
-    "IBM Research"
+    "AMD Instinct"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "自动扫描有 6 个入口访问失败，另有 3 个未提取到链接，已补查官方资料。摩尔线程公告未列新卡显存和功耗，十万卡方案待商业化验证。高通 AI300 的带宽为设计目标，AI200、AI250 的机架容量在两份官方资料中仍有差异。",
+  "limitations": "扫描有 5 个入口访问失败、3 个未提取到链接，已补查厂商原文和公告。摩尔线程现场展示值与量产配置分开记录，未由 C256 总量反推单卡参数。Atlas 150 未注明供货时间。Raptor 流片与 Trainium3SR 解码芯片的 SRAM 容量仍待确认。",
   "items": [
+    {
+      "title": "SGLang 在昇腾 A5 上为 GLM-5.3 增加 MXFP4 KV 缓存",
+      "summary": "这个选项将 512 个潜在向量分量按每 32 个一组量化，64 个旋转位置编码分量保留 BF16。每层每个 token 的主 KV 记录从 1,152 字节降到 400 字节，索引键另计。开发者在单机八卡和双机预填充、解码分离配置上通过了功能测试。",
+      "url": "https://github.com/sgl-project/sglang/pull/62780",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "SGLang 为英特尔至强增加 AMX 线性注意力后端",
+      "summary": "新后端融合门控运算，复用输出缓冲区。开发者用两个 NUMA 节点、两路张量并行运行 Qwen3.8-27B W4A16。批量为 3，输入和输出各 2,048 个 token 时，平均首个 token 延迟从 7.18 秒降到 4.43 秒，输出吞吐从每秒 34.16 个 token 增至 35.15 个。",
+      "url": "https://github.com/sgl-project/sglang/pull/62804",
+      "sourceId": "sglang",
+      "publisher": "SGLang",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "Simeron 开放基于 Qwen3.5-4B 微调的 Marlin-4B 权重",
+      "summary": "模型先蒸馏，再按数学答案、代码执行结果和指令约束进行强化学习。内部推理时可混合排名前八的候选词元嵌入。团队在 H100 PCIe 上使用 BF16 并开启提前停止，将内部推理位置从 512 个减至 256 个后，HumanEval 的 Pass@1 从 86.0% 降至 82.9%。",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+      "sourceId": "simeronai",
+      "publisher": "Simeron Technologies",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "OpenBMB 为 MiniCPM-o-5.5 发布 DSpark 推测解码草稿模型",
+      "summary": "五层草稿模型约有 3.89 亿个参数，每次提出 15 个候选 token，支持文本和视觉输入，不支持双工模式。关闭思考时，HumanEval 和 LongBench 上每轮验证平均分别输出 8.18 和 5.05 个 token。实际加速还取决于起草与验证的耗时。",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-VL-only-DSpark",
+      "sourceId": "openbmb",
+      "publisher": "OpenBMB",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "AMD 用 JAX-AITER 测试 MXFP4 混合专家模型训练",
+      "summary": "AMD 只将路由专家的矩阵运算和权重收集改用 MXFP4。64 张 MI355X 用 C4 数据做全参数训练，每卡批量为 4 时，Qwen3.5-397B-A17B、GPT-OSS-120B 和 DeepSeek-V3 671B 的吞吐分别为 BF16 的 1.54、1.69 和 1.80 倍。训练 750 至 1,000 步后，同一步的损失仍高出 0.7% 至 1.4%，尚未验证最终收敛。",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/jax-aiter-mxfp4-moe-deepseek-v3/README.html",
+      "sourceId": "amd-rocm",
+      "publisher": "AMD ROCm",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "Scalable photonic neural processing on networking chiplets",
+      "summary": "预印本。研究团队在同一条光路上连续切换通信与计算 10 次，电子控制切换耗时中位数为 3.9 微秒。在 GPT-2 和 OPT-125M 原型测试中，光路承担注意力的两次矩阵乘，归一化、softmax 及部分异常值通道仍由电子电路处理。多芯粒扩展能效来自建模。",
+      "url": "https://arxiv.org/abs/2612.45924",
+      "sourceId": "arxiv-2612-45924",
+      "publisher": "NTT、九州大学、庆应义塾大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "CapsuleGQA: Group-Adaptive Attention Decoding on Multi-HBM Arm SME Servers",
+      "summary": "预印本。CapsuleGQA 将连续的键和值打包，让各核尽量读取本地 HBM。团队在有 16 个 HBM 域、592 个工作核的 Arm SME 服务器上，用 llama.cpp 运行 Qwen3-30B-A3B，权重为 Q4_K_M，KV 为 BF16。起始长度 16,128，并发 1、4、16，连续解码 128 步，整模型稳态吞吐为 ACL 基线的 1.372 至 3.675 倍。",
+      "url": "https://arxiv.org/abs/2612.46264",
+      "sourceId": "arxiv-2612-46264",
+      "publisher": "浙江科技大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "Frore 与博通为 3.5D XPU 定制液冷板",
+      "summary": "Frore 为一款功率超过 3,000 W 的博通 XPU 设计多级液冷板，按不同区域的发热量布置短流路。计算裸片热点热流密度超过 400 W/cm²，HBM 超过 100 W/cm²。功率只适用于该冷板设计案例，厂商未公布对应的 XPU 型号。",
+      "url": "https://www.froresystems.com/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus",
+      "sourceId": "frore-systems",
+      "publisher": "Frore Systems",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "VigenFlow: A Full-Stack DiT Framework for Ryzen AI NPUs",
+      "summary": "预印本。VigenFlow 将键和值多播到多个计算单元，让不同 token 块复用片上权重。团队在 Ryzen AI 9 HX PRO 370 的 XDNA 2 NPU 上实测 FLUX.2-klein-4B。使用 256 个提示 token、四步生成 1024 × 1024 图像时，端到端耗时从 AMD Ryzen AI Software 1.8 示例的 10.07 秒降至 6.84 秒，其中 VAE 解码从 0.84 秒增至 1.05 秒。",
+      "url": "https://arxiv.org/abs/2612.45582",
+      "sourceId": "arxiv-2612-45582",
+      "publisher": "克莱姆森大学、罗得岛大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days",
+      "summary": "预印本。两名设计者监督智能体，三天完成从规格到送交流片的设计。28 nm 原型含 128 KiB SRAM，计算 64 个 token、128 维的单个 INT8 注意力头。室温实测一颗样片，在 0.90 V、100 MHz 下核心计算功耗为 5.81 mW，14 组输入的 458,752 个结果逐位匹配。改版同频加速 13.91 倍仅来自仿真。",
+      "url": "https://arxiv.org/abs/2612.43926",
+      "sourceId": "arxiv-2612-43926",
+      "publisher": "清华大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-27",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "title": "华为公开搭载昇腾 950PR 的 Atlas 150 加速卡规格",
+      "summary": "单卡有 84 GB HBM，带宽 1.4 TB/s，最大功耗 600 W。双卡互联时每张卡双向带宽为 424 GB/s，四卡全互联时为 318 GB/s。Atlas 350 的 112 GB 配置另计。产品页未注明发布时间和供货阶段。",
+      "url": "https://www.hiascend.com/cn/hardware/accelerator-card/150",
+      "sourceId": "huawei-ascend",
+      "publisher": "昇腾社区",
+      "kind": "AI 芯片",
+      "verifiedAt": "2026-12-30"
+    },
     {
       "title": "摩尔线程披露 MTT S6000、T1000 与超节点方案",
       "summary": "S6000 面向训练和推理，T1000 面向数据中心推理、视频生成和数据合成。公司同时披露面向个人和专业场景的 S180 和 X500。公告称新产品仍在客户技术对接与订单沟通阶段，十万卡级方案以超节点为扩展单元，尚待商业化验证。",
@@ -2047,8 +2155,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-29",
-    "accepted": 0,
+    "reviewedAt": "2026-12-30",
+    "accepted": 1,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
