@@ -1463,12 +1463,13 @@ export const memoryTopics: MemoryTopic[] = [
       { label: 'AI 角色', value: '端侧模型 / 大容量低功耗推理' },
     ],
     howItWorks: [
+      'LPDDR6 将一条 24 位通道分成两条能独立工作的 12 位子通道。采用 BL24 突发传输时，每个子通道一次可读写 32 字节有效数据，额外的位可以携带元数据和保护信息。控制器也能把两次访问合成一次 64 字节的逻辑访问，匹配常见的 CPU 缓存行。',
       '长鑫 LPDDR6 采用双子通道，常规模式下有 24 位数据接口。各引脚可以单独调整预加重和均衡参数，双轨动态电压频率调节允许分别控制供电。单颗粒容量为 16 Gb，成品封装为 16 GB。',
       '2026 年 9 月 20 日，长鑫另行宣布第五代 DRAM 平台 G5 量产，两款单颗 24 Gb 的 LPDDR5X 已规模量产。11.95 nm 指存储阵列有源区半间距。公告没有说明此前的 LPDDR6 使用该平台。',
       '服务器上的 LPDDR5X 要让四路时钟在正确的时间采样。三星在 SOCAMM2 上采用四相自校准，自动修正时钟之间的偏差，令相位偏差的波动最多减少 33.7%。交流耦合电路放宽了读写时序和电压的容差，单个 24 GB LPDDR5X 封装可稳定运行在 10.7 Gb/s。',
       '三星用低摆幅信号把数据总线工作电压从 1.05 V 降至 0.7 V。团队还根据温度调整刷新策略，使测试系统的总功耗降低 6%。三星给出的两项百分比均以上一代 1a 产品在室温、1.05 V 代表性电压下的表现为参照。',
       'SNIA 与 JEDEC 在 2026 年 12 月扩展合作，JEDEC 的 JC-42.6 分委会下设工作组制定 LPDDR-PMEM 标准。目标是让 MRAM 等非易失存储器通过低功耗 DDR 接口按字节读写，断电后保留数据。普通 LPDDR5X 和 LPDDR6 仍是易失性 DRAM。',
-      'LPDDR6 通过更细的子通道并行处理不同请求。三星使用动态电压频率调节（DVFS）和动态效率模式（DEM），产品页给出的能效改善上限为 21%，对照为 LPDDR5X。',
+      '三星使用动态电压频率调节（DVFS）和动态效率模式（DEM），产品页给出的能效改善上限为 21%，对照为 LPDDR5X。',
       '2026 年 9 月，三星在骁龙 8 Elite Extreme Gen 6 上验证了 16 GB LPDDR6，I/O 速率最高为每引脚 10.7 Gb/s。平台验证和产品系列的带宽上限对应不同条件。',
       '美光在车载系统示例中固定使用 15 个封装，扣除元数据和链路保护开销后，12.8 Gb/s 的 LPDDR6 可用带宽约为 2.05 TB/s，9.6 Gb/s 的 LPDDR5X 约为 1.15 TB/s。这两项都是系统值。',
     ],
@@ -1488,6 +1489,7 @@ export const memoryTopics: MemoryTopic[] = [
     ],
     tradeoffs: ['绝对带宽低于 HBM。', '高容量多通道布线和信号完整性复杂。', '焊接式封装利于能效但不利于维修，模块化方案仍在演进。'],
     officialSources: [
+      { title: 'LPDDR6 在数据中心的通道与访问粒度', publisher: 'Micron', url: 'https://www.micron.com/about/blog/memory/dram/lpddr6-enabling-scalable-power-efficient-memory-systems-for-data-centers', date: '2026-10-21', note: '双 12 位子通道、BL24 突发长度与 32 字节和 64 字节访问的关系。' },
       { title: 'Bertha 500 · LPDDR5X', publisher: 'HyperAccel', url: 'https://hyperaccel.ai/ha_product/bertha-500/', note: '产品表给出通道数、可配置容量、带宽和片上 SRAM。' },
       { title: 'SC26 Field Report', publisher: 'HyperAccel', url: 'https://hyperaccel.ai/techblog/en/posts/sc26-review/', date: '2026-12-21', note: '现场介绍的单卡 LPDDR5X 容量为 192 GB。' },
       { title: 'MLU370-X8 智能加速卡', publisher: '寒武纪', url: 'https://cambricon.com/index.php?a=lists&c=index&catid=406&m=content', note: '单卡规格及不同精度的峰值，区分 LPDDR5 与 MLU-Link 带宽。' },
@@ -1584,7 +1586,7 @@ export const memoryTopics: MemoryTopic[] = [
     thirdPartySources: [
       { title: 'JEDEC publishes first LPDDR6 standard', publisher: 'Tom’s Hardware', url: 'https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen', date: '2025-07-10', note: '从子通道与标准变化解读 LPDDR6。' },
     ],
-    lastVerified: '2026-12-30',
+    lastVerified: '2026-12-31',
   },
   {
     id: 'ddr',
@@ -1873,6 +1875,8 @@ export const memoryTopics: MemoryTopic[] = [
       { label: '适用场景', value: '长上下文 / 多轮会话 / 共享前缀' },
     ],
     howItWorks: [
+      '低位宽缓存还要保存缩放系数和位置信息。以 AMD 的 Octave KV 为例，先旋转 MLA 的 512 维压缩向量，分散异常大的分量，再用 3 位编码。编码占 192 字节，缩放系数占 16 字节。64 维旋转位置编码用 FP8，连同自己的缩放系数占 68 字节。每层每个 token 的主记录共 276 字节。',
+      'SGLang 在昇腾 A5 上另有 MXFP4 格式。每 32 个分量共用一个缩放系数，64 维位置编码保留 BF16。相同维度下主记录为 400 字节，索引键单独存放。规划整机容量时还需计入索引、分配粒度和运行时工作区。',
       '百度百舸把 NVMe SSD 集中在独立的存储节点，多台推理服务器通过 RDMA 和 NVMe-oF 共享这个远端缓存池。处理多头潜在注意力（MLA）时，一个进程取回前缀并放入共享主机内存，其他进程直接复用，避免重复读取。',
       '把每层的 KV 单独搬回来，需要频繁提交 DMA 请求。百舸把相邻若干层的数据合成一块，既减少请求次数，也能在计算前一块时预取下一块。',
       'Google 的 TPU Sync 将最近较少使用的前缀块从 HBM 移到主机 DRAM。再次命中时，通过异步 DMA 调回。服务容器重启后，只要主机共享内存仍在，就能重新接入原有缓存。',
@@ -1910,6 +1914,8 @@ export const memoryTopics: MemoryTopic[] = [
       'Marvell 在 IEDM 2026 报告的实测对象是 5 nm CMOS 测试芯片上的 56 Gb/s 光链路。论文中的整机吞吐与节能结果来自仿真，光链路速率也不能直接当作整个共享内存池的带宽。',
     ],
     officialSources: [
+      { title: 'Octave KV 在 MI355X 上的存储格式', publisher: 'AMD ROCm', url: 'https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html', date: '2026-12-30', note: 'octave3_mla 的 3 位编码、缩放系数和 FP8 位置分量如何组成 276 字节记录。' },
+      { title: '昇腾 A5 的 MXFP4 KV 缓存实现', publisher: 'SGLang', url: 'https://github.com/sgl-project/sglang/pull/62780', date: '2026-12-30', note: '按 512 维压缩向量、64 维位置编码核对主缓存格式与独立索引键。' },
       { title: '百度智能云 KV Cache 容量扩展之路：G3.5 技术实践与 PreCache 产品化落地', publisher: '百度智能云', url: 'https://cloud.baidu.com/article/12088078', date: '2026-12-04', note: '第 3 节说明共享读取和分块传输，第 4、5 节区分测试节点和商业缓存池。' },
       { title: '弹性池化推理缓存 PreCache', publisher: '百度智能云', url: 'https://cloud.baidu.com/product/precache.html', note: '核对远端共享、试用入口及 Mooncake、SGLang、vLLM 支持。' },
       { title: 'TPU Sync · Host KV-Offloading', publisher: 'Google', url: 'https://github.com/google/tpu-sync', note: '主机 DRAM 作为二级前缀缓存，按最近使用时间淘汰，通过异步 DMA 调回。' },
@@ -2138,7 +2144,7 @@ export const memoryTopics: MemoryTopic[] = [
       { title: 'BlueField-4 and the CMX context memory storage platform', publisher: 'NVIDIA', url: 'https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/', date: '2026-03-16', note: '核对以太网闪存层、跨节点复用和提前调入。' },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-29',
+    lastVerified: '2026-12-31',
   },
   {
     id: 'pim',
@@ -2235,6 +2241,7 @@ export const memoryTopics: MemoryTopic[] = [
     headline: '把主机之外的内存组织成可调配容量层',
     summary: 'CXL 通过设备、主机与软件管理扩展内存层次。容量池化、动态分配与 KV Cache 分层有助于减少重复驻留，但端到端收益依赖拓扑、协议和调度，不能把模组带宽当作 GPU HBM 带宽。',
     keyMetrics: [
+      { label: 'CXL 4.0 规范上限', value: '每条通道 128 GT/s' },
       {
         label: '已公开产品示例',
         value: 'SK hynix 二代 CMM-DDR5：256 GB / 模组',
@@ -2244,8 +2251,8 @@ export const memoryTopics: MemoryTopic[] = [
         value: '80 GB/s（CMM-DDR5 厂商口径）',
       },
       {
-        label: '接口 / 演示',
-        value: 'CXL 3.2；DCD / 多主机容量管理',
+        label: '产品接口与演示',
+        value: 'CXL 3.2 · DCD 多主机容量管理',
       },
       {
         label: 'AI 角色',
@@ -2253,6 +2260,8 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     howItWorks: [
+      'CXL 4.0 基于 PCIe 7.0，单条通道的最高传输速率从 CXL 3.0 的 64 GT/s 提高到 128 GT/s。GT/s 统计每秒传输次数，设备的有效读写带宽还取决于通道数、协议开销和内存端。',
+      '端口捆绑允许主机用多条链路连接同一颗 Type 1 或 Type 2 加速器。总线枚举时能看到多个端点，驱动把它们作为一个加速器管理。Type 3 内存扩展器可以用地址交织在多个设备间分散访问。',
       'Marvell 的第二代 Structera X 通过 PCIe 6.0 连接主机，另一端接六个内存通道。3406 支持最多 18 条 DDR4、合计 9 TB；3506 支持最多 12 条 DDR5、合计 6 TB。两组容量均按单个控制器计算。',
       '三星 MD310 是 256 GB DDR5 扩展模组，采用 CXL 3.2 和 PCIe 6.0，支持多台主机动态分配池内容量。服务器与内存间带宽最高 72 GB/s。前代 MD220 提供 128 GB 和 256 GB 两种容量，采用 CXL 2.0 和 PCIe 5.0。',
       'DCD 演示中，编排器与 Fabric Manager 为不同主机分配或回收容量；不意味着所有设备和 GPU 自动拥有统一缓存一致性。',
@@ -2278,6 +2287,8 @@ export const memoryTopics: MemoryTopic[] = [
       'CMM-DDR5、混合 DRAM / SSD、计算内存池和 cHBM 是不同方案；展示或 PoC 不代表全部量产。',
     ],
     officialSources: [
+      { title: 'CXL 4.0 规范技术问答', publisher: 'CXL Consortium', url: 'https://computeexpresslink.org/blog/introducing-the-cxl-4-0-specification-webinar-qa-recap-4386/', date: '2026-01-15', note: '问题 1、6 和 9 分别说明速率、多个端点的驱动视图和 Type 3 的交织方式。' },
+      { title: 'CXL 规范代际与功能', publisher: 'CXL Consortium', url: 'https://computeexpresslink.org/about-cxl/', note: 'CXL 4.0 的端口捆绑适用于主机和 Type 1、Type 2 加速器之间的连接。' },
       { title: 'CMM-D · MD310 / MD220', publisher: 'Samsung Semiconductor', url: 'https://semiconductor.samsung.com/cxl-memory/cmm-d/', note: '按型号区分容量、PCIe 与 CXL 代际。72 GB/s 是 MD310 的服务器与内存间带宽上限。' },
       {
         title: 'TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale',
@@ -2337,7 +2348,7 @@ export const memoryTopics: MemoryTopic[] = [
       },
     ],
     thirdPartySources: [],
-    lastVerified: '2026-12-28',
+    lastVerified: '2026-12-31',
   },
 ];
 

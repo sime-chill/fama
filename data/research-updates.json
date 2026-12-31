@@ -1,20 +1,120 @@
 {
-  "verifiedAt": "2026-12-30",
-  "scope": "补全摩尔线程 T1000、S6000 及 C32、C256 的展示规格，区分 Atlas 150 与 350，复核昇腾 950、WSE-3T 与 Raptor。补录 Bertha 500、GroqChip、MI250X 和 A100，更新 LPDDR5X 与三维封装散热资料。",
+  "verifiedAt": "2026-12-31",
+  "scope": "复查 76 份既有芯片档案、10 个存储专题和 72 条厂商路线的主来源。补录 Arc Pro B70、B65、B50、Instinct MI300A 和 TPU v5p，复核 B60 发布季度及两份摩尔线程现场资料。补充 LPDDR6 访问粒度、CXL 4.0 端口捆绑和低位宽 KV 缓存格式。",
   "failedSources": [
     "Tenstorrent",
+    "Marvell Custom Silicon",
     "Li Auto Investor Relations",
     "Xiaomi Investor Relations",
-    "Micron Newsroom",
-    "AMD Instinct"
+    "Micron Newsroom"
   ],
   "zeroLinkSources": [
     "Qualcomm Data Center",
     "Broadcom AI Infrastructure",
     "Taalas"
   ],
-  "limitations": "扫描有 5 个入口访问失败、3 个未提取到链接，已补查厂商原文和公告。摩尔线程现场展示值与量产配置分开记录，未由 C256 总量反推单卡参数。Atlas 150 未注明供货时间。Raptor 流片与 Trainium3SR 解码芯片的 SRAM 容量仍待确认。",
+  "limitations": "12 月 31 日的 GitHub Actions 扫描已完成，队列没有新增待审项。入口异常按本地复查与重试结果记录，另查厂商页面、技术资料及交易所公告。B65 Super 和 B70 的功率按具体板卡区分。Raptor 尚未查到完成流片的确认，Trainium3SR 解码芯片的 SRAM 容量仍未核实。",
   "items": [
+    {
+      "title": "llama.cpp b13851 优化 Xe2 上的 Vulkan 矩阵向量乘法",
+      "summary": "开发者在 Linux 与 Mesa 27.0.0 开发版上用 Arc Pro B70 做 128 个 token 的生成测试。两轮交替测试平均，GPT-OSS-20B MXFP4 从每秒 101.1 个 token 升至 140.1 个，Qwen3.8-27B Q4_K_M 保持每秒 27.2 个。",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13851",
+      "sourceId": "llama-cpp",
+      "publisher": "llama.cpp",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-31",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "SPINE: A 3D-Stacked, Private Near-Memory Architecture for On-Robot Multi-Rate VLA Inference",
+      "summary": "预印本。SPINE 用独立的三维堆叠 DRAM 和逻辑芯片执行高频动作生成，视觉语言模型留在 GPU。GR00T N1.7 四步去噪、并行运行 2B 视觉语言模型且不额外刷新视觉信息时，Thor 实测每秒调用动作生成器 50 次，用 Thor 校准的仿真给出每秒 201 至 345 次。",
+      "url": "https://arxiv.org/abs/2612.48608",
+      "sourceId": "arxiv-2612-48608",
+      "publisher": "香港科技大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "Ariadne: An Efficient Deadlock-Free Temporal RDA with Local Tags and Interleaved Switching",
+      "summary": "MICRO 2026 录用稿。8 位本地标签结合队列拥塞时的优先级调整，避免多个指令相互等待。9 项负载的周期仿真相对 Nexus 几何平均加速 1.23 倍，计入 28 nm 布局布线频率后约 1.76 倍。VCU128 FPGA 原型用于验证行为。",
+      "url": "https://arxiv.org/abs/2612.48541",
+      "sourceId": "arxiv-2612-48541",
+      "publisher": "清华大学等 · MICRO 2026 / arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "Toward Panel-Scale AI Systems",
+      "summary": "预印本。在服务器尺寸的面板上用光交换连接 256 个类 TPU v5e 加速器，并配置 2.3 TB 共享 HBM。按公开参数建模，与 256 芯片 TPU v5e Pod 同为 50.4 PFLOPS BF16 峰值，单向对分带宽约为其 16 倍，预计系统功耗低 44.2%。",
+      "url": "https://arxiv.org/abs/2612.48458",
+      "sourceId": "arxiv-2612-48458",
+      "publisher": "牛津大学 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "蚂蚁开放 LLaDA3.0-Air-Preview 视觉语言模型权重",
+      "summary": "底座 Ling-3.2-Air 总参数 1,240 亿，每个 token 激活 55 亿。Self-Spec 在 32 个 token 的块内起草并自行验证。相对同模型 BF16 逐词解码，通用与图文任务端到端速度分别为 3.27 倍和 2.58 倍。",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "sourceId": "inclusionai",
+      "publisher": "inclusionAI",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "Uni-Merge 开放 Qwen3.5-9B 具身感知九合一模型",
+      "summary": "CalibFlow 合并 8 套完整 BF16 权重和一个 LoRA 适配器，无需重新训练。18 项感知基准的总体准确率由 65.90% 升至 71.92%，其中 RefSpatial-Bench 从 47.3 提高到 66.4。测试未衡量机器人实际任务成功率。",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1",
+      "sourceId": "inclusionai",
+      "publisher": "inclusionAI",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "Scale as You Need: An Energy-Efficient NPU with Runtime-Scalable Quality Across the Full Datapath",
+      "summary": "预印本。QTune 为各层选择精度，QuNPU 在加载、乘加、累加和存储阶段减少不必要的位运算。以 Llama 3.2 1B 的 W4A16 配置处理 256 个 token，WikiText-2 困惑度相对增幅限制在 0.5% 时，较全宽数据通路节能 34.6%。采用 ASAP7 综合与能耗建模，含片上存储，不含片外内存和向量处理器。",
+      "url": "https://arxiv.org/abs/2612.48007",
+      "sourceId": "arxiv-2612-48007",
+      "publisher": "普渡大学、英特尔 · arXiv",
+      "kind": "学术论文",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "AMD 在 MI355X 上验证 Octave KV 的三位缓存格式",
+      "summary": "旋转并量化缓存向量，每个 token 的 MLA 主记录为 276 字节。两台各配 8 张 MI355X 的服务器回放 AgentX 编程任务，GLM-5.3-FP8 在 256K 上下文、64 路并发下的每卡总吞吐比 FP8 缓存高 76%。低并发时收益有限。",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html",
+      "sourceId": "amd-rocm",
+      "publisher": "AMD ROCm",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-30",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "沐曦曦云 C 系列 GPU 适配 MAGI-2",
+      "summary": "沐曦用 MXMACA 软件栈验证 MAGI-2 的推理代码。Sand.ai 模型卡列出总参数 4,820 亿，每个 token 约激活 270 亿。厂商未给出具体卡型、并行配置和吞吐，不能把原厂部署脚本的显存数字当作曦云实测。",
+      "url": "https://www.metax-tech.com/ndetail/12729.html",
+      "sourceId": "metax",
+      "publisher": "沐曦",
+      "kind": "AI 芯片",
+      "publishedAt": "2026-12-29",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "title": "蚂蚁公开全双工语音模型 LLaDA3.0-Live",
+      "summary": "Thinker 有 79 亿个参数，每个 token 激活 13 亿，Talker 按 80 毫秒一帧流式输出语音。团队在 Full-Duplex-Bench v1.5 测得用户开始打断后平均 600 毫秒停讲，插话结束后平均 990 毫秒回应。",
+      "url": "https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/",
+      "sourceId": "inclusionai",
+      "publisher": "inclusionAI",
+      "kind": "LLM 模型",
+      "publishedAt": "2026-12-28",
+      "verifiedAt": "2026-12-31"
+    },
     {
       "title": "SGLang 在昇腾 A5 上为 GLM-5.3 增加 MXFP4 KV 缓存",
       "summary": "这个选项将 512 个潜在向量分量按每 32 个一组量化，64 个旋转位置编码分量保留 BF16。每层每个 token 的主 KV 记录从 1,152 字节降到 400 字节，索引键另计。开发者在单机八卡和双机预填充、解码分离配置上通过了功能测试。",
@@ -2155,8 +2255,8 @@
     }
   ],
   "reviewSummary": {
-    "reviewedAt": "2026-12-30",
-    "accepted": 1,
+    "reviewedAt": "2026-12-31",
+    "accepted": 0,
     "rejected": 0,
     "pending": 0,
     "pendingTotal": 0
