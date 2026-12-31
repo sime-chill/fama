@@ -2,6 +2,108 @@
   "archiveThrough": "2026-12-24",
   "issues": [
     {
+      "date": "2026-12-31",
+      "cutoff": "2026-12-31T18:10:33+08:00",
+      "title": "摩尔线程发布两款 GPU、LLaDA 边说边听与清华三天完成注意力芯片设计",
+      "entries": [
+        {
+          "date": "2026-12-28",
+          "topic": "LLM 模型",
+          "body": "[蚂蚁集团](https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/)发布全双工语音模型 [LLaDA3.0-Live](https://huggingface.co/inclusionAI/LLaDA3.0-Live)，能边说边听，分辨用户是在附和还是想打断。负责理解和生成回复的 Thinker 有 79 亿个参数，每个 token 激活 13 亿个。Talker 把回复转成语音，每帧长 80 毫秒。",
+          "note": "[技术报告](https://arxiv.org/abs/2612.44721)显示，在 Full-Duplex-Bench v1.5 上，从用户开始插话到模型停讲，平均用时 600 毫秒。从用户说完到模型开口回应，平均用时 990 毫秒。"
+        },
+        {
+          "date": "2026-12-28",
+          "topic": "AI 芯片",
+          "body": "[Frore Systems](https://www.froresystems.com/media-room/frore-systems-collaborates-with-broadcom-to-deliver-liquidjet-to-cool-next-generation-3-5d-ai-xpus) 为博通一款功率超过 3,000 W 的 3.5D 封装 AI 加速器定制了 LiquidJet 液冷板。计算裸片热点的热流密度超过 400 W/cm²，[高带宽内存](/memory/hbm/)超过 100 W/cm²。冷板根据各处的发热量分区布置短流道。",
+          "note": "厂商未披露这款 XPU 的具体型号。"
+        },
+        {
+          "date": "2026-12-29",
+          "topic": "学术论文",
+          "body": "arXiv 列出清华大学的 [Vibe-Attention 预印本](https://arxiv.org/abs/2612.43926)。两名设计者监督 AI 智能体，用三天完成从规格定义到送交流片的设计。28 nm 样片能计算一个 INT8 注意力头，一次处理 64 个 token，每个 128 维。",
+          "note": "三天不含晶圆制造。室温下实测一颗样片，电压 0.90 V、频率 100 MHz 时，核心计算功耗为 5.81 mW。14 组输入的 458,752 个结果与参考模型逐位一致。",
+          "paper": "Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days"
+        },
+        {
+          "date": "2026-12-29",
+          "topic": "AI 芯片",
+          "body": "[摩尔线程](https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF)发布训练与推理 GPU [MTT S6000](/chips/mthreads-mtt-s6000/) 和推理 GPU [MTT T1000](/chips/mthreads-mtt-t1000/)。[C256 超节点](https://m.mydrivers.com/newsview/1176694.html)把 256 颗 S6000 的 37 TB 显存统一编址，合计显存带宽为 1,024 TB/s。[T1000 单卡](https://news.mydrivers.com/1/1176/1176702.htm)有 192 GB 显存，32 卡组成的 [C32 超节点](https://m.mydrivers.com/newsview/1176706.html)共有 6 TB 显存。",
+          "note": "公司在公告中表示，新品仍处于客户技术对接和订单洽谈阶段，尚未形成销售收入。"
+        },
+        {
+          "date": "2026-12-29",
+          "topic": "AI 芯片",
+          "body": "[AMD](https://rocm.blogs.amd.com/software-tools-optimization/jax-aiter-mxfp4-moe-deepseek-v3/README.html) 用 64 张 [MI355X](/chips/amd-mi355x/) 训练混合专家模型，用 JAX-AITER 把专家权重传输和矩阵乘法改为 MXFP4。在 C4 文本上做全参数训练，每卡批量为 4 时，DeepSeek-V3 671B 的训练吞吐达到 BF16 的 1.80 倍。",
+          "note": "以 MXFP4 训练最后 20 步的平均损失为目标，MXFP4 用了 2.21 小时，BF16 用了 3.88 小时。两组只对比了前 750 步，最终收敛情况仍待验证。"
+        },
+        {
+          "date": "2026-12-29",
+          "topic": "LLM 模型",
+          "body": "[OpenBMB](https://huggingface.co/openbmb/MiniCPM-o-5_5-VL-only-DSpark) 为 MiniCPM-o-5.5 开放 DSpark 草稿模型，支持文本和图像输入。这个五层小模型有 3.89 亿个参数，每轮先提出 15 个候选 token，再交给主模型一次核验。",
+          "note": "关闭思考后，HumanEval 和 LongBench 上每轮核验平均分别输出 8.18 和 5.05 个 token。实际提速还取决于起草和核验各花多长时间。"
+        },
+        {
+          "date": "2026-12-30",
+          "topic": "学术论文",
+          "body": "NTT、九州大学和庆应义塾大学的[光计算预印本](https://arxiv.org/abs/2612.45924)在 arXiv 公开。团队让同一条光路既能传数据，也能做矩阵乘法，连续切换 10 次，电子控制部分的切换耗时中位数为 3.9 微秒。",
+          "note": "原型运行 GPT-2 和 OPT-125M 时，注意力中的两次矩阵乘法都走光路，归一化和 softmax 等运算仍由电子电路完成。",
+          "paper": "Scalable photonic neural processing on networking chiplets"
+        },
+        {
+          "date": "2026-12-30",
+          "topic": "AI 芯片",
+          "body": "[AMD](https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html) 在 [MI355X](/chips/amd-mi355x/) 上测试 Octave KV，先旋转缓存向量，把少数特别大的数值分散到多个维度，再用 3 位编码。同样大小的显存能缓存原来 1.6 至 2.2 倍的 token。",
+          "note": "两台服务器各配 8 张卡，一台处理输入，一台生成回答。用 AgentX 回放多轮编程任务，GLM-5.3-FP8 在 256K 上下文、64 路并发下，总吞吐按 16 张卡均摊，从每卡每秒 971 个 token 升至 1,714 个，首个 token 的等待时间中位数从 292 秒降至 128 秒。原有缓存够用时收益很小，MiniMax-M3 在 32 路并发下反而慢约 10%。"
+        },
+        {
+          "date": "2026-12-30",
+          "topic": "LLM 模型",
+          "body": "[SGLang](https://github.com/sgl-project/sglang/pull/62780) 在昇腾 A5 上为 GLM-5.3 加入 MXFP4 [KV 缓存](/memory/kv-cache/)选项。压缩向量的 512 个分量每 32 个共用一个缩放系数，另有 64 个负责位置编码的分量保留 BF16。每层每个 token 的主缓存从 1,152 字节降至 400 字节，索引键另计。",
+          "note": ""
+        },
+        {
+          "date": "2026-12-30",
+          "topic": "LLM 模型",
+          "body": "蚂蚁 [inclusionAI](https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview) 开放视觉语言模型 LLaDA3.0-Air-Preview 的权重。底座 Ling-3.2-Air 有 1,240 亿个参数，每个 token 激活 55 亿个。模型在 32 个 token 的块内并行起草，再自行核验，省去了单独的草稿模型。",
+          "note": "与同一 BF16 模型逐个生成 token 相比，6 项通用任务和 4 项图文任务的端到端速度分别达到原来的 3.27 倍和 2.58 倍。6 项智能体任务只统计模型执行时间，提速至 2.44 倍，未计入工具调用耗时。"
+        },
+        {
+          "date": "2026-12-31",
+          "topic": "学术论文",
+          "body": "牛津大学团队在 arXiv 公开[面板级 AI 系统预印本](https://arxiv.org/abs/2612.48458)。团队设计了一块服务器大小的面板，用光交换网络连接 256 颗类似 TPU v5e 的加速器，并额外提供 2.3 TB 共享 [HBM](/memory/hbm/)。",
+          "note": "团队按公开规格建模，与 256 颗芯片的 TPU v5e Pod 相比，BF16 峰值同为 50.4 PFLOPS，预计系统功耗低 44.2%。把系统分成两半，两半之间的单向带宽为 25.6 TB/s，达到对照组的 16 倍，未计入共享内存链路。",
+          "paper": "Toward Panel-Scale AI Systems"
+        },
+        {
+          "date": "2026-12-31",
+          "topic": "学术论文",
+          "body": "清华大学等团队公开 [MICRO 2026](https://www.microarch.org/micro59/program/) 录用论文 [Ariadne](https://arxiv.org/abs/2612.48541)。可重构数据流处理器用 8 位本地标签判断下游队列能否接收数据。队列满了，就降低写入指令的优先级，让能腾出空间的指令先执行。",
+          "note": "9 项负载的周期级仿真中，按相同频率计算，Ariadne 相对 Nexus 的几何平均加速比为 1.23 倍。计入 28 nm 布局布线后的频率差异（400 MHz 和 280 MHz），约为 1.76 倍。团队还用 VCU128 FPGA 原型验证了模拟器。",
+          "paper": "Ariadne: An Efficient Deadlock-Free Temporal RDA with Local Tags and Interleaved Switching"
+        },
+        {
+          "date": "2026-12-31",
+          "topic": "学术论文",
+          "body": "香港科技大学在 arXiv 公开 [SPINE 预印本](https://arxiv.org/abs/2612.48608)。机器人生成动作的频率往往高于 GPU 更新场景信息的频率。团队把动作生成器的权重和视觉信息放进独立的[三维堆叠内存](/memory/3d-memory/)，交给底层逻辑芯片就近处理，避免与 GPU 争抢带宽。",
+          "note": "实验让 GR00T N1.7 做四步去噪，同时运行 20 亿参数的视觉语言模型，关闭额外的视觉刷新。Thor 实测每秒调用动作生成器 50 次，用 Thor 实测数据校准后，仿真中各版 SPINE 每秒可调用 201 至 345 次。这个数字只衡量动作生成器的速度。",
+          "paper": "SPINE: A 3D-Stacked, Private Near-Memory Architecture for On-Robot Multi-Rate VLA Inference"
+        },
+        {
+          "date": "2026-12-31",
+          "topic": "AI 芯片",
+          "body": "[llama.cpp b13851](https://github.com/ggml-org/llama.cpp/releases/tag/b13851) 优化了英特尔 Xe2 显卡上的 Vulkan 矩阵向量乘法，减少寄存器溢出。Arc Pro B70 运行 MXFP4 版 GPT-OSS-20B 时，生成速度从每秒 101.1 个 token 提高到 140.1 个，提升 38.6%。",
+          "note": "[开发者](https://github.com/ggml-org/llama.cpp/pull/35859)在 Linux 和 Mesa 27.0.0 开发版上用 llama-bench 测试生成 128 个 token，取两轮交替测试的平均值。同样条件下，Q4_K_M 版 Qwen3.8-27B 仍为每秒 27.2 个 token。"
+        },
+        {
+          "date": "",
+          "topic": "AI 芯片",
+          "body": "[华为 Atlas 150 加速卡](https://www.hiascend.com/cn/hardware/accelerator-card/150)搭载[昇腾 950PR](/chips/huawei-ascend950pr/)，单卡配备 84 GB HBM，显存带宽为 1.4 TB/s，最大功耗为 600 W。两卡互联时，每卡双向互联带宽为 424 GB/s，四卡全互联时为 318 GB/s。",
+          "note": "产品页没有注明发布日期和供货时间。"
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "cutoff": "2026-12-28T18:08:23+08:00",
       "title": "SK 海力士量产 8 层 HBM4E、Qwen4 十合一模型与昇腾上的算子融合",
