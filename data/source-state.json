@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastScanAt": "2026-12-31T08:00:07.825Z",
+  "lastScanAt": "2027-01-02T07:49:42.382Z",
   "sources": {
     "meta-engineering": {
       "fingerprint": "944617a69723c002cdce1fcf1f6cf84e875f0cf4af76912b453165d883a14f59",
@@ -453,8 +453,8 @@
       ]
     },
     "skhynix-newsroom": {
-      "fingerprint": "0759068082c8722f9a7be0c58a032e7574a7b91f4eca08a506d89af585282f9b",
-      "updatedAt": "2026-12-27T07:22:11.009Z",
+      "fingerprint": "2134f26ddf8f41c678af52c456d14a352ee09c3057d9cb49ba4cbd7cef18201e",
+      "updatedAt": "2027-01-02T07:49:42.382Z",
       "seenUrls": [
         "https://news.skhynix.com/en/category/tech-and-ai/",
         "https://news.skhynix.com/en/mass-production-hbm4e/",
@@ -467,8 +467,6 @@
         "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
         "https://news.skhynix.com/en/tag/ai-semiconductors",
         "https://news.skhynix.com/en/tag/ai-semiconductor",
-        "https://news.skhynix.com/en/tech-note-series-ep4/",
-        "https://news.skhynix.com/en/tag/physical-ai",
         "https://news.skhynix.com/en/tag/ai/",
         "https://news.skhynix.com/en/tag/hbm/",
         "https://news.skhynix.com/en/tag/hbm4e/",
@@ -478,6 +476,7 @@
         "https://news.skhynix.com/en/tag/ai-semiconductors/",
         "https://news.skhynix.com/en/tag/ai-semiconductor/",
         "https://news.skhynix.com/en/tag/hbm4/",
+        "https://news.skhynix.com/en/tech-note-series-ep4/",
         "https://news.skhynix.com/en/tag/physical-ai/",
         "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
         "https://news.skhynix.com/en/tag/dram/",
